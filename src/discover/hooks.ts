@@ -295,15 +295,30 @@ function claudeHookFromEntry(item: Record<string, unknown>, ctx: HookContext): H
   return commandFactsFromLaunches(ctx, item, "command-without-command");
 }
 
+/**
+ * Local harness (docs/spec/vscode-hooks.md, read 2026-12-01): "The Local parser
+ * also accepts entries without type as command hooks", and "Local accepts bash
+ * as a fallback for linux and osx, and powershell as a fallback for windows"
+ * when no `command` or OS override applies.
+ */
 function vscodeNativeHookFromEntry(item: Record<string, unknown>, ctx: HookContext): HookFact[] {
-  const typeRaw = typeof item.type === "string" ? item.type : undefined;
-  if (typeRaw !== "command") {
+  if (item.type !== undefined && item.type !== "command") {
     return [
       baseFact(ctx, {
         defect: "unknown-handler-type",
         unknownHandlerType: unknownTypeLabel(item),
       }),
     ];
+  }
+  if (item.command === undefined) {
+    const own = nonemptyString(ctx.hostPlatform === "win32" ? item.powershell : item.bash);
+    if (own !== undefined) {
+      return commandFactsFromLaunches(ctx, { ...item, command: own }, "command-without-command");
+    }
+    // The fallback for the other OS family runs there; this host cannot check it.
+    if (nonemptyString(item.bash) !== undefined || nonemptyString(item.powershell) !== undefined) {
+      return [baseFact(ctx, { handlerType: "command" })];
+    }
   }
   return commandFactsFromLaunches(ctx, item, "command-without-command");
 }

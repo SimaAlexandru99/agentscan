@@ -2,7 +2,7 @@
 
 **Source:** https://code.visualstudio.com/docs/agents/reference/hooks-reference
 **Also:** https://code.visualstudio.com/docs/agent-customization/hooks
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Re-read:** 2026-09-07 (agent frontmatter hooks parsed as vscode-native)
 
 The source page is now titled "Legacy Local hooks reference". Quoted
@@ -44,8 +44,14 @@ Official example (no `version` field):
 
 Use an explicit `type: "command"` and at least one command property. Changed
 2026-11-14: "The Local parser also accepts entries without type as command
-hooks." So `type` is no longer required by the page; check
-`vscode.hook.unknown-handler-type` before relying on the old wording. This is a
+hooks." Acted on 2026-12-01: an entry without `type` is a command hook, and only
+a present non-`command` type is `vscode.hook.unknown-handler-type`.
+
+Added 2026-12-01: "If an override is not defined for that platform, it uses
+command. Local accepts bash as a fallback for linux and osx, and powershell as a
+fallback for windows." An entry with no `command` but a `bash` or `powershell`
+string is therefore not `vscode.hook.command-without-command`. The fallback for
+this host's OS family is path-checked; the other family's is not. This is a
 flat array of handlers, not Claude's matcher-group wrapper. The Local reference
 also says it "accepts nested Claude command groups but ignores matcher values"
 (Claude-format settings files are read from `.claude/settings.json`, gated by
