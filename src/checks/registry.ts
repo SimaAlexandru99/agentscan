@@ -128,7 +128,7 @@ export const STRUCTURAL_CHECKS = [
   },
   {
     id: "vscode.hook.unknown-handler-type",
-    description: "VS Code hook uses a handler type other than the required type command",
+    description: "VS Code hook declares a handler type other than command",
     severity: "error",
     provenance: "spec-required",
     ...spec(SPEC_PAGES.vscodeHooks, "vscode-hooks.md"),

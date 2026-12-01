@@ -16,7 +16,7 @@ intermediate commit that this train does not cut.
 ## 2.5.0 — 2026-12-01
 
 Spec refresh: every vendor page `spec:check` flagged was re-read on
-2026-12-01 against its capture (`docs/spec/`). **164 checks**, **733 tests**.
+2026-12-01 against its capture (`docs/spec/`). **164 checks**, **757 tests**.
 
 - Claude Code: `PreSkillShellCommand` is a known hook event (34 events). It
   takes `command`, `http`, and `mcp_tool` handlers. `Setup` now accepts only

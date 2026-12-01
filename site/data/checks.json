@@ -1389,7 +1389,7 @@
     "id": "vscode.hook.unknown-handler-type",
     "severity": "error",
     "provenance": "spec-required",
-    "description": "VS Code hook uses a handler type other than the required type command",
+    "description": "VS Code hook declares a handler type other than command",
     "sourceUrl": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
     "capture": "vscode-hooks.md",
     "lastVerified": "2026-12-01"

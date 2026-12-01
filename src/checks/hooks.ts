@@ -161,9 +161,9 @@ function checkCodexHooksDisabled(facts: Facts): Finding[] {
   const files = [...new Set(facts.hooks.filter((hook) => hook.source === "codex-hooks").map((hook) => hook.path))];
   return files.map((path) =>
     make("codex.hook.disabled", `hook:${path}`, {
-      message: `Codex hooks in ${path} never run: [features] hooks = false`,
+      message: `Codex hooks in ${path} never run: the hooks feature is off in ${disabledBy}`,
       reason:
-        "Codex runs hooks from hooks.json and inline [hooks] only while the hooks feature is on. It is on by default, and this config turns it off, so every hook in the file is skipped. If that is deliberate, remove the hooks or ignore this finding; if not, the guard they describe is not in effect.",
+        "Codex runs hooks from hooks.json and inline [hooks] only while the hooks feature is on. It is on by default, and this config turns it off (`hooks = false`, or the deprecated `codex_hooks = false`), so every hook in the file is skipped. If that is deliberate, remove the hooks or ignore this finding; if not, the guard they describe is not in effect.",
       evidence: [
         { kind: "hook", value: path },
         { kind: "config", value: disabledBy },
