@@ -1,19 +1,21 @@
 # Hook events
 
 **Source:** https://code.claude.com/docs/en/hooks
-**Read:** 2026-11-14 (all 33 names and the required `type` enum re-read and
-unchanged; the all-five compatibility tier changed, see below). Earlier: 2026-09-03.
+**Read:** 2026-12-01 (`PreSkillShellCommand` added, 34 names; `Setup` narrowed
+to `command` only; command fields `args`, `async`, `asyncRewake`, `shell`,
+`onFailure` and common `if` re-read). Earlier: 2026-11-14, 2026-09-03.
 **Depends on it:** `claude.hook.unknown-event`, `claude.hook.unknown-handler-type`,
 `claude.hook.command-without-command`, `claude.hook.http-without-url`,
 `claude.hook.mcp-tool-without-server-or-tool`, `claude.hook.prompt-without-prompt`,
 `claude.hook.incompatible-handler`
 (`src/facts/hook-schema.ts`, `src/discover/hooks.ts`, `src/checks/hooks.ts`)
 
-## The complete set — 33 names
+## The complete set — 34 names
 
 ```
 SessionStart          Setup                 UserPromptSubmit
-UserPromptExpansion   PreToolUse            PermissionRequest
+UserPromptExpansion   PreSkillShellCommand  PreToolUse
+PermissionRequest
 PermissionDenied      PostToolUse           PostToolUseFailure
 PostToolBatch         Notification          MessageDisplay
 SubagentStart         SubagentStop          TaskCreated
@@ -47,6 +49,26 @@ argument vector, with no shell involved." The scanner already walks
 `{ "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/format.js"] }`
 path-checks the script in a plugin and `command: "node"` alone is never a path.
 
+Exec form (read 2026-12-01): "A command hook runs as exec form when `args` is
+set, and shell form when `args` is omitted." The page's own
+`PreSkillShellCommand` example sets `"args": []`. agentscan treats any `args`
+array, including an empty one, as exec form: `command` is one executable path
+and is never shell-split, so `/opt/my tools/run.sh` with `args: []` is checked
+as one path.
+
+Other command fields, none of which changes whether the hook can run, so none is
+a finding: `async`, `asyncRewake`, `shell` (`"bash"` or `"powershell"`, ignored
+when `args` is set), and `onFailure` (`"continue"` or `"block"`, Claude Code
+v2.1.295+). Common field `if` holds one permission rule and is "Only evaluated
+on PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest,
+PermissionDenied, and PreSkillShellCommand. On other events, a hook with `if`
+set doesn't run." agentscan does not check `if` yet.
+
+`PreSkillShellCommand` (quoted): "Runs before an injected command, a shell
+command that runs while a skill or a command such as /security-review loads.
+[...] Requires Claude Code v2.1.332 or later." Its matcher is the tool that runs
+the command: `Bash` or `PowerShell`.
+
 Quoted HTTP field: when `type` is `"http"`, `url` is required
 (`claude.hook.http-without-url`).
 
@@ -77,10 +99,14 @@ Quoted:
 > or `agent`: ConfigChange, CwdChanged, DirectoryAdded, Elicitation,
 > ElicitationResult, FileChanged, InstructionsLoaded, MessageDisplay,
 > Notification, PostCompact, PostModelSwitch, PreCompact, PreModelSwitch,
-> SessionEnd, StopFailure, SubagentStart, WorktreeCreate, WorktreeRemove.
+> PreSkillShellCommand, SessionEnd, StopFailure, SubagentStart, WorktreeCreate,
+> WorktreeRemove.
 
-> `SessionStart` and `Setup` support `command` and `mcp_tool` hooks. They don't
-> support `http`, `prompt`, or `agent` hooks.
+> Setup supports only command hooks. SessionStart supports only command and
+> mcp_tool hooks.
+
+Until 2026-11-14 the page put `Setup` with `SessionStart` (`command` and
+`mcp_tool`). An `mcp_tool` hook on `Setup` is now `claude.hook.incompatible-handler`.
 
 ## Why this file exists
 

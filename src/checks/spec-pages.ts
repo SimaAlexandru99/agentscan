@@ -10,7 +10,7 @@ export type SpecPage = { url: string; lastVerified: string };
 
 export const SPEC_PAGES = {
   agentSkills: { url: "https://agentskills.io/specification", lastVerified: "2026-11-14" },
-  claudeHooks: { url: "https://code.claude.com/docs/en/hooks", lastVerified: "2026-11-14" },
+  claudeHooks: { url: "https://code.claude.com/docs/en/hooks", lastVerified: "2026-12-01" },
   claudeSubagents: { url: "https://code.claude.com/docs/en/sub-agents", lastVerified: "2026-11-13" },
   claudeSkills: { url: "https://code.claude.com/docs/en/skills", lastVerified: "2026-11-14" },
   claudeMcp: { url: "https://code.claude.com/docs/en/mcp", lastVerified: "2026-11-14" },
