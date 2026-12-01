@@ -312,7 +312,7 @@
     "description": "Claude command hook is missing the command field",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.http-without-url",
@@ -321,7 +321,7 @@
     "description": "Claude http hook is missing the url field",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.incompatible-handler",
@@ -330,7 +330,7 @@
     "description": "Claude hook handler type is not valid for its event",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.invalid-group",
@@ -339,7 +339,7 @@
     "description": "Claude hook group has a matcher but no hooks array",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.mcp-tool-without-server-or-tool",
@@ -348,7 +348,7 @@
     "description": "Claude MCP tool hook is missing required server and tool fields",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.missing-script",
@@ -366,7 +366,7 @@
     "description": "Claude prompt or agent hook is missing the required prompt field",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.unknown-event",
@@ -375,7 +375,7 @@
     "description": "Hook registered under an event name that is never dispatched",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.unknown-handler-type",
@@ -384,7 +384,7 @@
     "description": "Claude hook uses a handler type that is not command, http, mcp_tool, prompt, or agent, or omits the required type",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.mcp.no-launch",
@@ -456,7 +456,16 @@
     "description": "Codex command hook declares no command",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "id": "codex.hook.disabled",
+    "severity": "warning",
+    "provenance": "spec-required",
+    "description": "Codex hooks are configured but [features] hooks = false turns them off",
+    "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
+    "capture": "codex-hooks.md",
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.incompatible-handler",
@@ -465,7 +474,7 @@
     "description": "Codex prompt or agent handler is parsed but skipped, or SessionEnd uses mcp_tool",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.invalid-group",
@@ -474,7 +483,7 @@
     "description": "Codex hook group is missing a hooks array, or matcher is not a string",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.mcp-tool-without-server-or-tool",
@@ -483,7 +492,7 @@
     "description": "Codex MCP tool hook declares no server or tool",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.missing-script",
@@ -501,7 +510,7 @@
     "description": "Codex SessionEnd or Interrupt hook timeout is outside 1–3 seconds",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.unknown-event",
@@ -510,7 +519,7 @@
     "description": "Codex hook registered under an event name that is never dispatched",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.unknown-handler-type",
@@ -519,7 +528,7 @@
     "description": "Codex hook handler type is not command, mcp_tool, prompt, or agent",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.mcp.no-launch",

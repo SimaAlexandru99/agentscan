@@ -24,6 +24,8 @@ export type CodexProjectConfig = {
   projectDocMaxBytes?: number;
   projectDocFallbackFilenames?: string[];
   projectRootMarkers?: string[];
+  /** Effective `[features] hooks` (or deprecated `codex_hooks`) and the file that set it. */
+  hooksFeature?: { enabled: boolean; path: string };
 };
 
 /**
@@ -45,13 +47,34 @@ export function readCodexProjectConfig(
       if (mcpProfileFromPath(filePath) !== "codex-toml") {
         continue;
       }
-      Object.assign(inDir, projectDocSettingsFromToml(readConfigFile(filePath, io, { optional: true })));
+      const raw = readConfigFile(filePath, io, { optional: true });
+      Object.assign(inDir, projectDocSettingsFromToml(raw), hooksFeatureFromToml(raw, filePath));
     }
+    out.hooksFeature ??= inDir.hooksFeature;
     out.projectDocMaxBytes ??= inDir.projectDocMaxBytes;
     out.projectDocFallbackFilenames ??= inDir.projectDocFallbackFilenames;
     out.projectRootMarkers ??= inDir.projectRootMarkers;
   }
   return out;
+}
+
+/**
+ * `[features] hooks = false` turns hooks off; hooks are on by default.
+ * `codex_hooks` is the deprecated alias, and `hooks` wins when both are set.
+ * See docs/spec/codex-hooks.md.
+ */
+function hooksFeatureFromToml(raw: unknown, path: string): Pick<CodexProjectConfig, "hooksFeature"> {
+  if (!isRecord(raw) || !isRecord(raw.features)) {
+    return {};
+  }
+  const value = typeof raw.features.hooks === "boolean" ? raw.features.hooks : raw.features.codex_hooks;
+  return typeof value === "boolean" ? { hooksFeature: { enabled: value, path } } : {};
+}
+
+/** User `config.toml` `[features] hooks`. Only read under `--global`; a project layer wins over it. */
+export function readCodexUserHooksFeature(io: ScanIO): CodexProjectConfig["hooksFeature"] {
+  const path = join(providerHome("codex"), "config.toml");
+  return hooksFeatureFromToml(readConfigFile(path, io, { optional: true }), path).hooksFeature;
 }
 
 function projectDocSettingsFromToml(raw: unknown): CodexProjectConfig {

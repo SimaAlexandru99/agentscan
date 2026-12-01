@@ -39,7 +39,7 @@ export const SPEC_PAGES = {
   continueMcp: { url: "https://docs.continue.dev/customize/deep-dives/mcp", lastVerified: "2026-09-02" },
   codexMcp: { url: "https://learn.chatgpt.com/docs/extend/mcp", lastVerified: "2026-11-14" },
   codexAgentsMd: { url: "https://learn.chatgpt.com/docs/agent-configuration/agents-md", lastVerified: "2026-11-14" },
-  codexHooks: { url: "https://learn.chatgpt.com/docs/hooks", lastVerified: "2026-11-12" },
+  codexHooks: { url: "https://learn.chatgpt.com/docs/hooks", lastVerified: "2026-12-01" },
   codexAgents: { url: "https://learn.chatgpt.com/docs/agent-configuration/subagents", lastVerified: "2026-11-14" },
   antigravityMcp: { url: "https://antigravity.google/docs/mcp", lastVerified: "2026-11-14" },
   antigravityHooks: { url: "https://antigravity.google/docs/hooks", lastVerified: "2026-11-12" },

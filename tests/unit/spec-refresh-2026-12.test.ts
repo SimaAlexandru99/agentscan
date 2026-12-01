@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { mkPinnedProject, write } from "../helpers/tmp";
 import { findings, findingsFor, ruleIds } from "../helpers/scan";
-import { withHome } from "../helpers/env";
+import { withEnv, withHome } from "../helpers/env";
 
 function claudeHooks(root: string, hooks: Record<string, unknown>): void {
   write(root, ".claude/settings.json", JSON.stringify({ hooks }));
@@ -141,5 +141,86 @@ describe("an empty or MCP-less settings file is not a config error", () => {
     const mcp = mkPinnedProject("agentscan-bad-mcp-");
     write(mcp, ".mcp.json", '{"theme": "dark"}');
     expect(unreadable(mcp).some((p) => p.endsWith(".mcp.json"))).toBe(true);
+  });
+});
+
+describe("codex.hook.disabled", () => {
+  const HOOKS_JSON = JSON.stringify({
+    hooks: { Stop: [{ hooks: [{ type: "command", command: "echo stop" }] }] },
+  });
+  const disabled = (root: string, global = false) =>
+    findings(root, global).filter((f) => f.ruleId === "codex.hook.disabled");
+
+  test("hooks.json with [features] hooks = false is one warning per hooks file", () => {
+    const root = mkPinnedProject("agentscan-codex-off-");
+    write(root, ".codex/hooks.json", HOOKS_JSON);
+    write(root, ".codex/config.toml", "[features]\nhooks = false\n");
+    const found = disabled(root);
+    expect(found).toHaveLength(1);
+    expect(found[0]?.severity).toBe("warning");
+  });
+
+  test("hooks are on by default: no [features] table, no finding", () => {
+    const root = mkPinnedProject("agentscan-codex-default-");
+    write(root, ".codex/hooks.json", HOOKS_JSON);
+    write(root, ".codex/config.toml", 'model = "x"\n');
+    expect(disabled(root)).toEqual([]);
+  });
+
+  test("the deprecated codex_hooks = false alias disables, and hooks wins over it", () => {
+    const off = mkPinnedProject("agentscan-codex-alias-");
+    write(off, ".codex/hooks.json", HOOKS_JSON);
+    write(off, ".codex/config.toml", "[features]\ncodex_hooks = false\n");
+    expect(disabled(off)).toHaveLength(1);
+    const on = mkPinnedProject("agentscan-codex-alias-on-");
+    write(on, ".codex/hooks.json", HOOKS_JSON);
+    write(on, ".codex/config.toml", "[features]\nhooks = true\ncodex_hooks = false\n");
+    expect(disabled(on)).toEqual([]);
+  });
+
+  test("inline [hooks] in the same config.toml is reported", () => {
+    const root = mkPinnedProject("agentscan-codex-inline-off-");
+    write(
+      root,
+      ".codex/config.toml",
+      '[features]\nhooks = false\n\n[[hooks.Stop]]\n\n[[hooks.Stop.hooks]]\ntype = "command"\ncommand = "echo stop"\n',
+    );
+    expect(disabled(root)).toHaveLength(1);
+  });
+
+  test("[hooks.state] trust records alone are not configured hooks", () => {
+    const root = mkPinnedProject("agentscan-codex-state-off-");
+    write(
+      root,
+      ".codex/config.toml",
+      '[features]\nhooks = false\n\n[hooks.state."/repo/.codex/hooks.json:stop:0:0"]\ntrusted_hash = "abc"\n',
+    );
+    expect(disabled(root)).toEqual([]);
+  });
+
+  test("user config.toml hooks = false counts only under --global", () => {
+    const home = mkPinnedProject("agentscan-codex-home-");
+    const root = mkPinnedProject("agentscan-codex-proj-");
+    write(root, ".codex/hooks.json", HOOKS_JSON);
+    write(home, ".codex/config.toml", "[features]\nhooks = false\n");
+    withEnv({ CODEX_HOME: undefined }, () =>
+      withHome(home, () => {
+        expect(disabled(root)).toEqual([]);
+        expect(disabled(root, true).length).toBeGreaterThan(0);
+      }),
+    );
+  });
+
+  test("a project hooks = true overrides a user hooks = false", () => {
+    const home = mkPinnedProject("agentscan-codex-home2-");
+    const root = mkPinnedProject("agentscan-codex-proj2-");
+    write(root, ".codex/hooks.json", HOOKS_JSON);
+    write(root, ".codex/config.toml", "[features]\nhooks = true\n");
+    write(home, ".codex/config.toml", "[features]\nhooks = false\n");
+    withEnv({ CODEX_HOME: undefined }, () =>
+      withHome(home, () => {
+        expect(disabled(root, true)).toEqual([]);
+      }),
+    );
   });
 });

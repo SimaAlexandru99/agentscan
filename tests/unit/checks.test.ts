@@ -963,6 +963,7 @@ describe("STRUCTURAL_CHECKS stays in sync with what runChecks emits", () => {
     // `skill.no-lockfile` needs no lockfile while the lock checks need one, so
     // the emitted set is the union of two runs.
     const withLock = baseFacts({
+      codexHooksDisabledBy: "/tmp/proj/.codex/config.toml",
       configErrors: [
         { path: "/tmp/proj/.mcp.json", kind: "invalid-json", detail: "x" },
         {

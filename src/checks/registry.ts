@@ -942,6 +942,13 @@ export const STRUCTURAL_CHECKS = [
     ...spec(SPEC_PAGES.codexAgents, "codex-agents.md"),
   },
   {
+    id: "codex.hook.disabled",
+    description: "Codex hooks are configured but [features] hooks = false turns them off",
+    severity: "warning",
+    provenance: "spec-required",
+    ...spec(SPEC_PAGES.codexHooks, "codex-hooks.md"),
+  },
+  {
     id: "codex.hook.timeout-out-of-bounds",
     description: "Codex SessionEnd or Interrupt hook timeout is outside 1–3 seconds",
     severity: "error",

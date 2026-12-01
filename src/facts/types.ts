@@ -308,6 +308,11 @@ export type AgentSurface = {
   configErrors: ConfigErrorFact[];
   codexProjectDocMaxBytes: number;
   /**
+   * The `config.toml` whose effective `[features] hooks = false` turns Codex
+   * hooks off. Absent when hooks are on (the default). See docs/spec/codex-hooks.md.
+   */
+  codexHooksDisabledBy?: string;
+  /**
    * The instruction files Codex concatenates from its project root down to
    * cwd, at most one per directory. See docs/spec/codex-agents-md.md.
    */
