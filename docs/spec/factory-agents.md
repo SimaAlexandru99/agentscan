@@ -1,7 +1,7 @@
 # Factory Droid custom droids (subagents)
 
 **Source:** https://docs.factory.com/harness/subagents (same text at https://docs.factory.com/cli/configuration/custom-droids)
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `factory.droid.*`
 
 Quoted:

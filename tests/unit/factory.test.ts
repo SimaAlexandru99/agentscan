@@ -8,7 +8,7 @@ const ids = (root: string, global = false) =>
   findingsFor(root, global).findings.map((f) => `${f.ruleId}:${f.subject}`);
 
 describe("Factory Droid (docs/spec/factory-*.md)", () => {
-  test("unwrapped .factory/hooks.json; settings.json hooks only when it is absent", () => {
+  test("unwrapped .factory/hooks.json beside settings.json hooks", () => {
     const root = mkPinnedProject("agentscan-factory-hooks-");
     write(
       root,
@@ -26,13 +26,14 @@ describe("Factory Droid (docs/spec/factory-*.md)", () => {
     expect(found).toContain("factory.hook.unknown-handler-type:hook:Stop:prompt");
     expect(found).toContain("factory.hook.command-without-command:hook:Stop");
     expect(found).toContain("factory.hook.invalid-group:hook:Stop");
-    expect(found.some((id) => id.includes("NotFromSettings"))).toBe(false);
+    // settings.json is read beside hooks.json; only events hooks.json defines are replaced.
+    expect(found).toContain("factory.hook.unknown-event:hook:NotFromSettings");
     expect(found.some((id) => id.startsWith("claude.hook."))).toBe(false);
 
     const settingsOnly = mkPinnedProject("agentscan-factory-settings-");
     write(settingsOnly, ".factory/settings.json", JSON.stringify({ hooks: { NopeEvent: [{ hooks: [{ type: "command", command: "echo" }] }] } }));
-    // The settings.json fallback is documented for the user file only, so a project one is not read.
-    expect(ids(settingsOnly).some((id) => id.includes("NopeEvent"))).toBe(false);
+    // Since 2026-12-01 the page lists settings.json `hooks` in every settings directory, project included.
+    expect(ids(settingsOnly)).toContain("factory.hook.unknown-event:hook:NopeEvent");
 
     // Droid reads no `hooks` wrapper in hooks.json, so a wrapped file is a shape error.
     const wrapped = mkPinnedProject("agentscan-factory-wrapped-");

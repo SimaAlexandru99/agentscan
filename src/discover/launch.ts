@@ -12,6 +12,8 @@ export type LaunchCommand = {
   args: string[];
   platform?: OsPlatform;
   cwd?: string;
+  /** `args` was an array, even `[]`: exec form, so `executable` is one path, never shell-split. */
+  exec?: true;
 };
 
 export type CwdResolution =
@@ -249,7 +251,7 @@ export function scriptCandidateFromLaunch(
   bases: { plugin?: string } = {},
 ): string | undefined {
   // A quoted single operand (`"${CLAUDE_PLUGIN_ROOT}/x"`) is unquoted by the shell too.
-  if (launch.args.length === 0 && /[\s"']/.test(launch.executable)) {
+  if (launch.args.length === 0 && launch.exec !== true && /[\s"']/.test(launch.executable)) {
     const tokens = tokenize(launch.executable);
     return tokens === undefined ? undefined : scriptCandidateFromArgv(tokens, bases);
   }
@@ -437,6 +439,7 @@ export function launchFromCommandArgs(
       {
         executable: command,
         args: extra,
+        ...(Array.isArray(args) ? { exec: true as const } : {}),
         ...(platform === undefined ? {} : { platform }),
       },
       cwd,

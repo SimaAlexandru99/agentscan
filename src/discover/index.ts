@@ -19,6 +19,7 @@ import {
   discoverCodexUserHooks,
   discoverCodexUserMcp,
   readCodexProjectConfig,
+  readCodexUserHooksFeature,
 } from "./codex";
 import {
   applyCommandcodeHookPrecedence,
@@ -103,6 +104,11 @@ export { resolveRoot, resolveScanContext, type ScanContext, type ScanLocation } 
  */
 function hookFileKey(fact: HookFact): string {
   return `${resolve(fact.path)}\0${fact.source ?? ""}\0${fact.sourceProvider ?? ""}`;
+}
+
+/** The config file whose `[features] hooks = false` turns Codex hooks off, when one does. */
+function codexHooksDisabled(feature: { enabled: boolean; path: string } | undefined): { codexHooksDisabledBy?: string } {
+  return feature?.enabled === false ? { codexHooksDisabledBy: feature.path } : {};
 }
 
 function uniqueRules(facts: RuleFact[]): RuleFact[] {
@@ -520,6 +526,7 @@ export function discoverAgentSurface(
     skillLockRoots: lock.lockRoots,
     configErrors: io.errors,
     codexProjectDocMaxBytes: codex.projectDocMaxBytes ?? CODEX_PROJECT_DOC_MAX_BYTES,
+    ...codexHooksDisabled(codex.hooksFeature ?? (includeGlobal ? readCodexUserHooksFeature(io) : undefined)),
     codexInstructionChain: codexInstructionChain(policyFiles, startDir, codexProjectRoot, fallbacks),
     ...(includeGlobal ? { claudeDesktopExtensions: discoverClaudeDesktopExtensions(io) } : {}),
   };

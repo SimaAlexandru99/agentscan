@@ -1,7 +1,7 @@
 # VS Code custom agents
 
 **Source:** https://code.visualstudio.com/docs/agent-customization/custom-agents
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Re-read:** 2026-09-07 (frontmatter `hooks` parsed as vscode-native)
 **Reference (field and location tables, moved there 2026-11-14):** https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
 **Depends on it:** discovery of `.github/agents/*.agent.md` (and `.md` in that folder)

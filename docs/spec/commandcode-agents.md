@@ -1,7 +1,7 @@
 # Command Code custom agents
 
 **Source:** https://commandcode.ai/docs/agents
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `commandcode.agent.reserved-name`,
 `commandcode.agent.invalid-permission-mode`,
 `commandcode.agent.invalid-field-type`

@@ -1,7 +1,7 @@
 # Grok Build hooks
 
 **Source:** https://docs.x.ai/build/features/hooks
-**Read:** 2026-11-14 (14 events and command/http unchanged)
+**Read:** 2026-12-01 (14 events and command/http unchanged; default timeout is now per event). Earlier: 2026-11-14
 **Depends on it:** `grok.hook.unknown-event`, `grok.hook.unknown-handler-type`,
 `grok.hook.command-without-command`, `grok.hook.http-without-url`,
 `grok.hook.invalid-group`, `grok.hook.missing-script`
@@ -52,15 +52,19 @@ array or a non-string matcher is `grok.hook.invalid-group`.
 ## HookEntry
 
 Quoted: `type` is `"command"` or `"http"` (with a `url` to POST).
-`timeout` is in seconds, default 5. No published numeric range — do not
-emit a timeout-bounds check.
+`timeout` is in seconds. Default per event (2026-12-01): `PostToolUse`, `Stop`,
+`SubagentStop` 600; `UserPromptSubmit` 30; `SessionEnd` 1.5; everything else,
+`PreToolUse` included, 5. Quoted: "the value you give is used as-is. SessionEnd
+is the exception [...] anything above 60 seconds is clipped to 60." Clipping is
+not a failure and there is no published range — do not emit a timeout-bounds
+check.
 
 | Field | Required | Type |
 |-------|----------|------|
 | `type` | yes | `"command"` or `"http"` |
 | `command` | when `type: "command"` | string |
 | `url` | when `type: "http"` | string |
-| `timeout` | no | seconds, default 5 |
+| `timeout` | no | seconds, default per event (5 for most) |
 
 Missing `type`, or a type other than `command` / `http`, is
 `grok.hook.unknown-handler-type`. A command handler without `command` is

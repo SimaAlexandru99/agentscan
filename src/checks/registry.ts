@@ -128,7 +128,7 @@ export const STRUCTURAL_CHECKS = [
   },
   {
     id: "vscode.hook.unknown-handler-type",
-    description: "VS Code hook uses a handler type other than the required type command",
+    description: "VS Code hook declares a handler type other than command",
     severity: "error",
     provenance: "spec-required",
     ...spec(SPEC_PAGES.vscodeHooks, "vscode-hooks.md"),
@@ -940,6 +940,13 @@ export const STRUCTURAL_CHECKS = [
     severity: "error",
     provenance: "spec-required",
     ...spec(SPEC_PAGES.codexAgents, "codex-agents.md"),
+  },
+  {
+    id: "codex.hook.disabled",
+    description: "Codex hooks are configured but [features] hooks = false turns them off",
+    severity: "warning",
+    provenance: "spec-required",
+    ...spec(SPEC_PAGES.codexHooks, "codex-hooks.md"),
   },
   {
     id: "codex.hook.timeout-out-of-bounds",

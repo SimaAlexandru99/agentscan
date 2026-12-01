@@ -9,6 +9,12 @@
 ## Project file
 
 Project config: `.gemini/settings.json` (`mcpServers` object).
+
+`settings.json` is Gemini CLI's general settings file and `mcpServers` is one
+optional key in it, so a file without that key (including `{}`) has no servers
+and is not `config.unreadable` (fixed 2026-12-01). A present `mcpServers` that
+is not an object is still a shape error. An empty `{}` is likewise a complete,
+server-less file for every MCP profile.
 User config `~/.gemini/settings.json` is opened under `--global` (hooks and
 MCP together). `~/.gemini/mcp-oauth-tokens.json` is never opened.
 

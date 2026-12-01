@@ -24,7 +24,7 @@ to appear in real projects.** When adding a check:
 | File | Covers | Checks that depend on it |
 |------|--------|--------------------------|
 | [check-inventory.md](check-inventory.md) | All 99 checks re-read against their source pages on 2026-09-02; per-check verdict; the 7 false positives corrected | audit record for every id |
-| [hook-events.md](hook-events.md) | The 33 dispatched Claude hook event names; required `type`; command/http/mcp_tool/prompt fields; event/handler compatibility | `claude.hook.unknown-event`, `claude.hook.unknown-handler-type`, `claude.hook.command-without-command`, `claude.hook.http-without-url`, `claude.hook.mcp-tool-without-server-or-tool`, `claude.hook.prompt-without-prompt`, `claude.hook.incompatible-handler` |
+| [hook-events.md](hook-events.md) | The 34 dispatched Claude hook event names; required `type`; command/http/mcp_tool/prompt fields; event/handler compatibility | `claude.hook.unknown-event`, `claude.hook.unknown-handler-type`, `claude.hook.command-without-command`, `claude.hook.http-without-url`, `claude.hook.mcp-tool-without-server-or-tool`, `claude.hook.prompt-without-prompt`, `claude.hook.incompatible-handler` |
 | [hook-sources.md](hook-sources.md) | Where a hook can be registered and how script paths resolve; `--global` user settings; command-file hooks | `claude.hook.missing-script`, `claude.hook.unknown-event` |
 | [skills.md](skills.md) | Claude Code SKILL.md frontmatter; first-paragraph fallback; listing budget; `.claude/commands`; in-tree plugin skills | `claude.skill.missing-frontmatter`, `claude.skill.missing-description`, `skill.description-budget` |
 | [agent-skills.md](agent-skills.md) | Portable Agent Skills required and optional constrained fields | `agent-skills.skill.*` |
@@ -51,10 +51,10 @@ to appear in real projects.** When adding a check:
 | [claude-memory.md](claude-memory.md) | Walk-up `CLAUDE.md` / `.claude/CLAUDE.md` and `.claude/rules`; `--global` user memory | `budget.claude-md` |
 | [claude-subagents.md](claude-subagents.md) | Walk-up `.claude/agents`; `--global` `~/.claude/agents`; duplicates per directory | `claude.agent.duplicate-name` scope |
 | [codex-agents-md.md](codex-agents-md.md) | Codex chain knobs and 32 KiB cap | `codex.budget.instructions` |
-| [codex-hooks.md](codex-hooks.md) | `hooks.json` and inline `[hooks]`; 14 events; `command` / `mcp_tool`; prompt and agent skipped; SessionEnd and Interrupt timeout 1–3 | `codex.hook.*` |
+| [codex-hooks.md](codex-hooks.md) | `hooks.json` and inline `[hooks]`; 14 events; `command` / `mcp_tool`; prompt and agent skipped; SessionEnd and Interrupt timeout 1–3; `[features] hooks = false` is `codex.hook.disabled` | `codex.hook.*` |
 | [vscode-instructions.md](vscode-instructions.md) | `.github/copilot-instructions.md` and `*.instructions.md` | discovery only |
 | [vscode-agents.md](vscode-agents.md) | `.github/agents`; name defaults to filename | do not emit `claude.agent.*` |
-| [vscode-hooks.md](vscode-hooks.md) | Legacy Local `.github/hooks/*.json`, eight events, command-only; agent frontmatter; plugin path unread | `vscode.hook.*` |
+| [vscode-hooks.md](vscode-hooks.md) | Legacy Local `.github/hooks/*.json`, eight events, command-only (untyped entries and `bash` / `powershell` fallbacks are command hooks); agent frontmatter; plugin path unread | `vscode.hook.*` |
 | [copilot-hooks.md](copilot-hooks.md) | Copilot CLI `version: 1` files; inline settings `hooks`; camelCase events; bash/powershell | `copilot.hook.*` |
 | [cursor-rules.md](cursor-rules.md) | `.cursor/rules/**/*.mdc` under 500 lines | `cursor.rule.too-large` |
 | [cursor-hooks.md](cursor-hooks.md) | `.cursor/hooks.json`; 21 camelCase events; optional `type`, required `command` | `cursor.hook.*` |

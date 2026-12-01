@@ -114,7 +114,7 @@
     "description": "Antigravity command hook declares no command",
     "sourceUrl": "https://antigravity.google/docs/hooks",
     "capture": "antigravity-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.hook.invalid-group",
@@ -123,7 +123,7 @@
     "description": "Antigravity hook group is missing a hooks array, or matcher is not a string",
     "sourceUrl": "https://antigravity.google/docs/hooks",
     "capture": "antigravity-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.hook.missing-script",
@@ -141,7 +141,7 @@
     "description": "Antigravity hook registered under an event name that is never dispatched",
     "sourceUrl": "https://antigravity.google/docs/hooks",
     "capture": "antigravity-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.hook.unknown-handler-type",
@@ -150,7 +150,7 @@
     "description": "Antigravity hook handler type is not command",
     "sourceUrl": "https://antigravity.google/docs/hooks",
     "capture": "antigravity-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.mcp.no-launch",
@@ -159,7 +159,7 @@
     "description": "Antigravity MCP server declares neither command, serverUrl, nor url",
     "sourceUrl": "https://antigravity.google/docs/mcp",
     "capture": "antigravity-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.rule.invalid-trigger",
@@ -168,7 +168,7 @@
     "description": "Antigravity modular rule trigger is not always_on, model_decision, glob, or manual",
     "sourceUrl": "https://antigravity.google/docs/rules",
     "capture": "antigravity-rules.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.rule.missing-description",
@@ -177,7 +177,7 @@
     "description": "Antigravity model_decision rule is missing a description",
     "sourceUrl": "https://antigravity.google/docs/rules",
     "capture": "antigravity-rules.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.rule.missing-globs",
@@ -186,7 +186,7 @@
     "description": "Antigravity glob rule is missing globs",
     "sourceUrl": "https://antigravity.google/docs/rules",
     "capture": "antigravity-rules.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.rule.missing-trigger",
@@ -195,7 +195,7 @@
     "description": "Antigravity modular rule is missing a frontmatter trigger",
     "sourceUrl": "https://antigravity.google/docs/rules",
     "capture": "antigravity-rules.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "antigravity.rule.too-large",
@@ -204,7 +204,7 @@
     "description": "Antigravity rule exceeds 24,000 bytes",
     "sourceUrl": "https://antigravity.google/docs/rules",
     "capture": "antigravity-rules.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "budget.agents",
@@ -231,7 +231,7 @@
     "description": "CLAUDE.md longer than the documented size target (~200 lines)",
     "sourceUrl": "https://code.claude.com/docs/en/memory",
     "capture": "claude-memory.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "budget.mcp",
@@ -267,7 +267,7 @@
     "description": "Agent names are duplicated",
     "sourceUrl": "https://code.claude.com/docs/en/sub-agents",
     "capture": "agents.md",
-    "lastVerified": "2026-11-13"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.agent.invalid-name",
@@ -276,7 +276,7 @@
     "description": "Agent frontmatter name is one Claude Code skips",
     "sourceUrl": "https://code.claude.com/docs/en/sub-agents",
     "capture": "agents.md",
-    "lastVerified": "2026-11-13"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.agent.missing-description",
@@ -285,7 +285,7 @@
     "description": "Agent frontmatter has no description",
     "sourceUrl": "https://code.claude.com/docs/en/sub-agents",
     "capture": "agents.md",
-    "lastVerified": "2026-11-13"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.agent.missing-frontmatter",
@@ -294,7 +294,7 @@
     "description": "Agent definition has no YAML frontmatter block",
     "sourceUrl": "https://code.claude.com/docs/en/sub-agents",
     "capture": "agents.md",
-    "lastVerified": "2026-11-13"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.agent.missing-name",
@@ -303,7 +303,7 @@
     "description": "Agent frontmatter has no name",
     "sourceUrl": "https://code.claude.com/docs/en/sub-agents",
     "capture": "agents.md",
-    "lastVerified": "2026-11-13"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.command-without-command",
@@ -312,7 +312,7 @@
     "description": "Claude command hook is missing the command field",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.http-without-url",
@@ -321,7 +321,7 @@
     "description": "Claude http hook is missing the url field",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.incompatible-handler",
@@ -330,7 +330,7 @@
     "description": "Claude hook handler type is not valid for its event",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.invalid-group",
@@ -339,7 +339,7 @@
     "description": "Claude hook group has a matcher but no hooks array",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.mcp-tool-without-server-or-tool",
@@ -348,7 +348,7 @@
     "description": "Claude MCP tool hook is missing required server and tool fields",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.missing-script",
@@ -366,7 +366,7 @@
     "description": "Claude prompt or agent hook is missing the required prompt field",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.unknown-event",
@@ -375,7 +375,7 @@
     "description": "Hook registered under an event name that is never dispatched",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.hook.unknown-handler-type",
@@ -384,7 +384,7 @@
     "description": "Claude hook uses a handler type that is not command, http, mcp_tool, prompt, or agent, or omits the required type",
     "sourceUrl": "https://code.claude.com/docs/en/hooks",
     "capture": "hook-events.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.mcp.no-launch",
@@ -393,7 +393,7 @@
     "description": "MCP server declares neither command nor url",
     "sourceUrl": "https://code.claude.com/docs/en/mcp",
     "capture": "mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.mcp.reserved-name",
@@ -402,7 +402,7 @@
     "description": "Claude MCP server uses a reserved name that Claude skips at load",
     "sourceUrl": "https://code.claude.com/docs/en/mcp",
     "capture": "mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.mcp.url-without-type",
@@ -411,7 +411,7 @@
     "description": "Remote MCP server has a url but no transport type",
     "sourceUrl": "https://code.claude.com/docs/en/mcp",
     "capture": "mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.skill.missing-description",
@@ -420,7 +420,7 @@
     "description": "SKILL.md frontmatter has no description and no first non-empty markdown line",
     "sourceUrl": "https://code.claude.com/docs/en/skills",
     "capture": "skills.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "claude.skill.missing-frontmatter",
@@ -429,7 +429,7 @@
     "description": "SKILL.md has no YAML frontmatter block",
     "sourceUrl": "https://code.claude.com/docs/en/skills",
     "capture": "skills.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.agent.missing-field",
@@ -438,7 +438,7 @@
     "description": "Codex custom agent file does not define string name, description, and developer_instructions",
     "sourceUrl": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
     "capture": "codex-agents.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.budget.instructions",
@@ -456,7 +456,16 @@
     "description": "Codex command hook declares no command",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "id": "codex.hook.disabled",
+    "severity": "warning",
+    "provenance": "spec-required",
+    "description": "Codex hooks are configured but [features] hooks = false turns them off",
+    "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
+    "capture": "codex-hooks.md",
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.incompatible-handler",
@@ -465,7 +474,7 @@
     "description": "Codex prompt or agent handler is parsed but skipped, or SessionEnd uses mcp_tool",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.invalid-group",
@@ -474,7 +483,7 @@
     "description": "Codex hook group is missing a hooks array, or matcher is not a string",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.mcp-tool-without-server-or-tool",
@@ -483,7 +492,7 @@
     "description": "Codex MCP tool hook declares no server or tool",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.missing-script",
@@ -501,7 +510,7 @@
     "description": "Codex SessionEnd or Interrupt hook timeout is outside 1–3 seconds",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.unknown-event",
@@ -510,7 +519,7 @@
     "description": "Codex hook registered under an event name that is never dispatched",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.hook.unknown-handler-type",
@@ -519,7 +528,7 @@
     "description": "Codex hook handler type is not command, mcp_tool, prompt, or agent",
     "sourceUrl": "https://learn.chatgpt.com/docs/hooks",
     "capture": "codex-hooks.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "codex.mcp.no-launch",
@@ -528,7 +537,7 @@
     "description": "Codex MCP server declares neither command nor url",
     "sourceUrl": "https://learn.chatgpt.com/docs/extend/mcp",
     "capture": "codex-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.agent.invalid-field-type",
@@ -537,7 +546,7 @@
     "description": "Command Code agent field has a type the spec does not accept",
     "sourceUrl": "https://commandcode.ai/docs/agents",
     "capture": "commandcode-agents.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.agent.invalid-permission-mode",
@@ -546,7 +555,7 @@
     "description": "Command Code agent permissionMode is not a documented value",
     "sourceUrl": "https://commandcode.ai/docs/agents",
     "capture": "commandcode-agents.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.agent.reserved-name",
@@ -555,7 +564,7 @@
     "description": "Command Code custom agent uses a reserved name and is ignored",
     "sourceUrl": "https://commandcode.ai/docs/agents",
     "capture": "commandcode-agents.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.hook.command-without-command",
@@ -564,7 +573,7 @@
     "description": "Command Code command hook is missing the command field",
     "sourceUrl": "https://commandcode.ai/docs/hooks",
     "capture": "commandcode-hooks.md",
-    "lastVerified": "2026-09-02"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.hook.invalid-group",
@@ -573,7 +582,7 @@
     "description": "Command Code hook group is missing the required nested hooks array, or matcher is not a string",
     "sourceUrl": "https://commandcode.ai/docs/hooks",
     "capture": "commandcode-hooks.md",
-    "lastVerified": "2026-09-02"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.hook.missing-script",
@@ -591,7 +600,7 @@
     "description": "Command Code hook timeout is outside 0–600 seconds",
     "sourceUrl": "https://commandcode.ai/docs/hooks",
     "capture": "commandcode-hooks.md",
-    "lastVerified": "2026-09-02"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.hook.unknown-event",
@@ -600,7 +609,7 @@
     "description": "Command Code hook registered under an event that is never dispatched",
     "sourceUrl": "https://commandcode.ai/docs/hooks",
     "capture": "commandcode-hooks.md",
-    "lastVerified": "2026-09-02"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.hook.unknown-handler-type",
@@ -609,7 +618,7 @@
     "description": "Command Code hook uses a handler type other than the required string \"command\"",
     "sourceUrl": "https://commandcode.ai/docs/hooks",
     "capture": "commandcode-hooks.md",
-    "lastVerified": "2026-09-02"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.mcp.http-without-url",
@@ -618,7 +627,7 @@
     "description": "Command Code HTTP MCP server declares no url",
     "sourceUrl": "https://commandcode.ai/docs/mcp",
     "capture": "commandcode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.mcp.invalid-transport",
@@ -627,7 +636,7 @@
     "description": "Command Code MCP transport is not http or stdio",
     "sourceUrl": "https://commandcode.ai/docs/mcp",
     "capture": "commandcode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.mcp.no-launch",
@@ -636,7 +645,7 @@
     "description": "Command Code MCP server declares neither command nor url",
     "sourceUrl": "https://commandcode.ai/docs/mcp",
     "capture": "commandcode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "commandcode.mcp.stdio-without-command",
@@ -645,7 +654,7 @@
     "description": "Command Code stdio MCP server declares no command",
     "sourceUrl": "https://commandcode.ai/docs/mcp",
     "capture": "commandcode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "config.unreadable",
@@ -681,7 +690,7 @@
     "description": "Copilot CLI command hook declares none of bash, powershell, command, or exec",
     "sourceUrl": "https://docs.github.com/en/copilot/reference/hooks-reference",
     "capture": "copilot-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "copilot.hook.http-without-url",
@@ -690,7 +699,7 @@
     "description": "Copilot CLI http hook is missing the url field",
     "sourceUrl": "https://docs.github.com/en/copilot/reference/hooks-reference",
     "capture": "copilot-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "copilot.hook.incompatible-handler",
@@ -699,7 +708,7 @@
     "description": "Copilot CLI prompt hook is registered on an event other than sessionStart",
     "sourceUrl": "https://docs.github.com/en/copilot/reference/hooks-reference",
     "capture": "copilot-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "copilot.hook.missing-script",
@@ -717,7 +726,7 @@
     "description": "Copilot CLI prompt hook is missing the prompt field",
     "sourceUrl": "https://docs.github.com/en/copilot/reference/hooks-reference",
     "capture": "copilot-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "copilot.hook.unknown-event",
@@ -726,7 +735,7 @@
     "description": "Copilot CLI hook registered under an event name that is never dispatched",
     "sourceUrl": "https://docs.github.com/en/copilot/reference/hooks-reference",
     "capture": "copilot-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "copilot.hook.unknown-handler-type",
@@ -735,7 +744,7 @@
     "description": "Copilot CLI hook uses a handler type that is not command, http, or prompt",
     "sourceUrl": "https://docs.github.com/en/copilot/reference/hooks-reference",
     "capture": "copilot-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "cursor.hook.command-without-command",
@@ -744,7 +753,7 @@
     "description": "Cursor hook is missing the required command field",
     "sourceUrl": "https://cursor.com/docs/hooks",
     "capture": "cursor-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "cursor.hook.missing-script",
@@ -762,7 +771,7 @@
     "description": "Cursor hook registered under an event that is never dispatched",
     "sourceUrl": "https://cursor.com/docs/hooks",
     "capture": "cursor-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "cursor.hook.unknown-handler-type",
@@ -771,7 +780,7 @@
     "description": "Cursor hook declares a type other than command or prompt",
     "sourceUrl": "https://cursor.com/docs/hooks",
     "capture": "cursor-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "cursor.mcp.no-launch",
@@ -780,7 +789,7 @@
     "description": "Cursor MCP server declares neither command nor url",
     "sourceUrl": "https://cursor.com/docs/context/mcp",
     "capture": "cursor-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "cursor.rule.too-large",
@@ -789,7 +798,7 @@
     "description": "Cursor project rule exceeds the 500-line recommendation",
     "sourceUrl": "https://cursor.com/docs/rules",
     "capture": "cursor-rules.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "devin.hook.command-without-command",
@@ -861,7 +870,7 @@
     "description": "Factory custom droid has an empty system prompt body",
     "sourceUrl": "https://docs.factory.com/harness/subagents",
     "capture": "factory-agents.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.droid.invalid-name",
@@ -870,7 +879,7 @@
     "description": "Factory custom droid name is missing or does not match ^[a-z0-9-_]+$",
     "sourceUrl": "https://docs.factory.com/harness/subagents",
     "capture": "factory-agents.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.command-without-command",
@@ -879,7 +888,7 @@
     "description": "Factory Droid command hook is missing the command field",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.invalid-group",
@@ -888,7 +897,7 @@
     "description": "Factory Droid hook group has no hooks array",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.missing-script",
@@ -906,7 +915,7 @@
     "description": "Factory Droid hook registered under an event name that is never dispatched",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.unknown-handler-type",
@@ -915,7 +924,7 @@
     "description": "Factory Droid hook type is missing or is not command",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.mcp.no-launch",
@@ -924,7 +933,7 @@
     "description": "Factory Droid MCP server has neither command nor url",
     "sourceUrl": "https://docs.factory.com/harness/mcp",
     "capture": "factory-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "gemini.hook.command-without-command",
@@ -996,7 +1005,7 @@
     "description": "Goose extension declares type sse, which Goose does not support",
     "sourceUrl": "https://goose-docs.ai/docs/guides/config-files/",
     "capture": "goose-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.hook.command-without-command",
@@ -1005,7 +1014,7 @@
     "description": "Grok command hook is missing the command field",
     "sourceUrl": "https://docs.x.ai/build/features/hooks",
     "capture": "grok-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.hook.http-without-url",
@@ -1014,7 +1023,7 @@
     "description": "Grok http hook is missing the url field",
     "sourceUrl": "https://docs.x.ai/build/features/hooks",
     "capture": "grok-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.hook.invalid-group",
@@ -1023,7 +1032,7 @@
     "description": "Grok hook group is missing the required nested hooks array, or matcher is not a string",
     "sourceUrl": "https://docs.x.ai/build/features/hooks",
     "capture": "grok-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.hook.missing-script",
@@ -1041,7 +1050,7 @@
     "description": "Grok hook registered under an event that is never dispatched",
     "sourceUrl": "https://docs.x.ai/build/features/hooks",
     "capture": "grok-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.hook.unknown-handler-type",
@@ -1050,7 +1059,7 @@
     "description": "Grok hook uses a handler type other than command or http, or omits the required type",
     "sourceUrl": "https://docs.x.ai/build/features/hooks",
     "capture": "grok-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.mcp.no-launch",
@@ -1059,7 +1068,7 @@
     "description": "Grok MCP server declares neither command nor url",
     "sourceUrl": "https://docs.x.ai/build/features/mcp-servers",
     "capture": "grok-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "grok.skill.missing-frontmatter",
@@ -1068,7 +1077,7 @@
     "description": "Grok SKILL.md has no YAML frontmatter block",
     "sourceUrl": "https://docs.x.ai/build/features/skills-plugins-marketplaces",
     "capture": "grok-skills.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "kiro.hook.command-without-command",
@@ -1077,7 +1086,7 @@
     "description": "Kiro command hook is missing the command field",
     "sourceUrl": "https://kiro.dev/docs/hooks/",
     "capture": "kiro-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "kiro.hook.invalid-group",
@@ -1086,7 +1095,7 @@
     "description": "Kiro hook file is missing version v1 or a hooks array",
     "sourceUrl": "https://kiro.dev/docs/hooks/",
     "capture": "kiro-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "kiro.hook.missing-script",
@@ -1104,7 +1113,7 @@
     "description": "Kiro agent hook is missing the required prompt field",
     "sourceUrl": "https://kiro.dev/docs/hooks/",
     "capture": "kiro-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "kiro.hook.unknown-event",
@@ -1113,7 +1122,7 @@
     "description": "Kiro hook registered under a trigger that is never dispatched",
     "sourceUrl": "https://kiro.dev/docs/ide/whats-new-v1/hooks/",
     "capture": "kiro-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "kiro.hook.unknown-handler-type",
@@ -1122,7 +1131,7 @@
     "description": "Kiro hook action type is missing or is not command or agent",
     "sourceUrl": "https://kiro.dev/docs/hooks/",
     "capture": "kiro-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "mcp.command-missing",
@@ -1149,7 +1158,7 @@
     "description": "MCP env value is a literal secret-shaped key instead of interpolation",
     "sourceUrl": "https://code.claude.com/docs/en/mcp",
     "capture": "mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "opencode.mcp.command-not-array",
@@ -1158,7 +1167,7 @@
     "description": "OpenCode V2 local MCP command is not an argv array",
     "sourceUrl": "https://opencode.ai/v2/docs/mcp-servers",
     "capture": "opencode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "opencode.mcp.invalid-launch-for-type",
@@ -1167,7 +1176,7 @@
     "description": "OpenCode MCP server launch field does not match its type",
     "sourceUrl": "https://opencode.ai/v2/docs/mcp-servers",
     "capture": "opencode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "opencode.mcp.local-without-command",
@@ -1176,7 +1185,7 @@
     "description": "OpenCode local MCP server declares no command",
     "sourceUrl": "https://opencode.ai/v2/docs/mcp-servers",
     "capture": "opencode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "opencode.mcp.missing-type",
@@ -1185,7 +1194,7 @@
     "description": "OpenCode MCP server is missing type local or remote",
     "sourceUrl": "https://opencode.ai/v2/docs/mcp-servers",
     "capture": "opencode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "opencode.mcp.no-launch",
@@ -1194,7 +1203,7 @@
     "description": "OpenCode MCP server declares neither command nor url",
     "sourceUrl": "https://opencode.ai/v2/docs/mcp-servers",
     "capture": "opencode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "opencode.mcp.remote-without-url",
@@ -1203,7 +1212,7 @@
     "description": "OpenCode remote MCP server declares no url",
     "sourceUrl": "https://opencode.ai/v2/docs/mcp-servers",
     "capture": "opencode-mcp.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "qwen.hook.command-without-command",
@@ -1293,7 +1302,7 @@
     "description": "Claude skill names + descriptions exceed the listing character budget",
     "sourceUrl": "https://code.claude.com/docs/en/skills",
     "capture": "skills.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "skill.duplicate-description",
@@ -1347,7 +1356,7 @@
     "description": "VS Code command hook is missing the command field",
     "sourceUrl": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
     "capture": "vscode-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "vscode.hook.invalid-group",
@@ -1356,7 +1365,7 @@
     "description": "VS Code hook group has a matcher but no hooks array",
     "sourceUrl": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
     "capture": "vscode-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "vscode.hook.missing-script",
@@ -1374,16 +1383,16 @@
     "description": "VS Code hook registered under an event name that is never dispatched",
     "sourceUrl": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
     "capture": "vscode-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "vscode.hook.unknown-handler-type",
     "severity": "error",
     "provenance": "spec-required",
-    "description": "VS Code hook uses a handler type other than the required type command",
+    "description": "VS Code hook declares a handler type other than command",
     "sourceUrl": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
     "capture": "vscode-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "vscode.mcp.no-launch",
@@ -1392,7 +1401,7 @@
     "description": "VS Code MCP server declares neither command nor url",
     "sourceUrl": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
     "capture": "vscode-mcp.md",
-    "lastVerified": "2026-11-12"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "windsurf.hook.command-without-command",

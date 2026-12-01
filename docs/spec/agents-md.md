@@ -1,7 +1,7 @@
 # AGENTS.md — portable instruction files
 
 **Source:** https://agents.md/
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** nested `AGENTS.md` discovery, `budget.agents-md` (heuristic only)
 
 ## Required fields

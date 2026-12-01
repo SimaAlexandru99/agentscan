@@ -1,7 +1,7 @@
 # Command Code memory
 
 **Source:** https://commandcode.ai/docs/memory
-**Read:** 2026-08-31
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-08-31
 **Depends on it:** discovery of `AGENTS.md` / `.commandcode/AGENTS.md` per directory; no
 hard error for unresolved `@path` imports
 

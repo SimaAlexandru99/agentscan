@@ -148,8 +148,33 @@ function checkHookShape(facts: Facts): Finding[] {
   return out;
 }
 
+/**
+ * Codex hooks are on by default; `[features] hooks = false` turns every
+ * hooks.json and inline `[hooks]` source off. One finding per hooks file.
+ * See docs/spec/codex-hooks.md.
+ */
+function checkCodexHooksDisabled(facts: Facts): Finding[] {
+  const disabledBy = facts.codexHooksDisabledBy;
+  if (disabledBy === undefined) {
+    return [];
+  }
+  const files = [...new Set(facts.hooks.filter((hook) => hook.source === "codex-hooks").map((hook) => hook.path))];
+  return files.map((path) =>
+    make("codex.hook.disabled", `hook:${path}`, {
+      message: `Codex hooks in ${path} never run: the hooks feature is off in ${disabledBy}`,
+      reason:
+        "Codex runs hooks from hooks.json and inline [hooks] only while the hooks feature is on. It is on by default, and this config turns it off (`hooks = false`, or the deprecated `codex_hooks = false`), so every hook in the file is skipped. If that is deliberate, remove the hooks or ignore this finding; if not, the guard they describe is not in effect.",
+      evidence: [
+        { kind: "hook", value: path },
+        { kind: "config", value: disabledBy },
+      ],
+      suggest: `Remove \`hooks = false\` (or \`codex_hooks = false\`) from [features] in ${disabledBy}, or delete the unused hooks`,
+    }),
+  );
+}
+
 export function checkHooks(facts: Facts): Finding[] {
-  const out: Finding[] = [...checkHookShape(facts)];
+  const out: Finding[] = [...checkHookShape(facts), ...checkCodexHooksDisabled(facts)];
   // One HookFact per command occurrence, so the same guard under two matchers —
   // the canonical shape — produced two findings sharing one id, and `explain`
   // could reach only the first.

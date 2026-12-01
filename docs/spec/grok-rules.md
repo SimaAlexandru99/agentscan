@@ -1,7 +1,7 @@
 # Grok Build project rules and AGENTS.md family
 
 **Source:** https://docs.x.ai/build/features/project-rules
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** discovery of `.grok/rules/*.md`, `Agents.md`, `AGENT.md`
 
 Also consulted: https://docs.x.ai/build/features/skills-plugins-marketplaces

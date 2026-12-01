@@ -1,7 +1,7 @@
 # Copilot CLI hooks
 
 **Source:** https://docs.github.com/en/copilot/reference/hooks-reference
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Re-read:** 2026-09-07
 **Depends on it:** `copilot.hook.*`, `.github/hooks` `version: 1` detection,
 inline settings hooks (`src/facts/hook-schema.ts`, `src/discover/hooks.ts`)
@@ -133,6 +133,13 @@ Copilot-only (never valid on a native VS Code file): `sessionEnd`,
 PascalCase VS Code names are also accepted in a `version: 1` file (quoted:
 "VS Code compatible format — Configure the event name in PascalCase (for
 example, `SessionStart`)").
+
+OPEN (2026-12-01): the live page puts the "Runtime names [...] are accepted"
+row in the table for hooks "in a custom agent's frontmatter [...] only while
+that agent is selected", which also allows `type: "http"` there. agentscan still
+parses `.github/agents/*.md` frontmatter hooks as `vscode-native` (plan 051), so
+camelCase events and `http` handlers in a Copilot agent file are reported. Left
+for an owner decision because the same files are VS Code custom agents.
 
 CHANGED-MEANING (2026-11-14, Event names row, Behavior Details table): new
 quote "Runtime names such as postToolUse and aliases such as PostToolUse are

@@ -32,7 +32,7 @@ drift. Two page hashes moved; both were re-read:
 
 Spot-checked against live pages (no check-code change):
 
-- Claude: 33 hook events; handler `type` enum; `streamable-http` alias; reserved MCP names
+- Claude: 34 hook events; handler `type` enum; `streamable-http` alias; reserved MCP names
 - Grok: 14 events; `command` / `http`
 - Windsurf: 12 snake_case events; `command` or `powershell`; MCP `serverUrl` or `url`; 12k / 6k rule budgets; `trigger`
 - Agent Skills: required `name` / `description`; unicode lowercase; `metadata` map; 500-line rec
@@ -113,7 +113,7 @@ Source: https://code.claude.com/docs/en/hooks
 
 | id | sev | provenance | verdict | note |
 |----|-----|------------|---------|------|
-| `claude.hook.unknown-event` | error | spec-required | holds | 33 names in the event table; matches `KNOWN_HOOK_EVENTS` exactly |
+| `claude.hook.unknown-event` | error | spec-required | holds | 34 names in the event table; matches `KNOWN_HOOK_EVENTS` exactly |
 | `claude.hook.missing-script` | error | internal-consistency | holds | new `args` exec form already walked; `${CLAUDE_PLUGIN_DATA}` is skipped, not guessed |
 | `claude.hook.invalid-group` | error | internal-consistency | holds | every official example nests `{ matcher, hooks }` |
 | `claude.hook.command-without-command` | error | spec-required | holds | "`command` — yes" |

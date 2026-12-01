@@ -1,7 +1,7 @@
 # Codex custom agents
 
 **Source:** https://learn.chatgpt.com/docs/agent-configuration/subagents
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `codex.agent.missing-field`
 
 Quoted:

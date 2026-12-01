@@ -1,7 +1,8 @@
 # Codex hooks
 
 **Source:** https://learn.chatgpt.com/docs/hooks
-**Read:** 2026-11-12
+**Read:** 2026-12-01 (`[features] hooks` re-read: on by default, `codex_hooks`
+is a deprecated alias; `codex.hook.disabled` added). Earlier: 2026-11-12.
 **Depends on it:** `codex.hook.*`
 
 ## Files
@@ -15,7 +16,27 @@
 
 Both files in one layer are inventoried. The page says a layer that contains both warns at startup and merges them; that warning is not a finding. A higher layer does not replace a lower one. Project hooks load only when that `.codex/` layer is trusted; this scanner inventories the files anyway and does not model trust.
 
-Unread: plugin `hooks/hooks.json`, `requirements.toml`, managed policy, system `/etc/codex`, and profile `$CODEX_HOME/<name>.config.toml`. `[features] hooks = false` turns hooks off at runtime and is not a shape error. `auth.json` is never opened.
+Unread: plugin `hooks/hooks.json`, `requirements.toml`, managed policy, system `/etc/codex`, and profile `$CODEX_HOME/<name>.config.toml`. `auth.json` is never opened.
+
+## `[features] hooks` (2026-12-01)
+
+Quoted (https://learn.chatgpt.com/docs/hooks, "Turn hooks off"): "Hooks are
+enabled by default. To turn them off in config.toml, set: `[features] hooks =
+false`. Use hooks as the feature key. codex_hooks still works as a deprecated
+alias." The config reference agrees: "`features.hooks` — Enable lifecycle hooks
+loaded from hooks.json or inline [hooks] config. `features.codex_hooks` is a
+deprecated alias."
+
+`codex.hook.disabled` (warning) fires once per Codex hooks file when the
+effective value is `false`. Effective value: `hooks` wins over `codex_hooks` in
+one file; the nearest project `.codex/config.toml` on the walk-up wins; the user
+`config.toml` counts only under `--global` and only when no project layer sets
+it. A missing key is "on", never a finding. It is a warning, not an error,
+because turning hooks off is a deliberate setting; the finding says the hooks
+are dead, which is true either way. A `[hooks]` table that holds only
+`[hooks.state]` trust records has no hooks, so it is not reported.
+`requirements.toml` (which can pin `[features].hooks = true` for managed hooks)
+stays unread.
 
 ## Shape
 

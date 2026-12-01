@@ -1,7 +1,7 @@
 # MCP configuration
 
 **Source:** https://code.claude.com/docs/en/mcp
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `claude.mcp.no-launch`, `claude.mcp.url-without-type`, `claude.mcp.reserved-name`, `mcp.hardcoded-secret`, `mcp.literal-env`, `mcp.literal-credential`, `mcp.command-missing`
 
 ## Shared path `.mcp.json`
@@ -67,8 +67,17 @@ projects' local servers stay unread. If both keys are absent the file
 is ignored — it is a mixed user file, not an MCP-only document, and a
 missing `mcpServers` is not `config.unreadable`. Same-name servers in
 project `.mcp.json`, user scope, and matching local scope are all
-inventoried (`claudeMcpLayer` distinguishes the home-file layers); the
-page does not quote a replace rule.
+inventoried (`claudeMcpLayer` distinguishes the home-file layers).
+
+Changed 2026-12-01, "Scope hierarchy and precedence": "When the same server is
+defined in more than one place, Claude Code connects to it once, using the
+definition from the highest-precedence source. The entire server entry from
+that source is used; fields are not merged across scopes." Order: local,
+project, user, plugin-provided, claude.ai connectors. agentscan does not yet
+shadow lower-scope same-name MCP entries, so a broken user-scope copy of a
+server that a local entry overrides can still be reported. Follow-up, not acted
+on here. The page also notes desktop-app connectors registered as in-process
+`type: "sdk"` servers; those never appear in a config file agentscan reads.
 
 Quoted (read 2026-09-03):
 

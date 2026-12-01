@@ -2,7 +2,7 @@
 
 **Source:** https://opencode.ai/docs/mcp-servers/ (V2 canonical; `/v2/docs/mcp-servers` 301s here)
 **Also:** https://opencode.ai/v1/docs/mcp-servers/ (V1; moved from `/docs/mcp-servers/`, which now serves V2)
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Re-read:** 2026-09-07
 **Depends on it:** `opencode.mcp.no-launch`, `opencode.mcp.missing-type`,
 `opencode.mcp.local-without-command`, `opencode.mcp.remote-without-url`,

@@ -5,6 +5,7 @@ import {
   CODEX_SHORT_TIMEOUT_MIN,
 } from "../facts/codex";
 import { DEVIN_HOOK_HANDLER_TYPES } from "../facts/devin";
+import { FACTORY_HOOK_SETTING_KEYS } from "../facts/factory";
 import { providerHome } from "../facts/providers";
 import { GEMINI_HOOK_HANDLER_TYPES } from "../facts/gemini";
 import { GROK_HOOK_HANDLER_TYPES } from "../facts/grok";
@@ -294,15 +295,30 @@ function claudeHookFromEntry(item: Record<string, unknown>, ctx: HookContext): H
   return commandFactsFromLaunches(ctx, item, "command-without-command");
 }
 
+/**
+ * Local harness (docs/spec/vscode-hooks.md, read 2026-12-01): "The Local parser
+ * also accepts entries without type as command hooks", and "Local accepts bash
+ * as a fallback for linux and osx, and powershell as a fallback for windows"
+ * when no `command` or OS override applies.
+ */
 function vscodeNativeHookFromEntry(item: Record<string, unknown>, ctx: HookContext): HookFact[] {
-  const typeRaw = typeof item.type === "string" ? item.type : undefined;
-  if (typeRaw !== "command") {
+  if (item.type !== undefined && item.type !== "command") {
     return [
       baseFact(ctx, {
         defect: "unknown-handler-type",
         unknownHandlerType: unknownTypeLabel(item),
       }),
     ];
+  }
+  if (item.command === undefined) {
+    const own = nonemptyString(ctx.hostPlatform === "win32" ? item.powershell : item.bash);
+    if (own !== undefined) {
+      return commandFactsFromLaunches(ctx, { ...item, command: own }, "command-without-command");
+    }
+    // The fallback for the other OS family runs there; this host cannot check it.
+    if (nonemptyString(item.bash) !== undefined || nonemptyString(item.powershell) !== undefined) {
+      return [baseFact(ctx, { handlerType: "command" })];
+    }
   }
   return commandFactsFromLaunches(ctx, item, "command-without-command");
 }
@@ -762,6 +778,9 @@ export function hooksFromObject(
   const nestedOnly = HOOK_PROFILES[profile].layout === "nested";
   const facts: HookFact[] = [];
   for (const [event, groups] of Object.entries(hooks as Record<string, unknown>)) {
+    if (profile === "factory" && FACTORY_HOOK_SETTING_KEYS.has(event) && typeof groups === "boolean") {
+      continue;
+    }
     if (!Array.isArray(groups)) {
       io.errors.push({
         path: filePath,

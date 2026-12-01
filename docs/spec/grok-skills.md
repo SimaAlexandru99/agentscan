@@ -1,7 +1,7 @@
 # Grok Build skills
 
 **Source:** https://docs.x.ai/build/features/skills-plugins-marketplaces
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `grok.skill.missing-frontmatter`, `skill.missing-skill-md`,
 `skill.broken-reference`
 

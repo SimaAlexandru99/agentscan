@@ -1,7 +1,7 @@
 # Agent definitions — frontmatter
 
 **Source:** https://code.claude.com/docs/en/sub-agents
-**Read:** 2026-11-13
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-13
 **Depends on it:** `claude.agent.missing-frontmatter`, `claude.agent.missing-description`,
 `claude.agent.missing-name`, `claude.agent.invalid-name`, `claude.agent.duplicate-name`
 (`src/checks/agents.ts`)

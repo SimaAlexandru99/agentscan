@@ -25,12 +25,13 @@ export type HookHandlerType = "command" | "http" | "mcp_tool" | "prompt" | "agen
 /** Copilot CLI handler `type` values. See docs/spec/copilot-hooks.md. */
 export const COPILOT_HANDLER_TYPES = new Set(["command", "http", "prompt"]);
 
-/** Source: docs/spec/hook-events.md (read 2026-08-31) */
+/** Source: docs/spec/hook-events.md (read 2026-12-01) */
 export const KNOWN_HOOK_EVENTS = new Set([
   "SessionStart",
   "Setup",
   "UserPromptSubmit",
   "UserPromptExpansion",
+  "PreSkillShellCommand",
   "PreToolUse",
   "PermissionRequest",
   "PermissionDenied",
@@ -158,6 +159,7 @@ const CLAUDE_COMMAND_HTTP_MCP_EVENTS = new Set([
   "PostModelSwitch",
   "PreCompact",
   "PreModelSwitch",
+  "PreSkillShellCommand",
   "SessionEnd",
   "StopFailure",
   "SubagentStart",
@@ -166,7 +168,10 @@ const CLAUDE_COMMAND_HTTP_MCP_EVENTS = new Set([
 ]);
 
 /** Claude events that accept command and mcp_tool only (no http, prompt, or agent). */
-const CLAUDE_COMMAND_MCP_EVENTS = new Set(["SessionStart", "Setup"]);
+const CLAUDE_COMMAND_MCP_EVENTS = new Set(["SessionStart"]);
+
+/** hooks.md (2026-12-01): "Setup supports only command hooks." */
+const CLAUDE_COMMAND_ONLY_EVENTS = new Set(["Setup"]);
 
 export function claudeHandlerCompatible(event: string, type: HookHandlerType): boolean {
   if (!KNOWN_HOOK_EVENTS.has(event)) {
@@ -177,6 +182,9 @@ export function claudeHandlerCompatible(event: string, type: HookHandlerType): b
   }
   if (CLAUDE_NO_AGENT_EVENTS.has(event)) {
     return type !== "agent";
+  }
+  if (CLAUDE_COMMAND_ONLY_EVENTS.has(event)) {
+    return type === "command";
   }
   if (CLAUDE_COMMAND_MCP_EVENTS.has(event)) {
     return type === "command" || type === "mcp_tool";

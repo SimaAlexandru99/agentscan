@@ -13,6 +13,30 @@ intermediate commit that this train does not cut.
 
 ## Unreleased
 
+## 2.5.0 — 2026-12-01
+
+Spec refresh: every vendor page `spec:check` flagged was re-read on
+2026-12-01 against its capture (`docs/spec/`). **164 checks**, **757 tests**.
+
+- Claude Code: `PreSkillShellCommand` is a known hook event (34 events). It
+  takes `command`, `http`, and `mcp_tool` handlers. `Setup` now accepts only
+  `command` hooks, so an `mcp_tool` hook there is
+  `claude.hook.incompatible-handler`.
+- Claude Code: a command hook with an `args` array, even `"args": []`, is exec
+  form. Its `command` is one executable path and is never shell-split, so
+  `/opt/my tools/run.sh` is no longer reported as a missing `/opt/my`.
+- Codex: new `codex.hook.disabled` warning. Hooks are on by default;
+  `[features] hooks = false` (or the deprecated `codex_hooks = false`) turns
+  every `hooks.json` and inline `[hooks]` source off. The nearest project
+  `config.toml` wins; the user one counts under `--global`.
+- An empty `{}` MCP or settings file, and a Gemini `settings.json` with no
+  `mcpServers` key, are no longer `config.unreadable`.
+- Factory Droid: `settings.local.json` and `settings.json` `hooks` are read
+  beside `hooks.json`, which replaces the same event in `settings.json` (even
+  as `[]`). A `hooksDisabled` key in a hooks map is no longer an invalid event.
+- VS Code Local hooks: an entry without `type` is a command hook, and a
+  `bash` / `powershell` fallback counts as its command.
+
 ## 2.4.0 — 2026-11-15
 
 - `check --global-only` scans only the documented global locations, with no
