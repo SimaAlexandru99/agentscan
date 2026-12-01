@@ -5,6 +5,7 @@ import {
   CODEX_SHORT_TIMEOUT_MIN,
 } from "../facts/codex";
 import { DEVIN_HOOK_HANDLER_TYPES } from "../facts/devin";
+import { FACTORY_HOOK_SETTING_KEYS } from "../facts/factory";
 import { providerHome } from "../facts/providers";
 import { GEMINI_HOOK_HANDLER_TYPES } from "../facts/gemini";
 import { GROK_HOOK_HANDLER_TYPES } from "../facts/grok";
@@ -762,6 +763,9 @@ export function hooksFromObject(
   const nestedOnly = HOOK_PROFILES[profile].layout === "nested";
   const facts: HookFact[] = [];
   for (const [event, groups] of Object.entries(hooks as Record<string, unknown>)) {
+    if (profile === "factory" && FACTORY_HOOK_SETTING_KEYS.has(event) && typeof groups === "boolean") {
+      continue;
+    }
     if (!Array.isArray(groups)) {
       io.errors.push({
         path: filePath,

@@ -888,7 +888,7 @@
     "description": "Factory Droid command hook is missing the command field",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.invalid-group",
@@ -897,7 +897,7 @@
     "description": "Factory Droid hook group has no hooks array",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.missing-script",
@@ -915,7 +915,7 @@
     "description": "Factory Droid hook registered under an event name that is never dispatched",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.hook.unknown-handler-type",
@@ -924,7 +924,7 @@
     "description": "Factory Droid hook type is missing or is not command",
     "sourceUrl": "https://docs.factory.com/harness/hooks",
     "capture": "factory-hooks.md",
-    "lastVerified": "2026-11-14"
+    "lastVerified": "2026-12-01"
   },
   {
     "id": "factory.mcp.no-launch",

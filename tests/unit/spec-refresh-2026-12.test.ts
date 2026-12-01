@@ -224,3 +224,36 @@ describe("codex.hook.disabled", () => {
     );
   });
 });
+
+describe("Factory hooks page, read 2026-12-01", () => {
+  const cmd = (command: string) => [{ hooks: [{ type: "command", command }] }];
+
+  test("hooksDisabled at the top of hooks.json or inside settings hooks is not an event", () => {
+    const root = mkPinnedProject("agentscan-factory-disabled-");
+    write(root, ".factory/hooks.json", JSON.stringify({ hooksDisabled: false, Stop: cmd("echo stop") }));
+    write(root, ".factory/settings.local.json", JSON.stringify({ hooks: { hooksDisabled: true } }));
+    const scan = findingsFor(root);
+    expect(scan.facts.configErrors).toEqual([]);
+    expect(scan.findings.map((f) => f.ruleId)).not.toContain("factory.hook.unknown-event");
+  });
+
+  test("hooks.json replaces the same event in settings.json, even with []", () => {
+    const root = mkPinnedProject("agentscan-factory-replace-");
+    write(root, ".factory/hooks.json", JSON.stringify({ Stop: [], PreToolUse: cmd("echo pre") }));
+    write(
+      root,
+      ".factory/settings.json",
+      JSON.stringify({ hooks: { Stop: cmd("./gone-stop.sh"), PreToolUse: cmd("./gone-pre.sh"), SessionEnd: cmd("./gone-end.sh") } }),
+    );
+    const missing = findings(root)
+      .filter((f) => f.ruleId === "factory.hook.missing-script")
+      .map((f) => f.subject);
+    expect(missing).toEqual(["hook:SessionEnd:./gone-end.sh"]);
+  });
+
+  test("settings.local.json hooks are read", () => {
+    const root = mkPinnedProject("agentscan-factory-local-");
+    write(root, ".factory/settings.local.json", JSON.stringify({ hooks: { BeforeTool: cmd("echo x") } }));
+    expect(ruleIds(root)).toContain("factory.hook.unknown-event");
+  });
+});

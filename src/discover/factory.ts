@@ -23,23 +23,37 @@ function standaloneHooks(filePath: string, projectRoot: string, io: ScanIO, unwr
   });
 }
 
+const FACTORY_SETTINGS_HOOKS = { source: "settings" as const, sourceProvider: "factory" as const, profile: "factory" as const };
+
 /**
- * `hooks.json` (and the project's legacy `hooks/hooks.json`); only when neither
- * exists, the `hooks` key of `settings.json`. See docs/spec/factory-hooks.md.
+ * One settings directory, highest precedence first: `settings.local.json`
+ * `hooks`, then `hooks.json` (the project's legacy `hooks/hooks.json` only
+ * while `hooks.json` is absent), then `settings.json` `hooks`. An event that
+ * `hooks.json` defines, even as `[]`, replaces that event in the same
+ * directory's `settings.json`. See docs/spec/factory-hooks.md.
  */
 function factoryHooks(factoryDir: string, projectRoot: string, io: ScanIO, legacy: boolean): HookFact[] {
-  const files = [join(factoryDir, "hooks.json"), ...(legacy ? [join(factoryDir, "hooks", "hooks.json")] : [])];
-  if (!files.some((file) => existsSync(file))) {
-    // The settings.json fallback is documented for the user file only (factory-hooks.md, Unverified for projects).
-    if (legacy) return [];
-    return readHooksFile(
-      join(factoryDir, "settings.json"),
-      { source: "settings", sourceProvider: "factory", profile: "factory" },
-      { project: projectRoot },
-      io,
-    );
+  const bases = { project: projectRoot };
+  const main = join(factoryDir, "hooks.json");
+  const legacyFile = join(factoryDir, "hooks", "hooks.json");
+  const standalone = existsSync(main) ? main : legacy && existsSync(legacyFile) ? legacyFile : undefined;
+  const replaced = new Set<string>();
+  if (standalone !== undefined) {
+    const doc = readHooksDocument(standalone, io);
+    const map = standalone === legacyFile && isRecord(doc?.hooks) ? doc.hooks : doc;
+    for (const [event, groups] of Object.entries(map ?? {})) {
+      if (Array.isArray(groups)) {
+        replaced.add(event);
+      }
+    }
   }
-  return files.flatMap((file, index) => standaloneHooks(file, projectRoot, io, index > 0));
+  return [
+    ...readHooksFile(join(factoryDir, "settings.local.json"), FACTORY_SETTINGS_HOOKS, bases, io),
+    ...(standalone === undefined ? [] : standaloneHooks(standalone, projectRoot, io, standalone === legacyFile)),
+    ...readHooksFile(join(factoryDir, "settings.json"), FACTORY_SETTINGS_HOOKS, bases, io).filter(
+      (hook) => !replaced.has(hook.event),
+    ),
+  ];
 }
 
 function factoryMcp(factoryDir: string, projectRoot: string, io: ScanIO): McpFact[] {
