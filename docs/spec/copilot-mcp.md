@@ -1,7 +1,7 @@
 # Copilot CLI MCP
 
 **Source:** https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `vscode.mcp.no-launch`, `mcp.command-missing`
 
 Quoted (`mcp-config.json` section):

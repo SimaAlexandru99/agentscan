@@ -1,7 +1,7 @@
 # VS Code custom instructions
 
 **Source:** https://code.visualstudio.com/docs/agent-customization/custom-instructions
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Reference (format and location tables, 2026-11-14):** https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference
 **Depends on it:** discovery of `.github/copilot-instructions.md` and
 `.github/instructions/*.instructions.md`

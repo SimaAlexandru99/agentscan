@@ -1,7 +1,7 @@
 # Antigravity hooks
 
 **Source:** https://antigravity.google/docs/hooks
-**Read:** 2026-11-12
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-12
 **Depends on it:** `antigravity.hook.*`
 
 The App, CLI, and IDE sections quote the same two paths. This is not Gemini

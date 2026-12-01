@@ -1,7 +1,7 @@
 # Cursor project rules
 
 **Source:** https://cursor.com/docs/rules
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `cursor.rule.too-large`, `.cursor/rules/**/*.mdc` discovery
 
 ## Location and extension

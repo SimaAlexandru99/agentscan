@@ -1,7 +1,7 @@
 # Antigravity rules
 
 **Source:** https://antigravity.google/docs/rules
-**Read:** 2026-11-12
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-12
 **Depends on it:** `antigravity.rule.*`
 
 Rules are cumulative. The scanner opens the workspace files below on the

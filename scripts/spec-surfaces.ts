@@ -128,7 +128,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "AGENTS.md",
     surface: "instructions",
-    lastVerified: "2026-09-02",
+    lastVerified: "2026-12-01",
     url: "https://agents.md/",
   },
   {
@@ -179,7 +179,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "codex",
     surface: "mcp",
-    lastVerified: "2026-09-02",
+    lastVerified: "2026-12-01",
     url: "https://developers.openai.com/codex/config-advanced",
   },
   {
@@ -190,13 +190,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "vscode",
     surface: "instructions",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-01",
     url: "https://code.visualstudio.com/docs/agent-customization/custom-instructions",
   },
   {
     provider: "vscode",
     surface: "agents",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-01",
     url: "https://code.visualstudio.com/docs/agent-customization/custom-agents",
   },
   {
@@ -217,7 +217,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "cursor",
     surface: "skills",
-    lastVerified: "2026-09-02",
+    lastVerified: "2026-12-01",
     url: "https://cursor.com/docs/skills",
   },
   {
@@ -301,7 +301,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "commandcode",
     surface: "instructions",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-01",
     url: "https://commandcode.ai/docs/memory",
   },
   {
@@ -327,13 +327,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "grok",
     surface: "rules",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-01",
     url: "https://docs.x.ai/build/features/project-rules",
   },
   {
     provider: "grok",
     surface: "agents",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-01",
     url: "https://docs.x.ai/build/features/subagents",
   },
   {
@@ -398,13 +398,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "opencode",
     surface: "mcp",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-12-01",
     url: "https://opencode.ai/docs/mcp-servers/",
   },
   {
     provider: "cursor",
     surface: "hooks",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-12-01",
     url: "https://cursor.com/docs/reference/third-party-hooks",
   },
   {
@@ -420,7 +420,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "kiro",
     surface: "skills",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-12-01",
     url: "https://kiro.dev/docs/skills/",
   },
   {
@@ -444,7 +444,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "junie",
     surface: "skills",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-12-01",
     url: "https://junie.jetbrains.com/docs/agent-skills.html",
   },
   {

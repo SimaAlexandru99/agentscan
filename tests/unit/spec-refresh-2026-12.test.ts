@@ -257,3 +257,33 @@ describe("Factory hooks page, read 2026-12-01", () => {
     expect(ruleIds(root)).toContain("factory.hook.unknown-event");
   });
 });
+
+describe("VS Code Local hooks, read 2026-12-01", () => {
+  const hooksFile = (root: string, entry: Record<string, unknown>) =>
+    write(root, ".github/hooks/local.json", JSON.stringify({ hooks: { PreToolUse: [entry] } }));
+
+  test("an entry without type is a command hook", () => {
+    const root = mkPinnedProject("agentscan-vscode-untyped-");
+    hooksFile(root, { command: "echo ok" });
+    expect(ruleIds(root).filter((id) => id.startsWith("vscode.hook."))).toEqual([]);
+  });
+
+  test("a bash- or powershell-only entry has a command", () => {
+    const root = mkPinnedProject("agentscan-vscode-fallback-");
+    hooksFile(root, { type: "command", bash: "echo ok", powershell: "Write-Output ok" });
+    expect(ruleIds(root)).not.toContain("vscode.hook.command-without-command");
+  });
+
+  test("the host's fallback is path-checked", () => {
+    const root = mkPinnedProject("agentscan-vscode-fallback-missing-");
+    const key = process.platform === "win32" ? "powershell" : "bash";
+    hooksFile(root, { type: "command", [key]: "./gone.sh" });
+    expect(ruleIds(root)).toContain("vscode.hook.missing-script");
+  });
+
+  test("a present non-command type is still unknown", () => {
+    const root = mkPinnedProject("agentscan-vscode-http-");
+    hooksFile(root, { type: "http", url: "https://example.test" });
+    expect(ruleIds(root)).toContain("vscode.hook.unknown-handler-type");
+  });
+});

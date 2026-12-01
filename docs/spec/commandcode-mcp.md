@@ -1,7 +1,7 @@
 # Command Code MCP
 
 **Source:** https://commandcode.ai/docs/mcp
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `commandcode.mcp.no-launch`, `commandcode.mcp.invalid-transport`, `commandcode.mcp.http-without-url`, `commandcode.mcp.stdio-without-command`, `mcp.literal-credential`
 
 Also consulted: https://commandcode.ai/docs/settings (scopes, inline `mcp.servers`, files this scanner must not open)

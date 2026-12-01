@@ -2,7 +2,7 @@
 
 **Source:** https://cursor.com/docs/hooks
 **Also:** https://cursor.com/docs/reference/third-party-hooks
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (21 events, fields and paths unchanged; priority line shortened). Earlier: 2026-11-14
 **Re-read:** 2026-09-07
 **Depends on it:** `cursor.hook.unknown-event`, `cursor.hook.missing-script`,
 `cursor.hook.command-without-command`, `cursor.hook.unknown-handler-type`
@@ -16,8 +16,9 @@ Quoted:
 > Project hooks run in any trusted workspace and are checked into version
 > control with your project
 
-Quoted priority, highest to lowest: Enterprise → Team → Project → User →
-Claude files (third-party import). This tool reads project
+Quoted priority, highest to lowest (2026-12-01): "Enterprise → Team → Project
+→ User". The Claude files are now listed only on the third-party hooks page,
+still below User. This tool reads project
 `.cursor/hooks.json` always, and `~/.cursor/hooks.json` under `--global`.
 MDM and dashboard team hooks stay unread. Claude settings files stay on
 the Claude profile ([copilot-hooks.md](copilot-hooks.md) records the same

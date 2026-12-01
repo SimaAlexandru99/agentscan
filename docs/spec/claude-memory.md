@@ -1,7 +1,7 @@
 # Claude Code memory — CLAUDE.md and `.claude/rules/`
 
 **Source:** https://code.claude.com/docs/en/memory
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `budget.claude-md`, walk-up `CLAUDE.md` discovery, `.claude/rules/` inventory, `--global` user memory
 
 ## Project locations

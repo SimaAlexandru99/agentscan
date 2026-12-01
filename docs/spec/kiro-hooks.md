@@ -2,7 +2,7 @@
 
 **Source:** https://kiro.dev/docs/hooks/
 **Also:** https://kiro.dev/docs/ide/whats-new-v1/hooks/
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Re-read:** 2026-11-14 (https://kiro.dev/docs/hooks/types/ and
 https://kiro.dev/docs/cli/v3/hooks-migration/, updated November 6, 2026). The
 types page quotes `SessionEnd`, `PreCompact`, and `PostCompact`. Its

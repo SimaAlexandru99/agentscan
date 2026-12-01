@@ -1,7 +1,7 @@
 # Skills — SKILL.md frontmatter
 
 **Source:** https://code.claude.com/docs/en/skills
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `claude.skill.missing-frontmatter`, `claude.skill.missing-description`,
 `skill.description-budget`
 

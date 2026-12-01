@@ -1,7 +1,7 @@
 # Antigravity MCP
 
 **Source:** https://antigravity.google/docs/mcp
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (fields and paths unchanged; the `httpUrl` sentence is gone). Earlier: 2026-11-14
 **Re-read:** 2026-09-07
 **Depends on it:** `antigravity.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`
 
@@ -26,11 +26,12 @@ Quoted (2026-11-12):
 > **`serverUrl`** … You can also use `url`.
 
 `url` is an alias of `serverUrl`. An entry with only `url` is launchable.
-Quoted (2026-11-14):
+Quoted (2026-11-14, no longer on the page on 2026-12-01):
 
 > The legacy HTTP+SSE transport and the httpUrl field aren't supported.
 
-An entry that has only `httpUrl` is
+The 2026-12-01 page still lists only `command`, `serverUrl`, and `url` as launch
+fields, so an entry that has only `httpUrl` stays
 `antigravity.mcp.no-launch`.
 
 Optional fields include `args`, `env`, `cwd`, `headers`, `authProviderType`,

@@ -1,6 +1,6 @@
 # Numeric thresholds and their evidence
 
-**Read:** 2026-11-14. Every number a check asserts is listed here with what
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14. Every number a check asserts is listed here with what
 backs it. A threshold with no entry is a bug in this file or in the check.
 Every vendor figure below (200 lines, 1% / 1,536, 500 lines, 32 KiB, 500
 lines, 12,000 / 6,000 characters) was re-read on the source page on
@@ -40,7 +40,7 @@ Confidence: **high as a vendor recommendation.**
 ## Claude skill listing budget — `skill.description-budget` (vendor-recommendation)
 
 **Source:** https://code.claude.com/docs/en/skills
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (skills page re-read; numbers unchanged). Earlier: 2026-11-14
 
 Quoted:
 

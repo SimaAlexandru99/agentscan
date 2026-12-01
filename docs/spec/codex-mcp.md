@@ -2,7 +2,7 @@
 
 **Source:** https://learn.chatgpt.com/docs/extend/mcp
 **Also:** https://developers.openai.com/codex/config-advanced
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `codex.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`
 
 ## Files
@@ -69,7 +69,8 @@ Quoted (still on the page 2026-09-03):
 Applying Claude's `url`-without-`type` rule to Codex is a false positive.
 
 The 2026-09-03 page hash moved because the vendor added optional
-fields, not a new launch requirement: `experimental_environment`,
+fields, not a new launch requirement: `experimental_environment` (named
+`environment_id` on the 2026-12-01 page; also new there: `startup_readiness`),
 `auth` (`oauth` / `chatgpt`), `http_headers_helper`, `required`,
 `default_tools_approval_mode`, per-tool `approval_mode` /
 `output_token_limit`, `mcp_optional_startup_grace_ms`, and a longer

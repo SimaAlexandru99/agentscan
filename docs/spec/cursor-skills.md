@@ -1,7 +1,7 @@
 # Cursor skills
 
 **Source:** https://cursor.com/docs/skills
-**Read:** 2026-11-14
+**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `agent-skills.skill.*`, `skill.missing-skill-md`
 
 Cursor project skills live under `.cursor/skills` and `.agents/skills`. Both
