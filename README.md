@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/checks-164-111111?style=flat-square" alt="164 checks">
-  <img src="https://img.shields.io/badge/tests-695%20passing-111111?style=flat-square" alt="695 tests">
+  <img src="https://img.shields.io/badge/tests-757%20passing-111111?style=flat-square" alt="757 tests">
   <img src="https://img.shields.io/badge/network-none-111111?style=flat-square" alt="No network">
   <img src="https://img.shields.io/badge/writes-none-111111?style=flat-square" alt="Writes nothing">
   <img src="https://img.shields.io/badge/runs%20on-node%20%C2%B7%20bun-111111?style=flat-square" alt="Node or Bun">
