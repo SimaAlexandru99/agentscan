@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { mkPinnedProject, write } from "../helpers/tmp";
 import { findings, findingsFor, ruleIds } from "../helpers/scan";
+import { withHome } from "../helpers/env";
 
 function claudeHooks(root: string, hooks: Record<string, unknown>): void {
   write(root, ".claude/settings.json", JSON.stringify({ hooks }));
@@ -102,5 +103,43 @@ describe("Claude hooks page, read 2026-12-01", () => {
     });
     expect(findingsFor(root).facts.configErrors).toEqual([]);
     expect(ruleIds(root).filter((id) => id.startsWith("claude.hook."))).toEqual([]);
+  });
+});
+
+describe("an empty or MCP-less settings file is not a config error", () => {
+  const unreadable = (root: string, global = false) =>
+    findingsFor(root, global).facts.configErrors.map((err) => err.path);
+
+  for (const [rel, body] of [
+    [".gemini/settings.json", "{}"],
+    [".gemini/settings.json", '{"ui":{"theme":"dark"}}'],
+    [".cursor/mcp.json", "{}"],
+    [".mcp.json", "{}"],
+    [".vscode/mcp.json", "{}"],
+  ] as const) {
+    test(`${rel} ${body}`, () => {
+      const root = mkPinnedProject("agentscan-empty-settings-");
+      write(root, rel, body);
+      expect(unreadable(root)).toEqual([]);
+      expect(ruleIds(root)).not.toContain("config.unreadable");
+    });
+  }
+
+  test("user ~/.gemini/settings.json {} under --global", () => {
+    const home = mkPinnedProject("agentscan-empty-gemini-home-");
+    const root = mkPinnedProject("agentscan-empty-gemini-proj-");
+    write(home, ".gemini/settings.json", "{}");
+    withHome(home, () => {
+      expect(unreadable(root, true).filter((p) => p.includes(".gemini"))).toEqual([]);
+    });
+  });
+
+  test("a non-object mcpServers or a non-server root still errors", () => {
+    const gemini = mkPinnedProject("agentscan-bad-gemini-");
+    write(gemini, ".gemini/settings.json", '{"mcpServers": 5}');
+    expect(unreadable(gemini).some((p) => p.endsWith("settings.json"))).toBe(true);
+    const mcp = mkPinnedProject("agentscan-bad-mcp-");
+    write(mcp, ".mcp.json", '{"theme": "dark"}');
+    expect(unreadable(mcp).some((p) => p.endsWith(".mcp.json"))).toBe(true);
   });
 });

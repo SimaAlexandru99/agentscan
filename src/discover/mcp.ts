@@ -180,6 +180,11 @@ function serversFromObject(
   filePath: string,
   io: ScanIO,
 ): Record<string, unknown> | undefined {
+  // `{}` is a complete file with no servers. Gemini `settings.json` is a general
+  // settings file where `mcpServers` is one optional key. See docs/spec/gemini-mcp.md.
+  if (Object.keys(obj).length === 0 || (profile === "gemini-json" && !("mcpServers" in obj))) {
+    return {};
+  }
   if (profile === "vscode-json") {
     if (isRecord(obj.servers)) {
       return obj.servers;
