@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 set +e
+if [ ! -t 0 ]; then
+  hook_input=$(cat 2>/dev/null || true)
+  if printf '%s' "$hook_input" | grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true'; then
+    exit 0
+  fi
+fi
 ROOT="${CLAUDE_PROJECT_DIR:-}"
 if [ -z "$ROOT" ]; then
   ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
