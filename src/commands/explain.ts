@@ -7,6 +7,7 @@ import type { CommandResult } from "./result";
 export type ExplainOptions = {
   dir?: string;
   global?: boolean;
+  globalOnly?: boolean;
   configPath?: string;
 };
 

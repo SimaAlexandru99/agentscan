@@ -13,6 +13,9 @@ Quoted (2026-09-02): "Claude Code (`.claude/settings.json`) and Cursor
 (`.cursor/hooks.json`) hook files are read as well, including Cursor's
 camelCase event names." Those files keep their own provider schema here.
 
+The built-in hooks reference shipped in Grok Build 1.0.98 additionally documents
+`StopCancelled` as the observation-only event for an interrupted turn.
+
 ## Files
 
 | Scope | Path |

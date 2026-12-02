@@ -44,18 +44,20 @@ describe("Qwen Code (docs/spec/qwen-*.md)", () => {
         mcpServers: {
           py_tools: { command: "python", env: { API_KEY: "${EXTERNAL_API_KEY}" } },
           remote: { httpUrl: "https://example.com/mcp" },
+          grok_style: { command: "node", env: { API_KEY: "{{EXTERNAL_API_KEY}}" } },
           win_style: { url: "https://example.com/sse", env: { API_KEY: "%EXTERNAL_API_KEY%" } },
           dead: { args: ["x"] },
         },
       }),
     );
     const { facts, findings } = findingsFor(root);
-    expect(facts.mcp.map((s) => s.sourceProvider)).toEqual(["qwen", "qwen", "qwen", "qwen"]);
+    expect(facts.mcp.map((s) => s.sourceProvider)).toEqual(["qwen", "qwen", "qwen", "qwen", "qwen"]);
     const ids = findings.map((f) => `${f.ruleId}:${f.subject}`);
     expect(ids.filter((id) => id.startsWith("qwen.mcp.no-launch"))).toHaveLength(1);
     expect(ids.some((id) => id.startsWith("qwen.mcp.no-launch") && id.includes("mcp:dead@"))).toBe(true);
     // `%VAR%` is not Qwen interpolation; `${VAR}` is.
     expect(ids.filter((id) => id.startsWith("mcp.literal-env"))).toEqual([
+      expect.stringContaining("mcp:grok_style@"),
       expect.stringContaining("mcp:win_style@"),
     ]);
     // No Gemini underscore warning without a Qwen source.
@@ -79,12 +81,17 @@ describe("Qwen Code (docs/spec/qwen-*.md)", () => {
   test(".qwen/skills uses Qwen's wider name rule and no directory match", () => {
     const root = mkPinnedProject("agentscan-qwen-skills-");
     write(root, ".qwen/skills/review/SKILL.md", skillMd("Code_Review:v1.2"));
+    write(root, ".qwen/skills/bad/SKILL.md", "---\nname: has spaces\ndescription: Distinct description.\n---\n\nBody.\n");
     write(root, ".cursor/skills/review/SKILL.md", skillMd("Code_Review:v1.2"));
     const { facts, findings } = findingsFor(root);
     expect(facts.skills.some((s) => s.sourceProvider === "qwen")).toBe(true);
-    const qwenIds = findings.filter((f) => f.subject.includes(".qwen")).map((f) => f.ruleId);
-    expect(qwenIds).not.toContain("agent-skills.skill.invalid-name");
-    expect(qwenIds).not.toContain("agent-skills.skill.name-does-not-match-directory");
+    const hasPath = (f: (typeof findings)[number], part: string) =>
+      f.subject.includes(part) || f.evidence.some((e) => e.value.includes(part));
+    const qwenReview = findings.filter((f) => hasPath(f, ".qwen/skills/review"));
+    expect(qwenReview).toEqual([]);
+    const qwenBad = findings.filter((f) => hasPath(f, ".qwen/skills/bad")).map((f) => f.ruleId);
+    expect(qwenBad).toContain("agent-skills.skill.invalid-name");
+    expect(qwenBad).not.toContain("agent-skills.skill.name-does-not-match-directory");
     const cursorIds = findings.filter((f) => f.subject.includes(".cursor")).map((f) => f.ruleId);
     expect(cursorIds).toContain("agent-skills.skill.invalid-name");
   });

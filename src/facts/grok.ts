@@ -13,6 +13,7 @@ export const GROK_HOOK_EVENTS = new Set([
   "PermissionDenied",
   "Stop",
   "StopFailure",
+  "StopCancelled",
   "Notification",
   "SubagentStart",
   "SubagentStop",

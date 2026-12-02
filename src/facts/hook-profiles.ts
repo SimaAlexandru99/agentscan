@@ -117,6 +117,10 @@ export const PROFILES = {
     events: GROK_HOOK_EVENTS,
     ruleIdPrefix: "grok",
     defects: ["invalid-group", "command-without-command", "http-without-url", "unknown-handler-type"],
+    messages: {
+      "invalid-group": (event, detail) =>
+        detail === "matcher-not-string" ? `${event} hook matcher is not a string` : undefined,
+    },
     layout: "nested",
     fileSource: "grok-hooks",
   },
@@ -139,6 +143,10 @@ export const PROFILES = {
       "prompt-without-prompt",
       "unknown-handler-type",
     ],
+    messages: {
+      "invalid-group": (event, detail) =>
+        detail === "matcher-not-string" ? `${event} hook matcher is not a string` : undefined,
+    },
     layout: "nested",
     fileSource: "devin-hooks",
   },
@@ -176,6 +184,10 @@ export const PROFILES = {
     events: GEMINI_HOOK_EVENTS,
     ruleIdPrefix: "gemini",
     defects: ["invalid-group", "command-without-command", "unknown-handler-type"],
+    messages: {
+      "invalid-group": (event, detail) =>
+        detail === "matcher-not-string" ? `${event} hook matcher is not a string` : undefined,
+    },
     layout: "nested",
     fileSource: "gemini-settings",
   },

@@ -20,4 +20,4 @@ const NON_PERCENT_INTERPOLATED =
 export const INTERPOLATED = new RegExp(`${NON_PERCENT_INTERPOLATED.source}|%[A-Za-z_][A-Za-z0-9_]*%`);
 
 /** Qwen Code documents only `$VAR` and `${VAR}`; `%VAR%` stays literal (docs/spec/qwen-mcp.md). */
-export const INTERPOLATED_NO_PERCENT = NON_PERCENT_INTERPOLATED;
+export const QWEN_INTERPOLATED = /\$(?:[A-Za-z_][A-Za-z0-9_]*|\{[A-Za-z_][A-Za-z0-9_]*\})/;

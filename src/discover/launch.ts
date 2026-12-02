@@ -224,11 +224,19 @@ function scriptCandidateFromArgv(
 
   let i = 0;
   const first = argv[0]!;
-  const interpreted = INTERPRETERS.has(interpreterName(first));
+  const prog = interpreterName(first);
+  const interpreted = INTERPRETERS.has(prog);
   if (interpreted) {
     i = 1;
     while (i < argv.length) {
       const flag = argv[i]!;
+      if (prog === "cmd" && flag.startsWith("/")) {
+        if (/^\/[ck]$/i.test(flag)) {
+          return undefined;
+        }
+        i += 1;
+        continue;
+      }
       if (!flag.startsWith("-")) {
         break;
       }

@@ -60,12 +60,13 @@ describe("OpenCode MCP V1/V2 schema", () => {
       "opencode.json",
       JSON.stringify({
         mcp: {
-          docs: { enabled: true },
+          servers: { enabled: true },
         },
       }),
     );
     const facts = extractFacts(scanContext(root), defaultConfig);
     expect(facts.mcp[0]!.opencodeSchema).toBe("v1");
+    expect(facts.mcp[0]!.name).toBe("servers");
     expect(facts.mcp[0]!.opencodeInherit).toBe(true);
     expect(ruleIds(root)).toEqual([]);
   });

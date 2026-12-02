@@ -2,7 +2,7 @@
 
 **Source:** https://docs.devin.ai/desktop/cascade/skills (redirects to
 https://docs.devin.ai/desktop/devin-local/customizations)
-**Read:** 2026-11-14
+**Read:** 2026-12-02 — Confirmed the Devin project and user roots and legacy .windsurf/skills.
 **Depends on it:** `agent-skills.skill.*`, `skill.missing-skill-md`,
 `skill.broken-reference`
 

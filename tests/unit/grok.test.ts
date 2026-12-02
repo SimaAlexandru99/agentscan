@@ -129,13 +129,14 @@ describe("Grok hooks", () => {
       ".grok/hooks/bad.json",
       JSON.stringify({
         hooks: {
+          StopCancelled: [{ hooks: [{ type: "command", command: "true" }] }],
           NotAnEvent: [{ hooks: [{ type: "command", command: "npx" }] }],
           PreToolUse: [{ hooks: [{ type: "mcp_tool", server: "x", tool: "y" }] }],
         },
       }),
     );
     const ids = ruleIds(root);
-    expect(ids).toContain("grok.hook.unknown-event");
+    expect(ids.filter(id => id === "grok.hook.unknown-event")).toHaveLength(1);
     expect(ids).toContain("grok.hook.unknown-handler-type");
     expect(ids).not.toContain("claude.hook.unknown-event");
     expect(ids).not.toContain("claude.hook.unknown-handler-type");

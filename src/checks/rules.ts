@@ -1,3 +1,4 @@
+import { toPosix } from "../facts/paths";
 import type { Provider } from "../facts/provider";
 import type { AntigravityRuleDefect, Facts, RuleFact } from "../facts/types";
 import type { Finding } from "../findings";
@@ -5,7 +6,6 @@ import { make } from "./make";
 
 const CURSOR_RULE_LINE_LIMIT = 500;
 const WINDSURF_WORKSPACE_CHAR_LIMIT = 12_000;
-const WINDSURF_GLOBAL_CHAR_LIMIT = 6_000;
 const ANTIGRAVITY_RULE_BYTE_LIMIT = 24_000;
 
 /**
@@ -58,27 +58,17 @@ function cursorTooLargeFinding(rule: RuleFact): Finding | undefined {
 }
 
 function windsurfTooLargeFinding(rule: RuleFact): Finding | undefined {
-  const global = rule.windsurfScope === "global";
-  const limit = global ? WINDSURF_GLOBAL_CHAR_LIMIT : WINDSURF_WORKSPACE_CHAR_LIMIT;
-  if (rule.charCount <= limit) {
-    return undefined;
-  }
-  const ruleId = global ? "windsurf.rule.global-too-large" : "windsurf.rule.too-large";
-  return make(ruleId, `rule:${rule.path}`, {
-    message: global
-      ? `Windsurf global rules file is long (${rule.charCount} characters > ${limit})`
-      : `Windsurf workspace rule is long (${rule.charCount} characters > ${limit})`,
-    reason: global
-      ? "Windsurf limits ~/.codeium/windsurf/memories/global_rules.md to 6,000 characters. That is a vendor recommendation, not a load failure. See docs/spec/windsurf-rules.md."
-      : "Windsurf limits workspace rule files to 12,000 characters each. That is a vendor recommendation, not a load failure. See docs/spec/windsurf-rules.md.",
+  const limit = WINDSURF_WORKSPACE_CHAR_LIMIT;
+  if (rule.windsurfScope === "global" || !toPosix(rule.path).includes("/.windsurf/rules/") || rule.charCount <= limit) return undefined;
+  return make("windsurf.rule.too-large", `rule:${rule.path}`, {
+    message: `Windsurf workspace rule is long (${rule.charCount} characters > ${limit})`,
+    reason: "JetBrains Cascade documents a 12,000-character limit for workspace rules. See docs/spec/windsurf-rules.md.",
     evidence: [
       { kind: "rule", value: rule.path },
       { kind: "count", value: `chars=${rule.charCount}` },
       { kind: "threshold", value: String(limit) },
     ],
-    suggest: global
-      ? "Shorten global_rules.md, or ignore this info finding if the length is deliberate"
-      : "Split or shorten the rule file, or ignore this info finding if the length is deliberate",
+    suggest: "Split or shorten the rule file, or ignore this info finding if the length is deliberate",
   });
 }
 

@@ -3,7 +3,7 @@
 **Source:** https://docs.windsurf.com/windsurf/cascade/agents-md (redirects to
 https://docs.devin.ai/desktop/devin-local/customizations; the Devin CLI rules
 page is https://docs.devin.ai/cli/extensibility/rules.md)
-**Read:** 2026-11-14
+**Read:** 2026-12-02 — Confirmed ancestor-scoped instructions and always-on files.
 **Depends on it:** nested `AGENTS.md` / `agents.md` discovery
 
 The old memories-page reference is also a redirect to the same page.

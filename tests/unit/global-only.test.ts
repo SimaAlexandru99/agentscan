@@ -71,3 +71,37 @@ test("home scans another user's home and ignores this user's relocations", () =>
   const after = withHome(mine, () => analyze({ globalOnly: true }));
   expect(after.findings.map((f) => f.subject).join("\n")).toContain("/mine/guard.js");
 });
+
+test("explain --global-only finds a global finding without a project", async () => {
+  const { home, project } = fixture();
+  const chunks: string[] = [];
+  const writeOut = process.stdout.write;
+  process.stdout.write = ((s: string) => {
+    chunks.push(String(s));
+    return true;
+  }) as typeof process.stdout.write;
+  let code: number;
+  try {
+    code = await withHome(home, () =>
+      main(["explain", "claude.hook.missing-script:hook:PreToolUse:/nowhere/guard.js", project, "--global-only"]),
+    );
+  } finally {
+    process.stdout.write = writeOut;
+  }
+  expect(code).toBe(0);
+  expect(chunks.join("")).toContain("id: claude.hook.missing-script:hook:PreToolUse:/nowhere/guard.js");
+});
+
+test("analyze({ home }) derives AppData/Roaming for Windows homes when present", () => {
+  const winHome = mkdtempSync(join(tmpdir(), "agentscan-winhome-"));
+  write(winHome, "AppData/Roaming/Claude/claude_desktop_config.json", JSON.stringify({ mcpServers: { broken: {} } }));
+  write(winHome, "AppData/Roaming/Zed/settings.json", JSON.stringify({ context_servers: { brokenZed: {} } }));
+  write(winHome, "AppData/Roaming/Block/goose/config/config.yaml", "extensions:\n  badSse:\n    type: sse\n");
+  const analysis = analyze({ globalOnly: true, home: winHome });
+  const rules = analysis.findings.map((f) => f.ruleId);
+  if (process.platform !== "darwin") {
+    expect(rules).toContain("claude-desktop.mcp.no-launch");
+    expect(rules).toContain("zed.mcp.no-launch");
+    expect(rules).toContain("goose.mcp.no-launch");
+  }
+});

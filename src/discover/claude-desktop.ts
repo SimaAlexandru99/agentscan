@@ -1,4 +1,4 @@
-import { userEnv, userHome } from "../home";
+import { userHome, windowsAppData } from "../home";
 import { join } from "node:path";
 import type { ClaudeDesktopExtensionFact, McpFact } from "../facts/types";
 import { isRecord, listDir, readConfigFile, type ScanIO } from "./fs";
@@ -9,8 +9,8 @@ export function claudeDesktopConfigDir(): string {
   if (process.platform === "darwin") {
     return join(userHome(), "Library", "Application Support", "Claude");
   }
-  const appData = userEnv("APPDATA");
-  if (process.platform === "win32" && appData !== undefined) {
+  const appData = windowsAppData();
+  if (appData !== undefined) {
     return join(appData, "Claude");
   }
   return join(userHome(), ".config", "Claude");

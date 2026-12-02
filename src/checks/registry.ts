@@ -750,17 +750,10 @@ export const STRUCTURAL_CHECKS = [
   },
   {
     id: "windsurf.rule.too-large",
-    description: "Windsurf workspace rule exceeds the 12,000-character limit",
+    description: "Cascade workspace rule exceeds the 12,000-character limit",
     severity: "info",
     provenance: "vendor-recommendation",
-    ...spec(SPEC_PAGES.windsurfRules, "windsurf-rules.md"),
-  },
-  {
-    id: "windsurf.rule.global-too-large",
-    description: "Windsurf global_rules.md exceeds the 6,000-character limit",
-    severity: "info",
-    provenance: "vendor-recommendation",
-    ...spec(SPEC_PAGES.windsurfRules, "windsurf-rules.md"),
+    ...spec(SPEC_PAGES.windsurfCascadeRules, "windsurf-rules.md"),
   },
   {
     id: "windsurf.rule.missing-trigger",

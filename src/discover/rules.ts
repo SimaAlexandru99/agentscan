@@ -1,5 +1,6 @@
 import { basename, dirname, join } from "node:path";
 import { toPosix } from "../facts/paths";
+import { userHome } from "../home";
 import { providerHome } from "../facts/providers";
 import { splitFrontmatter } from "./frontmatter";
 import type { Provider } from "../facts/provider";
@@ -257,11 +258,12 @@ export function discoverRules(root: string, io: ScanIO): RuleFact[] {
 export function discoverNestedWindsurfRules(
   scanBoundary: string,
   io: ScanIO,
+  known: ReadonlySet<string>,
 ): RuleFact[] {
   const out: RuleFact[] = [];
   for (const abs of walkFiles(scanBoundary, {
     maxDepth: NESTED_DISCOVERY_MAX_DEPTH,
-    match: isWindsurfWorkspaceRulePath,
+    match: (abs, name) => isWindsurfWorkspaceRulePath(abs, name) && !known.has(abs),
     io,
   })) {
     const fact = readRuleFile(abs, "windsurf", io, { windsurfScope: "workspace" });
@@ -295,7 +297,18 @@ export function discoverWindsurfGlobalRules(
     return [];
   }
   const fact = readRuleFile(filePath, "windsurf", io, { windsurfScope: "global" });
-  return fact === undefined ? [] : [fact];
+  const rules = fact === undefined ? [] : [fact];
+  const home = userHome();
+  const alwaysOn = readRuleFile(join(home, ".devin/global_rules.md"), "windsurf", io, { windsurfScope: "global" })
+    ?? readRuleFile(join(home, ".windsurf/global_rules.md"), "windsurf", io, { windsurfScope: "global" });
+  if (alwaysOn) rules.push(alwaysOn);
+  for (const dir of [".devin/rules", ".windsurf/rules"]) {
+    for (const path of listOneLevelMd(join(home, dir), io)) {
+      const rule = readRuleFile(path, "windsurf", io, { windsurfScope: "global" });
+      if (rule) rules.push(rule);
+    }
+  }
+  return rules;
 }
 
 /**

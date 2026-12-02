@@ -1,5 +1,6 @@
+import { existsSync } from "node:fs";
 import { homedir } from "node:os";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 
 let scanned: string | undefined;
 
@@ -11,11 +12,32 @@ export function userHome(): string {
 /**
  * An env var that relocates this user's own config (`CODEX_HOME`, `APPDATA`, ...).
  * Ignored while scanning another home: it belongs to the user running agentscan.
- * shortcut: a Windows home scanned from another account loses its `%APPDATA%`
- * locations (Claude Desktop, Zed, Goose); derive them from the home if that is ever needed.
  */
 export function userEnv(name: string): string | undefined {
   return scanned === undefined ? process.env[name] : undefined;
+}
+
+/**
+ * Windows `%APPDATA%` (Roaming) for the scanned home. When `analyze({ home })`
+ * runs on Linux/WSL against a Windows user directory, derives `<home>/AppData/Roaming`
+ * when present so Claude Desktop, Zed, and Goose configs are still discovered.
+ */
+export function windowsAppData(): string | undefined {
+  if (scanned === undefined) {
+    if (process.platform !== "win32") {
+      return undefined;
+    }
+    const appData = process.env.APPDATA?.trim();
+    return appData !== undefined && appData.length > 0 ? appData : undefined;
+  }
+  if (process.platform === "darwin") {
+    return undefined;
+  }
+  const roaming = join(scanned, "AppData", "Roaming");
+  if (process.platform === "win32" || existsSync(roaming)) {
+    return roaming;
+  }
+  return undefined;
 }
 
 /** Run `fn` with `home` as the scanned home. Synchronous, like the scan. */

@@ -1,7 +1,7 @@
 # Hook events
 
 **Source:** https://code.claude.com/docs/en/hooks
-**Read:** 2026-12-01 (`PreSkillShellCommand` added, 34 names; `Setup` narrowed
+**Read:** 2026-12-02 — Confirmed the command, HTTP, MCP tool, prompt and agent handler types.
 to `command` only; command fields `args`, `async`, `asyncRewake`, `shell`,
 `onFailure` and common `if` re-read). Earlier: 2026-11-14, 2026-09-03.
 **Depends on it:** `claude.hook.unknown-event`, `claude.hook.unknown-handler-type`,

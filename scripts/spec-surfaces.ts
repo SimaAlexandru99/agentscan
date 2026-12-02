@@ -190,13 +190,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "vscode",
     surface: "instructions",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-02",
     url: "https://code.visualstudio.com/docs/agent-customization/custom-instructions",
   },
   {
     provider: "vscode",
     surface: "agents",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-02",
     url: "https://code.visualstudio.com/docs/agent-customization/custom-agents",
   },
   {
@@ -290,7 +290,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "commandcode",
     surface: "skills",
-    lastVerified: "2026-09-02",
+    lastVerified: "2026-12-02",
     url: "https://commandcode.ai/docs/skills",
   },
   {
@@ -336,6 +336,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
     lastVerified: "2026-12-01",
     url: "https://docs.x.ai/build/features/subagents",
   },
+  { provider: "windsurf", surface: "rules", ...SPEC_PAGES.windsurfCascadeRules },
   {
     provider: "windsurf",
     surface: "rules",
@@ -344,7 +345,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "windsurf",
     surface: "instructions",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-02",
     url: "https://docs.windsurf.com/windsurf/cascade/agents-md",
   },
   {
@@ -370,7 +371,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "windsurf",
     surface: "skills",
-    lastVerified: "2026-08-31",
+    lastVerified: "2026-12-02",
     url: "https://docs.devin.ai/desktop/cascade/skills",
   },
   {
@@ -426,7 +427,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "cline",
     surface: "skills",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-11-14",
     url: "https://docs.cline.bot/customization/skills",
   },
   {
@@ -438,13 +439,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "kilo",
     surface: "skills",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-11-14",
     url: "https://kilo.ai/docs/customize/skills",
   },
   {
     provider: "junie",
     surface: "skills",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-02",
     url: "https://junie.jetbrains.com/docs/agent-skills.html",
   },
   {

@@ -2,7 +2,7 @@
 
 **Source:** https://code.visualstudio.com/docs/agents/reference/hooks-reference
 **Also:** https://code.visualstudio.com/docs/agent-customization/hooks
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-02 — Confirmed separate Copilot and legacy Local formats, including Local platform overrides.
 **Re-read:** 2026-09-07 (agent frontmatter hooks parsed as vscode-native)
 
 The source page is now titled "Legacy Local hooks reference". Quoted

@@ -1,7 +1,7 @@
 # Command Code hooks
 
 **Source:** https://commandcode.ai/docs/hooks
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-09-02 (four events, command-only, 0–600 timeout unchanged)
+**Read:** 2026-12-02 — Confirmed the four hook events and nested matcher and handler format.
 **Depends on it:** `commandcode.hook.unknown-event`, `commandcode.hook.invalid-group`, `commandcode.hook.command-without-command`, `commandcode.hook.unknown-handler-type`, `commandcode.hook.timeout-out-of-bounds`, `commandcode.hook.missing-script`
 
 Also consulted: https://commandcode.ai/docs/settings (settings.local.json is a

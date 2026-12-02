@@ -36,6 +36,7 @@ function readClaudeAgent(
   namespace: string,
   io: ScanIO,
   includeFrontmatterHooks = true,
+  fromPlugin = false,
 ): AgentFact {
   const fm = readFrontmatter(filePath, io);
   const fact: AgentFact = {
@@ -46,6 +47,7 @@ function readClaudeAgent(
     namespace,
     nameSource: fm.name !== undefined ? "frontmatter" : "filename",
     hasFrontmatter: fm.hasFrontmatter,
+    ...(fromPlugin ? { fromPlugin: true } : {}),
   };
   if (fm.unreadable === true) {
     fact.unreadable = true;
@@ -81,6 +83,7 @@ export function discoverClaudeAgentsDir(
   root: string,
   io: ScanIO,
   includeFrontmatterHooks = true,
+  fromPlugin = false,
 ): AgentFact[] {
   const entries = agentFiles(dir, io);
   const facts: AgentFact[] = [];
@@ -92,7 +95,7 @@ export function discoverClaudeAgentsDir(
     if (!isFile(filePath)) {
       continue;
     }
-    facts.push(readClaudeAgent(filePath, name, root, dir, io, includeFrontmatterHooks));
+    facts.push(readClaudeAgent(filePath, name, root, dir, io, includeFrontmatterHooks, fromPlugin));
   }
   return facts;
 }
