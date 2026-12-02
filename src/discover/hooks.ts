@@ -86,7 +86,10 @@ function handlersFromGroups(groups: unknown, nestedOnly: boolean): Record<string
       first.bash !== undefined ||
       first.powershell !== undefined ||
       first.exec !== undefined ||
-      first.prompt !== undefined) &&
+      first.prompt !== undefined ||
+      first.windows !== undefined ||
+      first.linux !== undefined ||
+      first.osx !== undefined) &&
     !Array.isArray(first.hooks)
   ) {
     return groups.filter(isRecord);

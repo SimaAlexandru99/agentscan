@@ -1668,7 +1668,7 @@ describe("STRUCTURAL_CHECKS stays in sync with what runChecks emits", () => {
           charCount: 12_000,
         },
         {
-          path: "/tmp/proj/.devin/rules/big.md",
+          path: "/tmp/proj/.windsurf/rules/big.md",
           sourceProvider: "windsurf",
           lineCount: 10,
           byteLength: 12_001,

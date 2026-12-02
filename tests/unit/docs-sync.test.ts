@@ -73,3 +73,18 @@ describe("the README rule table matches the registry", () => {
     expect(wrong).toEqual([]);
   });
 });
+
+describe("the README coverage table includes every provider ecosystem", () => {
+  const readme = read("README.md");
+  const start = readme.indexOf("### Coverage in ");
+  const end = readme.indexOf("### Where it looks for hooks");
+  const section = readme.slice(start, end);
+
+  test("coverage section markers exist and list newer providers", () => {
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    for (const label of ["Claude Desktop", "Zed", "Amp", "Qwen Code", "Factory Droid", "Goose"]) {
+      expect(section).toContain(`| ${label} |`);
+    }
+  });
+});

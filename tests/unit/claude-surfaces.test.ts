@@ -266,6 +266,7 @@ describe("In-tree Claude plugin surfaces", () => {
     expect(facts.skills.some((s) => s.id === "hello" && s.sourceProvider === "claude")).toBe(true);
     expect(facts.skills.some((s) => s.id === "demo" && s.sourceProvider === "claude")).toBe(true);
     expect(facts.agents.some((a) => a.name === "review" && a.sourceProvider === "claude")).toBe(true);
+    expect(findings.some((f) => f.ruleId.startsWith("claude.agent."))).toBe(false);
     const plug = facts.mcp.find((s) => s.name === "plug");
     expect(plug?.schemaProfile).toBe("claude-json");
     expect(findings.map((f) => f.ruleId)).toContain("claude.mcp.url-without-type");

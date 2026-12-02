@@ -1,7 +1,7 @@
 # Antigravity MCP
 
 **Source:** https://antigravity.google/docs/mcp
-**Read:** 2026-12-01 (fields and paths unchanged; the `httpUrl` sentence is gone). Earlier: 2026-11-14
+**Read:** 2026-12-02 — Confirmed mcpServers and command or serverUrl transports.
 **Re-read:** 2026-09-07
 **Depends on it:** `antigravity.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`
 

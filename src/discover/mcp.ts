@@ -1,4 +1,4 @@
-import { userEnv, userHome } from "../home";
+import { userEnv, userHome, windowsAppData } from "../home";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { MCP_PROFILES } from "../facts/mcp-profiles";
 import { providerHome } from "../facts/providers";
@@ -8,7 +8,7 @@ import {
   type McpLaunchKind,
   type McpSchemaProfile,
 } from "../facts/provider";
-import { INTERPOLATED, INTERPOLATED_NO_PERCENT } from "../facts/text";
+import { INTERPOLATED, QWEN_INTERPOLATED } from "../facts/text";
 import type { McpFact } from "../facts/types";
 import {
   CLAUDE_MCP_TRANSPORTS,
@@ -310,7 +310,7 @@ function parseMcpServers(
       if (typeof entry.uses === "string" && entry.uses.length > 0) {
         uses = entry.uses;
       }
-      const interpolated = profile === "qwen-json" ? INTERPOLATED_NO_PERCENT : INTERPOLATED;
+      const interpolated = profile === "qwen-json" ? QWEN_INTERPOLATED : INTERPOLATED;
       literalEnvKeys = literalEnvKeysFrom(entry, interpolated);
       literalCredentialFields = literalCredentialFieldsFrom(entry, interpolated);
     }
@@ -751,7 +751,8 @@ function parseOpenCode(
   }
   const table = mcp as Record<string, unknown>;
   const v2 = table.servers;
-  if (v2 !== undefined) {
+  const namedServer = isRecord(v2) && (typeof v2.type === "string" || Array.isArray(v2.command) || typeof v2.url === "string" || typeof v2.enabled === "boolean");
+  if (v2 !== undefined && !namedServer) {
     if (!isRecord(v2)) {
       io.errors.push({
         path: filePath,
@@ -930,6 +931,9 @@ function parseContinueDocument(
       obj,
     );
   }
+  if (isRecord(list) && /\.jsonc?$/i.test(filePath)) {
+    return parseMcpServers({ mcpServers: list }, filePath, root, io, "continue-yaml");
+  }
   if (list !== undefined) {
     io.errors.push({
       path: filePath,
@@ -1073,9 +1077,9 @@ export function discoverNestedContinueMcp(root: string, io: ScanIO): McpFact[] {
  * launch field: "SSE is not supported". See docs/spec/goose-mcp.md.
  */
 export function discoverGooseUserMcp(root: string, io: ScanIO): McpFact[] {
-  const appData = userEnv("APPDATA");
+  const appData = windowsAppData();
   const dir =
-    process.platform === "win32" && appData !== undefined && appData.length > 0
+    appData !== undefined
       ? join(appData, "Block", "goose", "config")
       : providerHome("goose");
   const filePath = join(dir, "config.yaml");
@@ -1098,7 +1102,7 @@ export function discoverGooseUserMcp(root: string, io: ScanIO): McpFact[] {
     if (ext.type === "stdio" && typeof ext.cmd === "string" && ext.cmd.length > 0) {
       servers[id] = { command: ext.cmd, args: ext.args, env: ext.envs };
     } else if (ext.type === "streamable_http" && typeof ext.uri === "string" && ext.uri.length > 0) {
-      servers[id] = { url: ext.uri, headers: ext.headers };
+      servers[id] = { url: ext.uri, headers: ext.headers, ...(ext.envs !== undefined ? { env: ext.envs } : {}) };
     } else if (ext.type === "sse") {
       servers[id] = {};
     }

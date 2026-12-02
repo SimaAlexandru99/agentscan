@@ -1,7 +1,7 @@
 # VS Code / Copilot MCP
 
 **Source:** https://code.visualstudio.com/docs/agents/reference/mcp-configuration
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-12
+**Read:** 2026-12-02 — Confirmed distinct portable and VS Code server tables and environment inputs.
 **Depends on it:** `vscode.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`
 
 ## Two formats

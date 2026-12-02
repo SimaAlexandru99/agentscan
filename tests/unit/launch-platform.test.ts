@@ -257,4 +257,21 @@ describe("OS-specific launch existence checks", () => {
     expect(host?.commandExists).toBe(false);
     expect(ruleIds(root)).toContain("mcp.command-missing");
   });
+
+  test("VS Code flat-array hook with OS override and omitted type/command is discovered", () => {
+    const root = tmpProject("agentscan-vscode-os-only-hook-");
+    const os = hostOsKey();
+    write(
+      root,
+      ".github/hooks/os-only.json",
+      JSON.stringify({
+        hooks: {
+          PostToolUse: [{ [os]: "./scripts/missing-os-hook.sh" }],
+        },
+      }),
+    );
+    const analysis = analyze({ dir: root });
+    expect(analysis.facts.hooks.some((h) => h.platform === os && h.scriptExists === false)).toBe(true);
+    expect(ruleIds(root)).toContain("vscode.hook.missing-script");
+  });
 });

@@ -122,7 +122,7 @@ export function discoverPluginSurfaces(
     if (rootSkill !== undefined) {
       skills.push(rootSkill);
     }
-    agents.push(...discoverClaudeAgentsDir(join(pluginRoot, "agents"), root, io, false));
+    agents.push(...discoverClaudeAgentsDir(join(pluginRoot, "agents"), root, io, false, true));
     commands.push(...discoverClaudeCommandsInDir(join(pluginRoot, "commands"), "project", root, io));
     mcp.push(...parseClaudePluginMcpFile(join(pluginRoot, ".mcp.json"), root, io));
   }

@@ -72,4 +72,21 @@ describe("mcp.command-missing discovery", () => {
 
     expect(findingsFor(root).findings.map((f) => f.ruleId)).not.toContain("mcp.command-missing");
   });
+
+  test("does not flag Windows cmd /c wrappers as missing /c path", () => {
+    const root = mkPinnedRoot("agentscan-mcp-cmd-c-");
+    writeFileSync(
+      join(root, ".mcp.json"),
+      JSON.stringify({
+        mcpServers: {
+          shadcn: { command: "cmd", args: ["/c", "npx", "-y", "shadcn@latest", "mcp"] },
+        },
+      }),
+      "utf8",
+    );
+
+    const analysis = findingsFor(root);
+    expect(analysis.facts.mcp[0]?.commandExists).toBeUndefined();
+    expect(analysis.findings.map((f) => f.ruleId)).not.toContain("mcp.command-missing");
+  });
 });

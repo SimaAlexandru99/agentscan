@@ -1,7 +1,7 @@
 # Claude Code subagent discovery
 
 **Source:** https://code.claude.com/docs/en/sub-agents
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-02 — Confirmed name and description requirements and recursive plugin scope.
 **Depends on it:** walk-up `.claude/agents` discovery, `--global` `~/.claude/agents`, `claude.agent.duplicate-name` scope
 
 Quoted (read 2026-08-30):

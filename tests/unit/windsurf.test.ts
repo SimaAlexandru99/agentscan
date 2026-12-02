@@ -44,7 +44,8 @@ describe("Windsurf workspace rules", () => {
     const root = tmpProject("agentscan-windsurf-chars-");
     const prefix = triggered("");
     write(root, ".devin/rules/ok.md", `${prefix}${"x".repeat(12_000 - prefix.length)}`);
-    write(root, ".devin/rules/over.md", `${prefix}${"y".repeat(12_001 - prefix.length)}`);
+    write(root, ".devin/rules/also-ok.md", "x".repeat(12_001));
+    write(root, ".windsurf/rules/over.md", `${prefix}${"y".repeat(12_001 - prefix.length)}`);
     const ids = ruleIds(root);
     expect(ids).toContain("windsurf.rule.too-large");
     expect(ids.filter((id) => id === "windsurf.rule.too-large")).toHaveLength(1);
@@ -84,6 +85,7 @@ describe("Windsurf workspace rules", () => {
     const { facts, findings } = findingsFor(root);
     const rule = facts.rules?.find((r) => r.path.endsWith("broke.md"));
     expect(rule?.windsurfTrigger).toBe("unreadable");
+    expect(facts.configErrors.filter(e => e.path.endsWith("broke.md"))).toHaveLength(1);
     expect(findings.map((f) => f.ruleId)).not.toContain("windsurf.rule.missing-trigger");
   });
 });
@@ -187,17 +189,19 @@ describe("Windsurf global rules are --global only", () => {
     });
   });
 
-  test("with --global, only global_rules.md is opened; 6,001 chars is too large", () => {
+  test("global rules include Devin files and omit auto memories and undocumented budgets", () => {
     const root = tmpProject("agentscan-windsurf-global-");
     write(root, "AGENTS.md", "keep scanable\n");
     const tmpHome = mkdtempSync(join(os.tmpdir(), "agentscan-windsurf-home-"));
+    write(tmpHome, ".devin/rules/style.md", "global instructions");
     write(tmpHome, ".codeium/windsurf/memories/global_rules.md", `${"g".repeat(6_001)}`);
     write(tmpHome, ".codeium/windsurf/memories/auto.md", "do not open\n");
     withHome(tmpHome, () => {
       const { facts, findings } = findingsFor(root, true);
       expect(facts.rules?.some((r) => r.path.endsWith("global_rules.md"))).toBe(true);
       expect(facts.rules?.some((r) => r.path.endsWith("auto.md"))).toBe(false);
-      expect(findings.map((f) => f.ruleId)).toContain("windsurf.rule.global-too-large");
+      expect(facts.rules?.map(r => r.path)).toContain(join(tmpHome, ".devin/rules/style.md"));
+      expect(findings.map((f) => f.ruleId)).not.toContain("windsurf.rule.global-too-large");
       expect(findings.map((f) => f.ruleId)).not.toContain("windsurf.rule.missing-trigger");
     });
   });

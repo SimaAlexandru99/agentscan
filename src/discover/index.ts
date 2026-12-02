@@ -157,7 +157,7 @@ type SourceScan = ScanContext & { config: AgentscanConfig; io: ScanIO };
 type Source = {
   id: string;
   project?: (dir: string, scan: SourceScan) => SourceBatch;
-  nested?: (scan: SourceScan) => SourceBatch;
+  nested?: (scan: SourceScan, rules: readonly RuleFact[]) => SourceBatch;
   user?: (scan: SourceScan) => SourceBatch;
 };
 
@@ -239,8 +239,8 @@ const SOURCES: Source[] = [
     project: (dir, { io }) => ({
       hooks: discoverWindsurfHooksFile(join(dir, ".windsurf", "hooks.json"), dir, io),
     }),
-    nested: ({ scanBoundary, io }) => ({
-      rules: discoverNestedWindsurfRules(scanBoundary, io),
+    nested: ({ scanBoundary, io }, rules) => ({
+      rules: discoverNestedWindsurfRules(scanBoundary, io, new Set(rules.map((rule) => rule.path))),
     }),
     user: ({ io }) => {
       const mcp = discoverWindsurfUserMcp(io);
@@ -457,7 +457,7 @@ export function discoverAgentSurface(
     }
   }
   for (const source of SOURCES) {
-    merge(source.nested?.(scan));
+    merge(source.nested?.(scan, rules));
   }
   const pluginRoots = findPluginRoots(scanBoundary, io);
   addHooks(discoverPluginHooks(scanBoundary, io, pluginRoots));

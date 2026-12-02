@@ -199,6 +199,7 @@ export async function main(argv: string[]): Promise<number> {
           runExplain(findingId, {
             dir: positionals[2],
             global: values.global,
+            globalOnly: values["global-only"],
             configPath: values.config,
           }),
         );

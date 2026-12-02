@@ -15,6 +15,7 @@ import { make } from "./make";
  * ASCII-only regex was a false error. See docs/spec/agent-skills.md.
  */
 const AGENT_SKILLS_NAME = /^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u;
+const QWEN_SKILL_NAME = /^[\p{L}\p{N}_:.-]+$/u;
 const AGENT_SKILLS_NAME_MAX = 64;
 const AGENT_SKILLS_DESCRIPTION_MAX = 1024;
 
@@ -182,15 +183,20 @@ function checkAgentSkillsFrontmatter(skill: SkillFact): Finding[] {
           suggest: "Shorten the frontmatter name",
         }),
       );
-    } else if (!isValidAgentSkillsName(name) && skill.sourceProvider !== "qwen") {
+    } else if (skill.sourceProvider === "qwen" ? !QWEN_SKILL_NAME.test(name) : !isValidAgentSkillsName(name)) {
       // Qwen allows `/^[\p{L}\p{N}_:.-]+$/u`, a superset; see docs/spec/qwen-skills.md.
       out.push(
         make("agent-skills.skill.invalid-name", skillSubject(skill), {
-          message: `Skill name "${name}" is not a valid Agent Skills identifier`,
+          message: `Skill name "${name}" is not a valid ${skill.sourceProvider === "qwen" ? "Qwen skill" : "Agent Skills"} identifier`,
           reason:
-            "Name must be lowercase letters (any script), numbers, and hyphens, without a leading or trailing hyphen or consecutive hyphens. See docs/spec/agent-skills.md.",
+            skill.sourceProvider === "qwen"
+              ? "Qwen skill names may contain letters, numbers, underscores, colons, dots, and hyphens. See docs/spec/qwen-skills.md."
+              : "Name must be lowercase letters (any script), numbers, and hyphens, without a leading or trailing hyphen or consecutive hyphens. See docs/spec/agent-skills.md.",
           evidence: skillEvidence(skill, `${skill.path}/SKILL.md`),
-          suggest: "Use a lowercase hyphenated name that matches the directory",
+          suggest:
+            skill.sourceProvider === "qwen"
+              ? "Remove whitespace or unsupported characters from the frontmatter name"
+              : "Use a lowercase hyphenated name that matches the directory",
         }),
       );
     }

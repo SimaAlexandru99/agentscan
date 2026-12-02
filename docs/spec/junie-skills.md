@@ -1,7 +1,7 @@
 # Junie skills
 
 **Source:** https://junie.jetbrains.com/docs/agent-skills.html
-**Read:** 2026-12-01 (locations and required fields unchanged; body-fallback wording changed). Earlier: 2026-11-14
+**Read:** 2026-12-02 — Confirmed required name, optional description, and configurable skill locations.
 **Depends on it:** `agent-skills.skill.*` on `.junie/skills`, except
 `missing-description` and `name-does-not-match-directory` (not quoted)
 

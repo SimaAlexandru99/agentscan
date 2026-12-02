@@ -114,7 +114,7 @@ export function checkAgents(facts: Facts): Finding[] {
   const out: Finding[] = [];
   const names = new Map<string, string[]>();
   for (const agent of facts.agents) {
-    if (agent.sourceProvider !== "claude") {
+    if (agent.sourceProvider !== "claude" || agent.fromPlugin === true) {
       continue;
     }
     if (agent.unreadable === true || agent.unparseableFrontmatter === true) {

@@ -206,6 +206,8 @@ export type AgentFact = {
   codexMissingFields?: string[];
   /** Factory `droids/*.md`: missing or invalid `name`, or an empty prompt body. */
   factoryDroidDefects?: ("invalid-name" | "empty-body")[];
+  /** Claude plugin agents skip `claude.agent.*` checks (docs/spec/agents.md). */
+  fromPlugin?: boolean;
   invalidField?: string;
   effective?: boolean;
 };

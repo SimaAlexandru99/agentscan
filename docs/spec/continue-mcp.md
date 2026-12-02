@@ -2,7 +2,7 @@
 
 **Source:** https://docs.continue.dev/customize/deep-dives/mcp
 **Also:** https://docs.continue.dev/reference (block `uses:` syntax)
-**Read:** 2026-09-02
+**Read:** 2026-12-02 — Confirmed YAML block metadata and JSON import.
 **Depends on it:** `continue.mcp.no-launch`, `continue.mcp.missing-block-metadata`
 
 ## Project files

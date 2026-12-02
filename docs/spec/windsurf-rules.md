@@ -4,8 +4,8 @@
 https://docs.devin.ai/desktop/devin-local/customizations). The 12,000-character
 limit and the discovery quote now live on
 https://docs.devin.ai/windsurf/plugins/cascade/memories.md (JetBrains Cascade).
-**Read:** 2026-11-14
-**Depends on it:** `windsurf.rule.too-large`, `windsurf.rule.global-too-large`,
+**Read:** 2026-12-02 — Confirmed global locations, legacy imports and precedence from the Devin Local reference.
+**Depends on it:** `windsurf.rule.too-large`,
 `windsurf.rule.missing-trigger`
 
 Memories apply to the legacy Cascade agent. Auto-generated memories live under
@@ -84,8 +84,7 @@ CHANGED-MEANING (2026-11-14): the global path is no longer
 > `~/.devin/global_rules.md`) to apply them to every project.
 
 The old 6,000-character limit for `global_rules.md` is not found in any of the
-211 live docs pages checked. Rules affected: `windsurf.rule.global-too-large`
-(now has no vendor source; `info` severity should be reconsidered).
+211 live docs pages checked. The scanner inventories global files without a size finding.
 
 Opened only with `--global`. Do not glob the rest of
 `~/.codeium/windsurf/memories/`. The legacy path is no longer documented as the

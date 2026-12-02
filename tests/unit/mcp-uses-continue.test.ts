@@ -59,4 +59,16 @@ describe("MCP uses: is Continue-only", () => {
     expect(facts.mcp[0]!.launchKind).toBe("registry-reference");
     expect(ruleIds(root)).not.toContain("continue.mcp.no-launch");
   });
+
+  test("Continue copied JSON mcpServers block in .continue/mcpServers/ is parsed as MCP", () => {
+    const root = tmpProject("agentscan-continue-json-copy-");
+    write(
+      root,
+      ".continue/mcpServers/copied.json",
+      JSON.stringify({ mcpServers: { docs: { command: "npx", args: ["-y", "docs"] } } }),
+    );
+    const analysis = analyze({ dir: root });
+    expect(analysis.facts.configErrors).toEqual([]);
+    expect(analysis.facts.mcp.map((s) => s.name)).toEqual(["docs"]);
+  });
 });

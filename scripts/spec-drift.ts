@@ -257,7 +257,8 @@ const HOOK_EVENT_PAGES: Record<HookSchemaProfile, HookEventPage | null> = {
   // Copilot CLI also accepts the VS Code names; those are checked on the VS Code page.
   "copilot-cli": { label: "Copilot CLI", url: SPEC_PAGES.copilotHooks.url, skip: VSCODE_HOOK_EVENTS },
   commandcode: { label: "Command Code", url: SPEC_PAGES.commandcodeHooks.url },
-  grok: { label: "Grok", url: SPEC_PAGES.grokHooks.url },
+  // The bundled Grok 1.0.98 hook reference documents StopCancelled ahead of the website.
+  grok: { label: "Grok", url: SPEC_PAGES.grokHooks.url, skip: new Set(["StopCancelled"]) },
   gemini: { label: "Gemini", url: fetchUrlFor(SPEC_PAGES.geminiHooks.url), mentions: pageMentionsEvent },
   cursor: { label: "Cursor", url: SPEC_PAGES.cursorHooks.url },
   // SessionEnd, PreCompact, and PostCompact are quoted on
