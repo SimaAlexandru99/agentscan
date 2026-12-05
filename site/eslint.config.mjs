@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored agent skills (minified scripts), not site code.
+    ".agents/**",
   ]),
 ]);
 
