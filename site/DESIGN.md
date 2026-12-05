@@ -161,7 +161,8 @@ or once the animation ends, everything is visible.
 
 ### Do:
 
-- **Do** keep amber for CTAs and finding emphasis only.
+- **Do** keep amber for CTAs, links, finding emphasis and the focus ring
+  only.
 - **Do** keep every base style at its end state, so the page is complete
   without JS or after an animation.
 - **Do** keep product claims aligned with repo `README.md` and `PRODUCT.md`.

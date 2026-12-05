@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Source of truth for product claims: repo `README.md` (2.0.0). Do not invent
+Source of truth for product claims: repo `README.md` (2.5.0). Do not invent
 metrics. Do not mention NDA projects.
 
 ## Platform
@@ -18,7 +18,7 @@ locally or in CI.
 
 ## Product Purpose
 
-**agentscan** 2.0.0 is a Bun-first TypeScript CLI that audits agent
+**agentscan** 2.5.0 is a Bun-first TypeScript CLI that audits agent
 configuration — skills, `skills-lock.json`, hooks, MCP servers, agent
 definitions, and policy files, plus the Codex, Antigravity, Cursor, Gemini,
 Kiro, Devin CLI, Claude Desktop, Amp, Zed, Qwen Code, Goose, and Factory Droid
@@ -56,7 +56,7 @@ needs no network and writes nothing to the scanned tree.
 
 - No fake testimonials, logos, or adoption numbers
 - Do not invent check counts beyond README badges/copy already used for framing
-  (2.0.0: 143 checks)
+  (2.5.0: 163 checks)
 - Do not name internal/NDA projects
 - Do not claim Command Code local-project MCP (`projects/{slug}/mcp.json`) is
   scanned — the slug encoding is unpublished
@@ -136,7 +136,7 @@ headings; a surface brief is the schema's home for it.
 
 > Your agent config says the guard is on. The script is gone. Nothing told you.
 
-Version line under the copy command: `2.3.1 · 163 checks · offline on check`.
+Version line under the copy command: `2.5.0 · 163 checks · offline on check`.
 
 #### Primary CTA
 
