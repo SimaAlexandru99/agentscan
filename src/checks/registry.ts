@@ -734,6 +734,60 @@ export const STRUCTURAL_CHECKS = [
     source: { kind: "derived", detail: "size hint, not a requirement" },
   },
   {
+    id: "harness.boosters",
+    description:
+      "Instruction file leans on all-caps emphasis (IMPORTANT, MUST, NEVER, ...)",
+    severity: "info",
+    provenance: "heuristic",
+    lastVerified: "2026-12-13",
+    source: { kind: "derived", detail: "Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement" },
+  },
+  {
+    id: "harness.reasoning-scaffold",
+    description:
+      "Instruction file prescribes a reasoning scaffold (think step by step, <thinking> tags)",
+    severity: "info",
+    provenance: "heuristic",
+    lastVerified: "2026-12-13",
+    source: { kind: "derived", detail: "Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement" },
+  },
+  {
+    id: "harness.verification-ritual",
+    description:
+      "Instruction file prescribes repeated verification (double-check, re-verify, verify after every)",
+    severity: "info",
+    provenance: "heuristic",
+    lastVerified: "2026-12-13",
+    source: { kind: "derived", detail: "Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement" },
+  },
+  {
+    id: "harness.per-edit-reviewer",
+    description:
+      "PostToolUse hook on Edit/Write launches an LLM reviewer on every edit",
+    severity: "info",
+    provenance: "heuristic",
+    lastVerified: "2026-12-13",
+    source: { kind: "derived", detail: "Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement" },
+  },
+  {
+    id: "harness.low-max-turns",
+    description:
+      "Agent maxTurns below 20 may stop work before it is done",
+    severity: "info",
+    provenance: "heuristic",
+    lastVerified: "2026-12-13",
+    source: { kind: "derived", detail: "Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement" },
+  },
+  {
+    id: "harness.dead-reference",
+    description:
+      "Instruction file names a relative file path that does not exist",
+    severity: "info",
+    provenance: "heuristic",
+    lastVerified: "2026-12-13",
+    source: { kind: "derived", detail: "Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement" },
+  },
+  {
     id: "codex.budget.instructions",
     description:
       "Codex AGENTS.md chain exceeds project_doc_max_bytes (32 KiB default)",

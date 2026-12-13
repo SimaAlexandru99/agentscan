@@ -5,6 +5,7 @@ import { runBudgets } from "./budgets";
 import { checkAgents } from "./agents";
 import { checkClaudeDesktopExtensions } from "./claude-desktop";
 import { checkConfigErrors } from "./config";
+import { checkHarness } from "./harness";
 import { checkHookEvents, checkHooks } from "./hooks";
 import { checkMcp } from "./mcp";
 import type { Thresholds } from "../config/schema";
@@ -38,12 +39,14 @@ function inGlobalCopyTree(path: string): boolean {
   return GLOBAL_COPY_TREES.some((tree) => posix.includes(tree));
 }
 
-/** Facts for the checks that count or flag copies: windsurf rules, budget.*, scan.truncated. */
+/** Facts for the checks that count or flag copies: windsurf rules, budget.*, harness.*, scan.truncated. */
 function withoutGlobalCopies(facts: Facts): Facts {
   return {
     ...facts,
     rules: facts.rules?.filter((r) => r.sourceProvider !== "windsurf" || !inGlobalCopyTree(r.path)),
     agents: facts.agents.filter((a) => !inGlobalCopyTree(a.path)),
+    skills: facts.skills.filter((s) => !inGlobalCopyTree(s.path)),
+    hooks: facts.hooks.filter((h) => !inGlobalCopyTree(h.path)),
     mcp: facts.mcp.filter((m) => !inGlobalCopyTree(m.path)),
     configErrors: facts.configErrors.filter((e) => e.kind !== "truncated" || !inGlobalCopyTree(e.path)),
   };
@@ -69,5 +72,6 @@ export function runChecks(
     ...checkClaudeDesktopExtensions(facts),
     ...checkRules(quiet),
     ...runBudgets(quiet, config.thresholds),
+    ...checkHarness(quiet),
   ];
 }

@@ -839,8 +839,20 @@ export function hooksFromObject(
     if (!isPipedProfile(profile)) {
       continue;
     }
+    // handlersFromGroups returns the same entry objects, so the group matcher can be looked up by identity.
+    const groupMatcher = new Map<unknown, string>();
+    for (const group of groups) {
+      if (isRecord(group) && typeof group.matcher === "string" && Array.isArray(group.hooks)) {
+        for (const entry of group.hooks) {
+          groupMatcher.set(entry, group.matcher);
+        }
+      }
+    }
     for (const item of handlers) {
-      facts.push(...ENTRY_READERS[profile](item, ctx));
+      const matcher = groupMatcher.get(item) ?? (typeof item.matcher === "string" ? item.matcher : undefined);
+      for (const fact of ENTRY_READERS[profile](item, ctx)) {
+        facts.push(matcher === undefined ? fact : { ...fact, matcher });
+      }
     }
   }
   return facts;

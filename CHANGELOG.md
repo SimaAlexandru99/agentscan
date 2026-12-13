@@ -13,6 +13,11 @@ intermediate commit that this train does not cut.
 
 ## Unreleased
 
+Adds six `harness.*` heuristics at `info`, from Anthropic's "Unhobbling agent
+harnesses" (2026-12-08): all-caps boosters, reasoning scaffolds, verification
+rituals, per-edit LLM reviewer hooks, `maxTurns` below 20, and backticked
+file paths that do not exist. **169 checks**.
+
 ## 2.5.0 — 2026-12-01
 
 Spec refresh: every vendor page `spec:check` flagged was re-read on

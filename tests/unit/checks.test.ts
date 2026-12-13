@@ -2166,12 +2166,28 @@ describe("STRUCTURAL_CHECKS stays in sync with what runChecks emits", () => {
       ],
     });
 
+    const overConstrained = baseFacts({
+      policyFiles: [
+        {
+          path: "/tmp/proj/AGENTS.md",
+          text: "MUST NEVER ALWAYS IMPORTANT CRITICAL MANDATORY\nThink step by step.\nDouble-check it.\n",
+          kind: "agents-md",
+          deadReferences: ["docs/gone.md"],
+        },
+      ],
+      agents: [agentFact({ name: "short", path: ".claude/agents/short.md", hasFrontmatter: true, maxTurns: 5 })],
+      hooks: [
+        hookFact({ path: "/tmp/proj/.claude/settings.json", event: "PostToolUse", matcher: "Edit", command: "claude -p review" }),
+      ],
+    });
+
     const emitted = new Set([
       ...runChecks(withLock, limits({ skillListingChars: 1_000 })).map(
         (f) => f.ruleId,
       ),
       ...runChecks(noLock, { requireLock: true, ...limits() }).map((f) => f.ruleId),
       ...runChecks(overBudget, limits()).map((f) => f.ruleId),
+      ...runChecks(overConstrained, limits()).map((f) => f.ruleId),
     ]);
     const declared = new Set(STRUCTURAL_CHECKS.map((c) => c.id));
 

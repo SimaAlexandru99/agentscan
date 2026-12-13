@@ -6,6 +6,7 @@ import type { LockedSkillFact, PolicyFileFact } from "../facts/types";
 import { NESTED_DISCOVERY_MAX_DEPTH, POLICY_CAP, walkFiles } from "./shared";
 import { ancestorDirsInclusive, hops } from "./scan-context";
 import { isFile, isRecord, readCapped, readConfigFile, type ScanIO } from "./fs";
+import { deadReferences } from "./references";
 
 function readPolicyFile(
   filePath: string,
@@ -21,13 +22,18 @@ function readPolicyFile(
   if (result === undefined) {
     return undefined;
   }
-  return {
+  const fact: PolicyFileFact = {
     path: filePath,
     text: result.text,
     sourceProvider: meta.sourceProvider,
     kind: meta.kind,
     hopsFromStart: hops(meta.startDir, meta.hopsDir ?? dirname(filePath)),
   };
+  const dead = meta.kind === "vscode-instructions" ? [] : deadReferences(result.text, filePath);
+  if (dead.length > 0) {
+    fact.deadReferences = dead;
+  }
+  return fact;
 }
 
 function addUnique(

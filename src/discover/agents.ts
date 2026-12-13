@@ -8,6 +8,7 @@ import { discoverFactoryDroidsDir } from "./factory";
 import { ancestorDirsInclusive } from "./scan-context";
 import { hooksFromObject } from "./hooks";
 import { readFrontmatter } from "./frontmatter";
+import { deadReferences } from "./references";
 
 /** Agent definitions nest, so a one-level scan misses `agents/review/x.md`. */
 function agentFiles(dir: string, io: ScanIO): string[] {
@@ -60,6 +61,17 @@ function readClaudeAgent(
   }
   if (fm.description !== undefined) {
     fact.description = fm.description;
+  }
+  if (fm.body !== undefined) {
+    fact.body = fm.body;
+    const dead = deadReferences(fm.body, filePath);
+    if (dead.length > 0) {
+      fact.deadReferences = dead;
+    }
+  }
+  const maxTurns = fm.fields?.maxTurns;
+  if (typeof maxTurns === "number" && Number.isInteger(maxTurns) && maxTurns > 0) {
+    fact.maxTurns = maxTurns;
   }
   if (includeFrontmatterHooks && fm.hooks !== undefined) {
     const hooks = hooksFromObject(fm.hooks, filePath, "agent", {

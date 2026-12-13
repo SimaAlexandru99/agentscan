@@ -1080,6 +1080,60 @@
     "lastVerified": "2026-12-01"
   },
   {
+    "id": "harness.boosters",
+    "severity": "info",
+    "provenance": "heuristic",
+    "description": "Instruction file leans on all-caps emphasis (IMPORTANT, MUST, NEVER, ...)",
+    "sourceUrl": null,
+    "capture": null,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "harness.dead-reference",
+    "severity": "info",
+    "provenance": "heuristic",
+    "description": "Instruction file names a relative file path that does not exist",
+    "sourceUrl": null,
+    "capture": null,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "harness.low-max-turns",
+    "severity": "info",
+    "provenance": "heuristic",
+    "description": "Agent maxTurns below 20 may stop work before it is done",
+    "sourceUrl": null,
+    "capture": null,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "harness.per-edit-reviewer",
+    "severity": "info",
+    "provenance": "heuristic",
+    "description": "PostToolUse hook on Edit/Write launches an LLM reviewer on every edit",
+    "sourceUrl": null,
+    "capture": null,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "harness.reasoning-scaffold",
+    "severity": "info",
+    "provenance": "heuristic",
+    "description": "Instruction file prescribes a reasoning scaffold (think step by step, <thinking> tags)",
+    "sourceUrl": null,
+    "capture": null,
+    "lastVerified": "2026-12-13"
+  },
+  {
+    "id": "harness.verification-ritual",
+    "severity": "info",
+    "provenance": "heuristic",
+    "description": "Instruction file prescribes repeated verification (double-check, re-verify, verify after every)",
+    "sourceUrl": null,
+    "capture": null,
+    "lastVerified": "2026-12-13"
+  },
+  {
     "id": "kiro.hook.command-without-command",
     "severity": "error",
     "provenance": "spec-required",

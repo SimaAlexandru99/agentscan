@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/checks-163-111111?style=flat-square" alt="163 checks">
+  <img src="https://img.shields.io/badge/checks-169-111111?style=flat-square" alt="169 checks">
   <img src="https://img.shields.io/badge/tests-763%20passing-111111?style=flat-square" alt="763 tests">
   <img src="https://img.shields.io/badge/network-none-111111?style=flat-square" alt="No network">
   <img src="https://img.shields.io/badge/writes-none-111111?style=flat-square" alt="Writes nothing">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>163 checks &middot; offline &middot; 0 network calls on <code>check</code> &middot; provenance on every rule</strong><br>
+  <strong>169 checks &middot; offline &middot; 0 network calls on <code>check</code> &middot; provenance on every rule</strong><br>
   <sub>An offline linter for Claude Code, Claude Desktop, Command Code, Grok Build, Windsurf, Kiro, Qwen Code, Factory Droid, Amp, Zed, Goose, Cline, Roo, Kilo, Junie, portable Agent Skills, nested AGENTS.md, Copilot CLI hooks (including inline settings), and the MCP / hooks / rules surfaces the registry actually implements. Spec-required checks cite a published line in <a href="docs/spec/">docs/spec/</a>. Heuristics stay at <code>info</code> and say so. The coverage matrix below is the honesty contract — five dimensions, and a documented global location that is not scanned stays unread.</sub>
 </p>
 
@@ -65,7 +65,7 @@ No AI, no network on `check`. Read the config, read the disk, compare:
 ```
 1. Discover    .claude/ .commandcode/ .grok/ .agents/ .vscode/ .cursor/ .codex/ .gemini/ .github/ .continue/ AGENTS.md skills-lock.json
 2. Extract     immutable facts — never re-read during checking
-3. Check       163 checks, each labeled spec-required, vendor-recommendation,
+3. Check       169 checks, each labeled spec-required, vendor-recommendation,
                security, internal-consistency, or heuristic
 4. Report      text · --json · --output prompt (handoff for a fixing agent)
 ```
@@ -565,6 +565,12 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `budget.claude-md` | info | vendor-recommendation | [code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory) | CLAUDE.md longer than the documented size target (~200 lines) |
 | `budget.agents` | info | heuristic | _size hint, not a requirement_ | More agent definitions than a focused set (>8 files in .claude/agents) |
 | `budget.mcp` | info | heuristic | _size hint, not a requirement_ | Project MCP server count above the point where tool selection may degrade |
+| `harness.boosters` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Instruction file leans on all-caps emphasis (IMPORTANT, MUST, NEVER, ...) |
+| `harness.reasoning-scaffold` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Instruction file prescribes a reasoning scaffold (think step by step, <thinking> tags) |
+| `harness.verification-ritual` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Instruction file prescribes repeated verification (double-check, re-verify, verify after every) |
+| `harness.per-edit-reviewer` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | PostToolUse hook on Edit/Write launches an LLM reviewer on every edit |
+| `harness.low-max-turns` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Agent maxTurns below 20 may stop work before it is done |
+| `harness.dead-reference` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Instruction file names a relative file path that does not exist |
 | `codex.budget.instructions` | info | vendor-recommendation | [learn.chatgpt.com/docs/agent-configuration/agents-md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Codex AGENTS.md chain exceeds project_doc_max_bytes (32 KiB default) |
 | `cursor.rule.too-large` | info | vendor-recommendation | [cursor.com/docs/rules](https://cursor.com/docs/rules) | Cursor project rule exceeds the 500-line recommendation |
 | `windsurf.rule.too-large` | info | vendor-recommendation | [docs.devin.ai/windsurf/plugins/cascade/memories](https://docs.devin.ai/windsurf/plugins/cascade/memories) | Cascade workspace rule exceeds the 12,000-character limit |

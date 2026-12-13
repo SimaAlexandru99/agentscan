@@ -98,7 +98,10 @@ filesystem.
 
 These are **heuristics** (installer policy or size opinions) and stay at `info`:
 `skill.not-in-lock`, `skill.no-lockfile`, `skill.duplicate-description`,
-`budget.agents-md`, `budget.agents`, `budget.mcp`.
+`budget.agents-md`, `budget.agents`, `budget.mcp`, and the `harness.*`
+over-constraint checks (boosters, reasoning scaffolds, verification rituals,
+per-edit reviewer hooks, low `maxTurns`, dead file references) drawn from
+Anthropic's "Unhobbling agent harnesses" (2026-12-08).
 
 `skill.description-budget` is a **vendor-recommendation** (1% context window,
 8000-character fallback, 1536 per-entry cap), not a heuristic 16000-byte guess.

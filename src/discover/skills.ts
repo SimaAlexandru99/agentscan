@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import type { Provider } from "../facts/provider";
 import { isInside } from "../facts/paths";
+import { FENCE_BLOCK } from "../facts/text";
 import { providerFromSkillsDir, SKILL_DOT_DIRS, skillSchemaFor, skillsMarker } from "../facts/providers";
 import type { SkillFact, SkillSchemaProfile } from "../facts/types";
 import { hooksFromObject } from "./hooks";
@@ -17,12 +18,6 @@ const REFERENCE_RE = new RegExp(
   "g",
 );
 
-/**
- * Code-block fences, anchored to line start.
- *
- * Three or more backticks or tildes, per CommonMark.
- */
-const FENCE_BLOCK = /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[ \t]*\1[ \t]*$|(?![\s\S]))/gm;
 const INLINE_CODE = /`[^`\n]*`/g;
 const URLS = /\b[a-z][a-z0-9+.-]*:\/\/\S+/gi;
 
@@ -228,6 +223,7 @@ function skillFactFromDir(
     fact.unparseableFrontmatter = true;
   }
   if (fm.body !== undefined) {
+    fact.body = fm.body;
     const broken = brokenReferences(
       fm.body,
       skillDir,

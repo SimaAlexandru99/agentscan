@@ -257,6 +257,12 @@ Sources: https://code.claude.com/docs/en/sub-agents · https://commandcode.ai/do
 | `budget.claude-md` | info | vendor-recommendation | code.claude.com/docs/en/memory | holds | "Size: target under 200 lines per CLAUDE.md file" |
 | `budget.agents` | info | heuristic | secondary | holds | labelled heuristic |
 | `budget.mcp` | info | heuristic | secondary | holds | labelled heuristic |
+| `harness.boosters` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | more than 5 all-caps IMPORTANT/MUST/CRITICAL/NEVER/ALWAYS/MANDATORY per file, fences skipped |
+| `harness.reasoning-scaffold` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | think step by step / out loud, `<thinking>` / `<brainstorm>` |
+| `harness.verification-ritual` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | double-check, re-verify, verify after every/each |
+| `harness.per-edit-reviewer` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | PostToolUse on Edit/Write (or any tool) whose handler is agent/prompt or launches claude -p, codex, gemini -p, aider, llm, opencode run |
+| `harness.low-max-turns` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | Claude agent `maxTurns` from 1 to 19 |
+| `harness.dead-reference` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | backticked relative path with a slash and an extension, missing from the file's directory and every ancestor |
 | `codex.budget.instructions` | info | vendor-recommendation | learn.chatgpt.com/…/agents-md | holds | "stops adding files once the combined size reaches … `project_doc_max_bytes` (32 KiB by default)" |
 | `cursor.rule.too-large` | info | vendor-recommendation | cursor.com/docs/rules | holds | "Keep rules under 500 lines" |
 | `windsurf.rule.too-large` | info | vendor-recommendation | docs.windsurf.com/…/memories | holds | "Workspace rule files are limited to 12,000 characters each" |

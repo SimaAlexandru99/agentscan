@@ -56,6 +56,8 @@ export type SkillFact = {
    * relative script path lives. See docs/spec/hook-sources.md.
    */
   frontmatterHooks?: HookFact[];
+  /** SKILL.md body after frontmatter, for the `harness.*` text checks. */
+  body?: string;
   /**
    * Layer precedence. `true` is currently loaded; `false` is readable but
    * shadowed by a higher-precedence layer. Unset means the item is not ranked.
@@ -141,6 +143,8 @@ export type McpFact = {
 export type HookFact = {
   path: string;
   event: string;
+  /** The tool matcher of the hook's group (or flat entry), when it is a string. */
+  matcher?: string;
   command?: string;
   /**
    * Which of the documented hook locations declared it. A finding has to name
@@ -210,6 +214,12 @@ export type AgentFact = {
   fromPlugin?: boolean;
   invalidField?: string;
   effective?: boolean;
+  /** Claude agent prompt body after frontmatter, for the `harness.*` text checks. */
+  body?: string;
+  /** Frontmatter `maxTurns` when it is a positive integer. */
+  maxTurns?: number;
+  /** Backticked relative file paths in the body that exist nowhere above the file. */
+  deadReferences?: string[];
 };
 
 /** Custom slash command markdown. Inventory for Command Code and Claude. */
@@ -254,6 +264,8 @@ export type PolicyFileFact = {
   kind?: "agents-md" | "claude-md" | "vscode-instructions";
   hopsFromStart?: number;
   nearest?: boolean;
+  /** Backticked relative file paths that exist nowhere above the file. */
+  deadReferences?: string[];
 };
 
 /** Windsurf rule scope. See docs/spec/windsurf-rules.md. */

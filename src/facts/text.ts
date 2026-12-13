@@ -11,6 +11,9 @@ export function lineCount(text: string): number {
   return text.length === 0 ? 0 : text.replace(/\r?\n$/, "").split(/\r?\n/).length;
 }
 
+/** Fenced code blocks, anchored to line start: three or more backticks or tildes, per CommonMark. */
+export const FENCE_BLOCK = /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[ \t]*\1[ \t]*$|(?![\s\S]))/gm;
+
 // `%VAR%` is Gemini CLI's documented Windows-only env syntax (docs/spec/gemini-mcp.md).
 // `{{var}}` is Grok's documented header / env interpolation (docs/spec/grok-mcp.md).
 const NON_PERCENT_INTERPOLATED =
