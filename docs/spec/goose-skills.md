@@ -2,8 +2,8 @@
 
 **Source:** https://goose-docs.ai/docs/guides/context-engineering/using-skills
 **Also:** https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/context-engineering/using-skills.md
-**Read:** 2026-11-14
-**Depends on it:** (new)
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** `agent-skills.skill.*` on `.agents/skills`
 
 ## Locations
 

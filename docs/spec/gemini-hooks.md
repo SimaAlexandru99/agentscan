@@ -3,8 +3,7 @@
 **Source:** https://geminicli.com/docs/hooks/
 **Also:** https://geminicli.com/docs/hooks/reference/
 **Also:** https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md
-**Read:** 2026-09-03
-**Re-read:** 2026-09-07
+**Read:** 2026-12-26
 **Depends on it:** `gemini.hook.unknown-event`, `gemini.hook.missing-script`,
 `gemini.hook.invalid-group`, `gemini.hook.command-without-command`,
 `gemini.hook.unknown-handler-type`
@@ -46,9 +45,9 @@ Quoted hook definition table:
 
 | Field        | Type      | Required | Description                             |
 | ------------ | --------- | -------- | --------------------------------------- |
-| `matcher`    | `string`  | No       | regex (tools) or exact string (lifecycle) |
-| `sequential` | `boolean` | No       | run one after another vs in parallel     |
-| `hooks`      | `array`   | **Yes**  | array of hook configurations             |
+| `matcher`    | `string`  | No       | A regex (for tools) or exact string (for lifecycle) to filter when the hook runs. |
+| `sequential` | `boolean` | No       | If `true`, hooks in this group run one after another. If `false`, they run in parallel. |
+| `hooks`      | `array`   | **Yes**  | An array of hook configurations. |
 
 Nested groups, exactly like Claude. A group with no `hooks` array, or a
 non-string `matcher`, is `gemini.hook.invalid-group`. The docs document no flat
@@ -63,11 +62,11 @@ Quoted hook configuration table:
 
 | Field         | Type     | Required  | Description                                      |
 | ------------- | -------- | --------- | ------------------------------------------------ |
-| `type`        | `string` | **Yes**   | "Currently only `"command"` is supported."        |
-| `command`     | `string` | **Yes\*** | "Required when `type` is `"command"`."            |
-| `name`        | `string` | No        | friendly name for logs                            |
-| `timeout`     | `number` | No        | "Execution timeout in milliseconds (default: 60000)." |
-| `description` | `string` | No        | brief explanation                                 |
+| `type`        | `string` | **Yes**   | The execution engine. Currently only `"command"` is supported. |
+| `command`     | `string` | **Yes\*** | The shell command to execute. (Required when `type` is `"command"`). |
+| `name`        | `string` | No        | A friendly name for identifying the hook in logs and CLI commands. |
+| `timeout`     | `number` | No        | Execution timeout in milliseconds (default: 60000). |
+| `description` | `string` | No        | A brief explanation of the hook’s purpose. |
 
 `type` is required and the only accepted value is `"command"`. Omitting it, or
 using Claude's `http` / `mcp_tool` / `prompt` / `agent`, is
@@ -95,6 +94,8 @@ same two bases as every other profile ([hook-sources.md](hook-sources.md)).
 - `/etc/gemini-cli/settings.json` — system settings, not the project's to fix.
 - Extension-provided hooks — outside the repository.
 - `~/.gemini/mcp-oauth-tokens.json` — never opened.
+- Hooks switched off with `/hooks disable <name>` or `/hooks disable-all` — the
+  page does not name the setting they write, so such a hook is still checked.
 
 ## Staleness risk: HIGH
 

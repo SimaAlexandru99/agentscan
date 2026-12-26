@@ -2,8 +2,8 @@
 
 **Source (rules):** https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/rules.md
 **Source (context file, `QWEN.md`):** https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/ ("Context Files" section and the `context` table)
-**Read:** 2026-11-14
-**Depends on it:** (new) — proposed `qwen.rule.*` rules
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** none (`QWEN.md` and `.qwen/rules` are not scanned)
 
 Qwen Code has two instruction surfaces. Both are Markdown. Both are documented
 here because the docs describe them as separate mechanisms.
@@ -75,10 +75,10 @@ ancestor walk. Do not assume Gemini's lookup if the Gemini capture is absent.
 
 | Scope | Path | Opened by agentscan |
 |-------|------|---------------------|
-| Context | `<project>/QWEN.md` and each ancestor up to `.git` or home | planned: yes, name taken from `context.fileName` when set |
-| Context | `~/.qwen/QWEN.md` | planned: yes |
-| Project rules | `<project>/.qwen/rules/**/*.md` | planned: yes |
-| User rules | `~/.qwen/rules/**/*.md` | planned: yes |
+| Context | `<project>/QWEN.md` and each ancestor up to `.git` or home | no |
+| Context | `~/.qwen/QWEN.md` | no |
+| Project rules | `<project>/.qwen/rules/**/*.md` | no |
+| User rules | `~/.qwen/rules/**/*.md` | no |
 | Not opened | `.qwen/QWEN.local.md`, extension context files | no. The first is named in a memory doc, not captured |
 
 ## Unverified

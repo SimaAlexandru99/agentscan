@@ -1,7 +1,7 @@
 # Antigravity rules
 
 **Source:** https://antigravity.google/docs/rules
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-12
+**Read:** 2026-12-26
 **Depends on it:** `antigravity.rule.*`
 
 Rules are cumulative. The scanner opens the workspace files below on the
@@ -21,13 +21,21 @@ not open a rules directory in a subdirectory below the start directory.
 | Global | `~/.gemini/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, `~/.gemini/config/GEMINI.md` | `--global` only. No frontmatter check |
 | Global | `~/.gemini/config/rules/*.md` | `--global` only, one directory level |
 
-Unread: plugin rules under `~/.gemini/config/plugins/<plugin>/rules/`, and any
-global `rules.json` (the page does not quote one). A dotfile in `rules/` is
+Unread: plugin rules under `~/.gemini/config/plugins/<plugin>/rules/`, the global
+`rules.json`, and per-user rule folders. Quoted (2026-12-26):
+
+> You can also create `~/.gemini/config/rules.json` to load shared rules across
+> all projects, or configure `personal_customization_dir` in
+> `.gemini/config.json` at the repository root (with a `{user}` placeholder) to
+> load per-user rules from a shared repository.
+
+A malformed global `rules.json` is therefore not reported. A dotfile in `rules/` is
 skipped. A nested `rules/<subdir>/*.md` is skipped.
 
 ## Frontmatter
 
-`AGENTS.md` and `GEMINI.md` do not use frontmatter. A modular file with
+`AGENTS.md` and `GEMINI.md` "don’t require frontmatter"; an optional leading
+block may hold a `description` or `summary`, and the scanner ignores it. A modular file with
 unclosed, invalid, or non-mapping YAML is one unexpected-shape config error
 and no `antigravity.rule.*` defect.
 

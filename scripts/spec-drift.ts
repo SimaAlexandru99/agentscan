@@ -16,7 +16,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SPEC_PAGES } from "../src/checks/spec-pages";
 import { HOOK_PROFILES, type HookSchemaProfile } from "../src/facts/hook-profiles";
-import { VSCODE_HOOK_EVENTS } from "../src/facts/hook-schema";
+import { COPILOT_TO_VSCODE_EVENT, VSCODE_HOOK_EVENTS } from "../src/facts/hook-schema";
 import {
   fetchUrlFor,
   missingBaselineUrls,
@@ -32,6 +32,7 @@ import {
   uniqueSurfaceUrls,
   type SpecHashBaseline,
 } from "./spec-surfaces";
+import { newEventCandidates } from "./hook-event-candidates";
 
 const SPEC_DIR = join(import.meta.dir, "../docs/spec");
 /**
@@ -40,19 +41,6 @@ const SPEC_DIR = join(import.meta.dir, "../docs/spec");
  * the capture; recording without reading turns the detector back into silence.
  */
 const RECORD = process.argv.includes("--record");
-
-/**
- * PascalCase names on the hooks page that have been reviewed and are not hook
- * events. Add a name here only after checking the page, with the reason.
- */
-const REVIEWED_NOT_EVENTS = new Set([
-  // A tool name. The event that fires when it is called is `TaskCreated`.
-  "TaskCreate",
-  // A tool name mentioned on TaskCompleted; the event is still `TaskCompleted`.
-  "TaskUpdate",
-  // A tool a subagent calls to hand its report back (auto mode); hooks match it by tool name. Checked 2026-11-14.
-  "SubagentHandback",
-]);
 
 type Report = { drift: string[]; notes: string[] };
 
@@ -66,24 +54,6 @@ async function page(url: string): Promise<string | null> {
   } catch {
     return null;
   }
-}
-
-/**
- * Names the hooks page presents as events, minus the ones we already know.
- *
- * The page is prose plus tables, so this cannot be exact: it collects
- * PascalCase tokens that appear in backticks or table cells and filters to
- * plausible event shapes. Expect a few non-events in the output.
- */
-function candidateEvents(html: string): Set<string> {
-  const out = new Set<string>();
-  for (const m of html.matchAll(/\b([A-Z][a-z]+(?:[A-Z][a-z]+){1,3})\b/g)) {
-    const name = m[1];
-    if (name !== undefined) {
-      out.add(name);
-    }
-  }
-  return out;
 }
 
 function checkCaptureDates(report: Report): void {
@@ -253,7 +223,12 @@ const HOOK_EVENT_PAGES: Record<HookSchemaProfile, HookEventPage | null> = {
   claude: { label: "Claude", url: SPEC_PAGES.claudeHooks.url, scanCandidates: true },
   // The customization guide now documents the Copilot harness. The eight
   // PascalCase names live on the legacy Local reference.
-  "vscode-native": { label: "VS Code", url: SPEC_PAGES.vscodeHooks.url },
+  // The camelCase aliases are Copilot's names; they are checked on the Copilot page.
+  "vscode-native": {
+    label: "VS Code",
+    url: SPEC_PAGES.vscodeHooks.url,
+    skip: new Set(Object.keys(COPILOT_TO_VSCODE_EVENT)),
+  },
   // Copilot CLI also accepts the VS Code names; those are checked on the VS Code page.
   "copilot-cli": { label: "Copilot CLI", url: SPEC_PAGES.copilotHooks.url, skip: VSCODE_HOOK_EVENTS },
   commandcode: { label: "Command Code", url: SPEC_PAGES.commandcodeHooks.url },
@@ -263,12 +238,13 @@ const HOOK_EVENT_PAGES: Record<HookSchemaProfile, HookEventPage | null> = {
   cursor: { label: "Cursor", url: SPEC_PAGES.cursorHooks.url },
   // SessionEnd, PreCompact, and PostCompact are quoted on
   // https://kiro.dev/docs/hooks/types/ (2026-11-12), not on the IDE 1.0 table;
-  // so are the CLI V3 spellings AgentSpawn and agentSpawn (2026-11-14).
+  // so are the CLI V3 spellings AgentSpawn and agentSpawn (2026-11-14),
+  // and SubagentStop, PermissionRequest and permissionRequest (2026-12-26).
   kiro: {
     label: "Kiro",
     url: SPEC_PAGES.kiroHooksV1.url,
     mentions: pageMentionsEvent,
-    skip: new Set(["SessionEnd", "PreCompact", "PostCompact", "AgentSpawn", "agentSpawn"]),
+    skip: new Set(["SessionEnd", "PreCompact", "PostCompact", "AgentSpawn", "agentSpawn", "SubagentStop", "PermissionRequest", "permissionRequest"]),
   },
   windsurf: null,
   devin: { label: "Devin", url: SPEC_PAGES.devinHooks.url },
@@ -277,19 +253,6 @@ const HOOK_EVENT_PAGES: Record<HookSchemaProfile, HookEventPage | null> = {
   qwen: { label: "Qwen Code", url: SPEC_PAGES.qwenHooks.url, mentions: pageMentionsEvent },
   factory: { label: "Factory Droid", url: SPEC_PAGES.factoryHooks.url, mentions: pageMentionsEvent },
 };
-
-/** Names the page ties to hooks, minus the ones we know; filtered to keep the noise survivable. */
-function newEventCandidates(html: string, known: ReadonlySet<string>): string[] {
-  return [...candidateEvents(html)].filter(
-    (name) =>
-      !known.has(name) &&
-      !REVIEWED_NOT_EVENTS.has(name) &&
-      new RegExp(`\`${name}\`|\\| *${name} *\\|`).test(html) &&
-      /^(?:Pre|Post|Session|Subagent|Task|User|Permission|Tool|Stop|Notification|Config|Cwd|Directory|File|Worktree|Elicitation|Message|Instructions|Teammate|Setup)/.test(
-        name,
-      ),
-  );
-}
 
 async function checkHookEvents(report: Report): Promise<void> {
   for (const [profile, target] of Object.entries(HOOK_EVENT_PAGES) as [HookSchemaProfile, HookEventPage | null][]) {

@@ -9,7 +9,7 @@ import { FACTORY_HOOK_SETTING_KEYS } from "../facts/factory";
 import { providerHome } from "../facts/providers";
 import { GEMINI_HOOK_HANDLER_TYPES } from "../facts/gemini";
 import { GROK_HOOK_HANDLER_TYPES } from "../facts/grok";
-import { QWEN_HOOK_HANDLER_TYPES } from "../facts/qwen";
+import { QWEN_HOOK_HANDLER_TYPES, QWEN_HOOK_SETTING_KEYS } from "../facts/qwen";
 import {
   HOOK_PROFILES,
   PROFILES,
@@ -305,6 +305,10 @@ function claudeHookFromEntry(item: Record<string, unknown>, ctx: HookContext): H
  * when no `command` or OS override applies.
  */
 function vscodeNativeHookFromEntry(item: Record<string, unknown>, ctx: HookContext): HookFact[] {
+  // Copilot runs "command or HTTP hooks" from agent frontmatter; `exec` is its command form.
+  if (ctx.source === "agent" && (item.type === "http" || typeof item.exec === "string")) {
+    return copilotHookFromEntry(item, { ...ctx, schemaProfile: "copilot-cli" });
+  }
   if (item.type !== undefined && item.type !== "command") {
     return [
       baseFact(ctx, {
@@ -618,7 +622,13 @@ const ENTRY_READERS: Record<PipedProfile, (item: Record<string, unknown>, ctx: H
   gemini: geminiHookFromEntry,
   devin: devinHookFromEntry,
   codex: codexHookFromEntry,
-  qwen: qwenHookFromEntry,
+  // "Add "enabled": false ... to keep that entry configured but non-executing."
+  qwen: (item, ctx) =>
+    qwenHookFromEntry(item, ctx).map((fact) => ({
+      ...fact,
+      ...(typeof item.name === "string" ? { name: item.name } : {}),
+      ...(item.enabled === false ? { effective: false } : {}),
+    })),
   factory: factoryHookFromEntry,
 };
 
@@ -632,13 +642,14 @@ export function commandHook(
   base: HookFact,
   command: string | undefined,
   projectRoot: string,
+  runDir?: string,
 ): HookFact {
   if (command === undefined || command.length === 0) {
     return { ...base, handlerType: "command", defect: "command-without-command" };
   }
   return withScriptCheck(
     { ...base, handlerType: "command", command },
-    checkCommandScript(command, { project: projectRoot }),
+    checkCommandScript(command, { project: projectRoot, runDir }),
   );
 }
 
@@ -688,7 +699,7 @@ export function readHooksFile(
     return [];
   }
   const profile = typeof spec.profile === "function" ? spec.profile(doc) : spec.profile;
-  return hooksFromObject(
+  const facts = hooksFromObject(
     doc.hooks,
     filePath,
     spec.source,
@@ -696,6 +707,74 @@ export function readHooksFile(
     io,
     { sourceProvider: spec.sourceProvider, schemaProfile: profile },
   );
+  // Copilot: `disableAllHooks` in a hook file skips "every hook in the file".
+  return spec.source === "vscode-hooks" && profile === "copilot-cli" && doc.disableAllHooks === true
+    ? facts.map((fact) => ({ ...fact, effective: false }))
+    : facts;
+}
+
+/** Settings files that carry `disableAllHooks`, highest precedence first, and whose hooks it governs. */
+const HOOK_SWITCHES: readonly { profile: HookSchemaProfile; project: readonly string[]; user: Parameters<typeof providerHome>[0] }[] = [
+  { profile: "claude", project: [".claude/settings.local.json", ".claude/settings.json"], user: "claude" },
+  {
+    profile: "copilot-cli",
+    project: [".github/copilot/settings.local.json", ".github/copilot/settings.json"],
+    user: "copilot",
+  },
+  { profile: "qwen", project: [".qwen/settings.json"], user: "qwen" },
+];
+
+/**
+ * Mark the hooks a tool's own `disableAllHooks: true` turns off. The first
+ * settings file that sets the key decides, so a project `false` beats a user
+ * `true`. `dirs` is nearest first. A plugin's hooks ship to other projects, so
+ * the caller leaves them out. See docs/spec/{hook-sources,copilot-hooks,qwen-hooks}.md.
+ */
+export function applyDisableAllHooks(hooks: HookFact[], dirs: string[], includeGlobal: boolean, io: ScanIO): void {
+  for (const { profile, project, user } of HOOK_SWITCHES) {
+    const mine = hooks.filter((hook) => hook.schemaProfile === profile);
+    if (mine.length === 0) {
+      continue;
+    }
+    const files = [
+      ...dirs.flatMap((dir) => project.map((rel) => join(dir, rel))),
+      ...(includeGlobal ? [join(providerHome(user), "settings.json")] : []),
+    ];
+    const decided = files
+      .map((file) => readHooksDocument(file, io)?.disableAllHooks)
+      .find((value) => typeof value === "boolean");
+    if (decided === true) {
+      for (const hook of mine) {
+        hook.effective = false;
+      }
+    }
+  }
+}
+
+/** Names (or hookKeys) in one Qwen settings file's `hooks.disabled`. */
+function qwenDisabledNames(filePath: string, io: ScanIO): unknown[] {
+  const hooks = readHooksDocument(filePath, io)?.hooks;
+  return isRecord(hooks) && Array.isArray(hooks.disabled) ? hooks.disabled : [];
+}
+
+/**
+ * Mark Qwen hooks that `hooks.disabled` lists by name. The user list reaches
+ * every hook; "A project scope's disabled entries only apply to its own hooks",
+ * so a project list reaches the hooks of its own file. hookKeys are not
+ * matched: the page does not say how their hash is built. See docs/spec/qwen-hooks.md.
+ */
+export function applyQwenDisabledHooks(hooks: HookFact[], includeGlobal: boolean, io: ScanIO): void {
+  const named = hooks.filter((hook) => hook.schemaProfile === "qwen" && hook.name !== undefined);
+  if (named.length === 0) {
+    return;
+  }
+  const user = includeGlobal ? qwenDisabledNames(join(providerHome("qwen"), "settings.json"), io) : [];
+  for (const hook of named) {
+    const own = hook.source === "qwen-settings" ? qwenDisabledNames(hook.path, io) : [];
+    if (user.includes(hook.name) || own.includes(hook.name)) {
+      hook.effective = false;
+    }
+  }
 }
 
 /** Fact factory for one flat-document profile; source and provider are the profile's own. */
@@ -748,6 +827,19 @@ export function readFlatHooks(
   return facts;
 }
 
+/**
+ * An agent file's event that only Copilot documents: VS Code and Copilot CLI
+ * read the same `.agent.md`, so it is Copilot's to judge, not an unknown name.
+ */
+function isCopilotAgentEvent(event: string, source: HookContext["source"], profile: HookSchemaProfile): boolean {
+  return (
+    source === "agent" &&
+    profile === "vscode-native" &&
+    !PROFILES["vscode-native"].events.has(event) &&
+    PROFILES["copilot-cli"].events.has(event)
+  );
+}
+
 export function hookJsonFiles(dir: string, io: ScanIO): string[] {
   return (listDir(dir, io, { optional: true }) ?? [])
     .map(({ name }) => name)
@@ -784,6 +876,9 @@ export function hooksFromObject(
     if (profile === "factory" && FACTORY_HOOK_SETTING_KEYS.has(event) && typeof groups === "boolean") {
       continue;
     }
+    if (profile === "qwen" && QWEN_HOOK_SETTING_KEYS.has(event) && Array.isArray(groups)) {
+      continue;
+    }
     if (!Array.isArray(groups)) {
       io.errors.push({
         path: filePath,
@@ -798,7 +893,7 @@ export function hooksFromObject(
       filePath,
       source,
       sourceProvider,
-      schemaProfile: profile,
+      schemaProfile: isCopilotAgentEvent(event, source, profile) ? "copilot-cli" : profile,
       bases,
       hostPlatform,
     };

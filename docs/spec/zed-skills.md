@@ -2,15 +2,15 @@
 
 **Source:** https://zed.dev/docs/ai/skills
 **Also:** https://github.com/zed-industries/zed/blob/main/docs/src/ai/skills.md (read 2026-11-14)
-**Read:** 2026-11-14
-**Depends on it:** (new)
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** `agent-skills.skill.*` on `.agents/skills`
 
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
-| Global | `~/.agents/skills/<name>/SKILL.md` | yes (planned) |
-| Project-local | `<worktree>/.agents/skills/<name>/SKILL.md` | yes (planned), only in a trusted worktree |
+| Global | `~/.agents/skills/<name>/SKILL.md` | `--global` only |
+| Project-local | `<worktree>/.agents/skills/<name>/SKILL.md` | yes, whether or not the worktree is trusted |
 
 Quoted table of skill roots: "Zed loads skills from two locations:" then the
 two paths above.

@@ -248,8 +248,8 @@ export const STRUCTURAL_CHECKS = [
   },
   {
     id: "agent-skills.skill.description-too-long",
-    description: "Portable skill description exceeds 1024 characters",
-    severity: "error",
+    description: "Portable skill description exceeds 1024 characters (`warning` for Junie, which truncates it)",
+    severity: ["error", "warning"],
     provenance: "spec-required",
     ...spec(SPEC_PAGES.agentSkills, "agent-skills.md"),
   },
@@ -813,7 +813,7 @@ export const STRUCTURAL_CHECKS = [
     id: "windsurf.rule.missing-trigger",
     description: "Windsurf workspace rule is missing frontmatter trigger",
     severity: "info",
-    provenance: "spec-required",
+    provenance: "vendor-recommendation",
     ...spec(SPEC_PAGES.windsurfRules, "windsurf-rules.md"),
   },
   {
@@ -1055,7 +1055,7 @@ export const STRUCTURAL_CHECKS = [
   },
   {
     id: "cursor.hook.command-without-command",
-    description: "Cursor hook is missing the required command field",
+    description: "Cursor hook has no command (or, for a prompt hook, no prompt)",
     severity: "error",
     provenance: "spec-required",
     ...spec(SPEC_PAGES.cursorHooks, "cursor-hooks.md"),

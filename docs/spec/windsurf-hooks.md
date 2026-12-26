@@ -1,9 +1,16 @@
-# Windsurf / Cascade hooks
+# Windsurf / Cascade hooks (legacy)
 
+**Status:** legacy, no live source as of 2026-12-26. This file keeps the last
+published text, so its Read date stays at the last read.
 **Source:** https://docs.devin.ai/desktop/cascade/hooks (redirects to
-https://docs.devin.ai/desktop/devin-local/customizations; no Cascade hooks page
-is served any more)
+https://docs.devin.ai/desktop/devin-local/customizations, which documents only
+the Devin hook format)
 **Read:** 2026-11-14
+
+**2026-12-26:** the address still redirects, and no re-read page has the
+12-name event table or the `command` / `powershell` contract. The legacy Cascade
+page (https://docs.devin.ai/desktop/cascade.md) still shows only
+`post_setup_worktree`. `windsurf.hook.unknown-event` stays a warning.
 
 **Re-read:** 2026-11-14. The 12-name Cascade event table is no longer
 documented on any of the 211 live docs.devin.ai pages checked. Only
@@ -20,7 +27,7 @@ Devin hooks (changelog, 2026-07-17 and 2026-07-29).
 **Depends on it:** `windsurf.hook.unknown-event`, `windsurf.hook.missing-script`,
 `windsurf.hook.command-without-command`
 
-Do not apply Claude's 33-event list, Grok's 14-event list, or Claude handler
+Do not apply Claude's event list, Grok's 14-event list, or Claude handler
 types (`type: command|http|mcp_tool|prompt|agent`). Cascade hooks are a
 flat `{ hooks: { <event>: [ { command, powershell } ] } }` object.
 

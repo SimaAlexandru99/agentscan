@@ -2,7 +2,7 @@
  * Kiro hook facts. See docs/spec/kiro-hooks.md.
  *
  * PascalCase triggers from the IDE 1.0 table. Do not validate these against
- * Claude's 33-name set: overlap (`PreToolUse`, `Stop`) is coincidental.
+ * Claude's set: overlap (`PreToolUse`, `Stop`) is coincidental.
  */
 
 /**
@@ -28,6 +28,10 @@ export const KIRO_HOOK_EVENTS = new Set([
   // https://kiro.dev/docs/hooks/types/ (read 2026-11-14): CLI V3 "accepts AgentSpawn and agentSpawn as compatibility spellings".
   "AgentSpawn",
   "agentSpawn",
+  // Same page (read 2026-12-26), with "The camelCase alias permissionRequest is also accepted."
+  "SubagentStop",
+  "PermissionRequest",
+  "permissionRequest",
 ]);
 
 /** Quoted: action.type is `command` or `agent`. */

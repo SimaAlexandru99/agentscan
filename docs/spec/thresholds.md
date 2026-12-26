@@ -1,11 +1,10 @@
 # Numeric thresholds and their evidence
 
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14. Every number a check asserts is listed here with what
+**Read:** 2026-12-26. Every number a check asserts is listed here with what
 backs it. A threshold with no entry is a bug in this file or in the check.
 Every vendor figure below (200 lines, 1% / 1,536, 500 lines, 32 KiB, 500
-lines, 12,000 / 6,000 characters) was re-read on the source page on
-2026-09-02 and is unchanged. The code.claude.com figures (200 lines, 1% /
-1,536) were re-read on 2026-11-14 and are unchanged.
+lines, 12,000 characters) was re-read on its source page on 2026-12-26 and is
+unchanged. The secondary articles behind the heuristic rows were not re-read.
 
 Provenance on these rules is also on `STRUCTURAL_CHECKS`: heuristic rows stay
 `info` and must not be described as published requirements.
@@ -26,7 +25,7 @@ Confidence: **low as a requirement, adequate as a hint.**
 
 **Source:** https://code.claude.com/docs/en/memory
 
-Quoted (read 2026-11-14):
+Quoted:
 
 > Size: target under 200 lines per CLAUDE.md file. Longer files consume more
 > context and reduce adherence.
@@ -40,7 +39,6 @@ Confidence: **high as a vendor recommendation.**
 ## Claude skill listing budget — `skill.description-budget` (vendor-recommendation)
 
 **Source:** https://code.claude.com/docs/en/skills
-**Read:** 2026-12-01 (skills page re-read; numbers unchanged). Earlier: 2026-11-14
 
 Quoted:
 
@@ -50,9 +48,10 @@ Quoted:
 > count. […] each entry's combined text is capped at 1,536 characters
 > regardless of budget. The cap is configurable with `skillListingMaxDescChars`.
 
-Listing text is `description` (or the first markdown paragraph) plus
-`when_to_use`. agentscan cannot observe the model context window, so the
-fallback ceiling is `thresholds.skillListingChars` (default **8000
+Listing text is `description` (or the first non-empty body line) plus
+`when_to_use`. Skills with `disable-model-invocation: true` are not counted,
+because their description never enters context ([skills.md](skills.md)).
+agentscan cannot observe the model context window, so the fallback ceiling is `thresholds.skillListingChars` (default **8000
 characters**). Per-entry cap is `thresholds.skillListingMaxDescChars` (default
 **1536**). Do **not** use a fixed 16000-byte value as the runtime budget.
 
@@ -65,7 +64,6 @@ the 8000-character fallback is ours because the window is unknown.
 ## Agent Skills `SKILL.md` > 500 lines — `agent-skills.skill.body-too-large` (vendor-recommendation)
 
 **Source:** https://agentskills.io/specification
-**Read:** 2026-08-31
 
 Quoted: "Keep your main `SKILL.md` under 500 lines." Info only.
 
@@ -93,8 +91,7 @@ Confidence: **low-medium**. Proxy only.
 ## Codex instruction files > 32 KiB — `codex.budget.instructions` (vendor-recommendation)
 
 **Source:** https://learn.chatgpt.com/docs/agent-configuration/agents-md
-**Also:** https://learn.chatgpt.com/docs/config-file/config-advanced
-**Read:** 2026-08-31
+**Also:** https://learn.chatgpt.com/docs/config-file/config-advanced (moved from https://developers.openai.com/codex/config-advanced, 2026-12-26)
 
 Quoted:
 
@@ -107,19 +104,22 @@ Configurable from `.codex/config.toml`. Cumulative across the effective chain
 
 ## Cursor project rules > 500 lines — `cursor.rule.too-large` (vendor-recommendation)
 
-**Source:** https://cursor.com/docs/rules
+**Source:** https://docs.grok.com/build/agents-window/rules (moved from https://cursor.com/docs/rules, 2026-12-26)
 
-Quoted (read 2026-11-14):
+Quoted:
 
 > Keep rules under 500 lines
 
 ## Windsurf workspace rules > 12,000 characters — `windsurf.rule.too-large` (vendor-recommendation)
 
-**Source:** https://docs.windsurf.com/windsurf/cascade/memories
-**Read:** 2026-08-31
+**Source:** https://docs.devin.ai/windsurf/plugins/cascade/memories (JetBrains
+Cascade; moved from https://docs.windsurf.com/windsurf/cascade/memories, 2026-12-26)
 
 Quoted:
 
-> Workspace rule files are limited to 12,000 characters each.
+> Rules files are limited to 12000 characters each.
+
+The old separate 6,000-character limit for the global rules file is not on the
+page, and no check applies it.
 
 Character count, not lines. Do not apply `cursor.rule.too-large`.

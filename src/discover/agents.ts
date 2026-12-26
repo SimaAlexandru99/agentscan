@@ -152,6 +152,8 @@ function discoverVscodeAgents(root: string, io: ScanIO): AgentFact[] {
       fact.description = fm.description;
     }
     if (fm.hooks !== undefined) {
+      // VS Code and Copilot CLI both load this file, so `source: "agent"` also
+      // accepts Copilot's events and http handlers. See docs/spec/copilot-hooks.md.
       const hooks = hooksFromObject(
         fm.hooks,
         filePath,

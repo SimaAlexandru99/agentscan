@@ -25,6 +25,19 @@ function standaloneHooks(filePath: string, projectRoot: string, io: ScanIO, unwr
 
 const FACTORY_SETTINGS_HOOKS = { source: "settings" as const, sourceProvider: "factory" as const, profile: "factory" as const };
 
+/** `hooks.json`, or the legacy `hooks/hooks.json` while `hooks.json` is absent; its event map. */
+function standaloneFile(factoryDir: string, io: ScanIO, legacy: boolean): { path: string; legacy: boolean; map: Record<string, unknown> } | undefined {
+  const main = join(factoryDir, "hooks.json");
+  const legacyFile = join(factoryDir, "hooks", "hooks.json");
+  const path = existsSync(main) ? main : legacy && existsSync(legacyFile) ? legacyFile : undefined;
+  if (path === undefined) {
+    return undefined;
+  }
+  const doc = readHooksDocument(path, io) ?? {};
+  const isLegacy = path === legacyFile;
+  return { path, legacy: isLegacy, map: isLegacy && isRecord(doc.hooks) ? doc.hooks : doc };
+}
+
 /**
  * One settings directory, highest precedence first: `settings.local.json`
  * `hooks`, then `hooks.json` (the project's legacy `hooks/hooks.json` only
@@ -34,26 +47,50 @@ const FACTORY_SETTINGS_HOOKS = { source: "settings" as const, sourceProvider: "f
  */
 function factoryHooks(factoryDir: string, projectRoot: string, io: ScanIO, legacy: boolean): HookFact[] {
   const bases = { project: projectRoot };
-  const main = join(factoryDir, "hooks.json");
-  const legacyFile = join(factoryDir, "hooks", "hooks.json");
-  const standalone = existsSync(main) ? main : legacy && existsSync(legacyFile) ? legacyFile : undefined;
-  const replaced = new Set<string>();
-  if (standalone !== undefined) {
-    const doc = readHooksDocument(standalone, io);
-    const map = standalone === legacyFile && isRecord(doc?.hooks) ? doc.hooks : doc;
-    for (const [event, groups] of Object.entries(map ?? {})) {
-      if (Array.isArray(groups)) {
-        replaced.add(event);
-      }
-    }
-  }
+  const standalone = standaloneFile(factoryDir, io, legacy);
+  const replaced = new Set(
+    Object.entries(standalone?.map ?? {}).flatMap(([event, groups]) => (Array.isArray(groups) ? [event] : [])),
+  );
   return [
     ...readHooksFile(join(factoryDir, "settings.local.json"), FACTORY_SETTINGS_HOOKS, bases, io),
-    ...(standalone === undefined ? [] : standaloneHooks(standalone, projectRoot, io, standalone === legacyFile)),
+    ...(standalone === undefined ? [] : standaloneHooks(standalone.path, projectRoot, io, standalone.legacy)),
     ...readHooksFile(join(factoryDir, "settings.json"), FACTORY_SETTINGS_HOOKS, bases, io).filter(
       (hook) => !replaced.has(hook.event),
     ),
   ];
+}
+
+/** `hooksDisabled` as one settings directory sets it: its files in the page's order, the first that sets it. */
+function hooksDisabledIn(factoryDir: string, io: ScanIO, legacy: boolean): boolean | undefined {
+  const maps = [
+    readHooksDocument(join(factoryDir, "settings.local.json"), io)?.hooks,
+    standaloneFile(factoryDir, io, legacy)?.map,
+    readHooksDocument(join(factoryDir, "settings.json"), io)?.hooks,
+  ];
+  return maps
+    .map((map) => (isRecord(map) ? map.hooksDisabled : undefined))
+    .find((value): value is boolean => typeof value === "boolean");
+}
+
+/**
+ * Mark the hooks `hooksDisabled: true` turns off: "the highest-precedence level
+ * that sets hooksDisabled decides", folders nearest first, then project, then
+ * user. `--settings` files and org settings are unread. See docs/spec/factory-hooks.md.
+ */
+export function applyFactoryHooksDisabled(hooks: HookFact[], dirs: string[], includeGlobal: boolean, io: ScanIO): void {
+  const mine = hooks.filter((hook) => hook.schemaProfile === "factory");
+  if (mine.length === 0) {
+    return;
+  }
+  const levels = [
+    ...dirs.map((dir) => hooksDisabledIn(join(dir, ".factory"), io, true)),
+    ...(includeGlobal ? [hooksDisabledIn(providerHome("factory"), io, false)] : []),
+  ];
+  if (levels.find((value) => value !== undefined) === true) {
+    for (const hook of mine) {
+      hook.effective = false;
+    }
+  }
 }
 
 function factoryMcp(factoryDir: string, projectRoot: string, io: ScanIO): McpFact[] {

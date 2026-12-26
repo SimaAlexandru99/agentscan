@@ -2,8 +2,7 @@
 
 **Source:** https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md
 **Also:** https://geminicli.com/docs/tools/mcp-server/
-**Read:** 2026-11-14
-**Re-read:** 2026-09-07
+**Read:** 2026-12-26
 **Depends on it:** `gemini.mcp.no-launch`, `gemini.mcp.underscore-alias`, `mcp.literal-env`
 
 ## Project file
@@ -20,16 +19,53 @@ MCP together). `~/.gemini/mcp-oauth-tokens.json` is never opened.
 
 ## Launch fields
 
-Quoted configuration properties:
+Quoted configuration properties, "Required (one of the following)":
 
-- `command` (string) — Stdio transport
-- `url` (string) — SSE endpoint
-- `httpUrl` (string) — HTTP streaming endpoint
+- `command` (string): Path to the executable for Stdio transport
+- `url` (string): SSE endpoint URL (for example, `"http://localhost:8080/sse"`)
+- `httpUrl` (string): HTTP streaming endpoint URL
 
-An entry with none of those three is not launchable by this schema.
+An entry with none of those three is not launchable by this schema, except an
+extension override (below).
 Do not apply Claude's `url`-without-`type` rule.
 
 Official example uses `npx` and `$VAR` / env indirection for secrets.
+
+## Extension overrides
+
+Quoted (2026-12-26):
+
+> If an MCP server is provided by an extension (for example, the
+> `google-workspace` extension), you can still override its settings in your
+> local `settings.json`. Gemini CLI merges your local configuration with the
+> extension's defaults:
+
+The page's example entry holds only `excludeTools`. An entry whose keys are all
+among `excludeTools`, `includeTools`, `env`, `timeout`, `trust`, `cwd`,
+`authProviderType`, `targetAudience`, and `targetServiceAccount` (at least one) is
+treated as an override and gets no `gemini.mcp.no-launch`. The last four are strings,
+so this line covers them: "Scalar properties: Properties like `command`, `url`, and
+`timeout` are replaced by your local values if provided." `headers` is an object with
+no merge rule on the page, so an entry with only `headers` is still reported. The scanner does
+not read installed extensions, so it cannot confirm that the server exists. An
+empty entry, or one with any other key and no launch field, is still reported.
+
+## Global `mcp` object
+
+Quoted (2026-12-26):
+
+> - **`mcp.allowed`** (array of strings): A list of MCP server names to allow. If
+>   this is set, only servers from this list (matching the keys in the
+>   `mcpServers` object) will be connected to.
+> - **`mcp.excluded`** (array of strings): A list of MCP server names to exclude.
+>   Servers in this list will not be connected to.
+
+A server in `mcp.excluded`, or missing from a set `mcp.allowed`, gets no launch,
+alias, or missing-command finding. Secret checks still run on it. Only the lists
+in the same file are applied; user and project layers are not merged.
+`mcp.serverCommand` is not read. Neither is `~/.gemini/mcp-server-enablement.json`,
+where `gemini mcp disable` stores its state, so a server switched off that way is
+still checked.
 
 ## Env interpolation (read 2026-09-02)
 
@@ -58,17 +94,13 @@ Quoted warning (read 2026-08-31):
 `gemini.mcp.underscore-alias` is a vendor-recommendation **warning** when the
 alias contains `_`. It is not a load failure.
 
-## 2026-09-03 re-read
+## Not a project path
 
-The page hash moved. The launch contract is unchanged: required one of
-`command` / `url` / `httpUrl`; `$VAR` / `${VAR}` / `%VAR%` interpolation;
-underscore-alias warning still quoted.
-
-New prose is environment sanitization (host `*TOKEN*` / `*SECRET*` redacted
+The page also describes environment sanitization (host `*TOKEN*` / `*SECRET*` redacted
 unless listed in `env`) and an example that mentions `mcp_config.json` for
 “standard MCP clients or remote skills.” That is not a Gemini CLI project
-discovery path. Project config remains `.gemini/settings.json`. User
-`~/.gemini/settings.json` stays unread unless `--global` is wired for it
-(it is not). `~/.gemini/mcp-oauth-tokens.json` is never opened.
+discovery path. Project config remains `.gemini/settings.json`.
+
+A literal `oauth.clientSecret` is not checked by `mcp.literal-credential`.
 
 ## Staleness risk: HIGH

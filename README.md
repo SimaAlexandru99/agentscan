@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/checks-169-111111?style=flat-square" alt="169 checks">
-  <img src="https://img.shields.io/badge/tests-763%20passing-111111?style=flat-square" alt="763 tests">
+  <img src="https://img.shields.io/badge/tests-845%20passing-111111?style=flat-square" alt="845 tests">
   <img src="https://img.shields.io/badge/network-none-111111?style=flat-square" alt="No network">
   <img src="https://img.shields.io/badge/writes-none-111111?style=flat-square" alt="Writes nothing">
   <img src="https://img.shields.io/badge/runs%20on-node%20%C2%B7%20bun-111111?style=flat-square" alt="Node or Bun">
@@ -448,7 +448,7 @@ from, with the date, or an explicit note that no vendor page states it.
 ERROR   rule:cursor.hook.unknown-event
         "bogusEventName" is not a hook event that gets dispatched
           bogusEventName @ .cursor/hooks.json · sessionStart, sessionEnd, ...
-        spec-required · cursor.com/docs/hooks · read 2026-09-03
+        spec-required · docs.grok.com/build/agents-window/hooks · read 2026-12-26
 
 ERROR   rule:cursor.hook.missing-script
         Hook points at a script that does not exist
@@ -498,7 +498,7 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `agent-skills.skill.invalid-name` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill name is not a valid identifier |
 | `agent-skills.skill.name-does-not-match-directory` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill name does not match its directory |
 | `agent-skills.skill.name-too-long` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill name exceeds 64 characters |
-| `agent-skills.skill.description-too-long` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill description exceeds 1024 characters |
+| `agent-skills.skill.description-too-long` | error/warning | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill description exceeds 1024 characters (`warning` for Junie, which truncates it) |
 | `agent-skills.skill.invalid-compatibility` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill compatibility is not a string of 1–500 characters |
 | `agent-skills.skill.invalid-metadata` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill metadata is not a map of string to string |
 | `agent-skills.skill.invalid-allowed-tools` | error | spec-required | [agentskills.io/specification](https://agentskills.io/specification) | Portable skill allowed-tools is not a string |
@@ -516,7 +516,7 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `claude.agent.invalid-name` | error | spec-required | [code.claude.com/docs/en/sub-agents](https://code.claude.com/docs/en/sub-agents) | Agent frontmatter name is one Claude Code skips |
 | `claude.mcp.no-launch` | error | spec-required | [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp) | MCP server declares neither command nor url |
 | `vscode.mcp.no-launch` | error | spec-required | [code.visualstudio.com/docs/agents/reference/mcp-configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | VS Code MCP server declares neither command nor url |
-| `cursor.mcp.no-launch` | error | spec-required | [cursor.com/docs/context/mcp](https://cursor.com/docs/context/mcp) | Cursor MCP server declares neither command nor url |
+| `cursor.mcp.no-launch` | error | spec-required | [docs.grok.com/build/agents-window/mcp](https://docs.grok.com/build/agents-window/mcp) | Cursor MCP server declares neither command nor url |
 | `antigravity.mcp.no-launch` | error | spec-required | [antigravity.google/docs/mcp](https://antigravity.google/docs/mcp) | Antigravity MCP server declares neither command, serverUrl, nor url |
 | `antigravity.hook.unknown-event` | error | spec-required | [antigravity.google/docs/hooks](https://antigravity.google/docs/hooks) | Antigravity hook registered under an event name that is never dispatched |
 | `antigravity.hook.missing-script` | error | internal-consistency | _agentscan inference_ | Antigravity hook points at a script that does not exist, so it never runs |
@@ -526,12 +526,12 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `codex.mcp.no-launch` | error | spec-required | [learn.chatgpt.com/docs/extend/mcp](https://learn.chatgpt.com/docs/extend/mcp) | Codex MCP server declares neither command nor url |
 | `gemini.mcp.no-launch` | error | spec-required | [github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md) | Gemini MCP server declares neither command, url, nor httpUrl |
 | `gemini.mcp.underscore-alias` | warning | vendor-recommendation | [github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md) | Gemini MCP server alias contains an underscore, which can make policies fail silently |
-| `opencode.mcp.no-launch` | error | spec-required | [opencode.ai/v2/docs/mcp-servers](https://opencode.ai/v2/docs/mcp-servers) | OpenCode MCP server declares neither command nor url |
-| `opencode.mcp.missing-type` | error | spec-required | [opencode.ai/v2/docs/mcp-servers](https://opencode.ai/v2/docs/mcp-servers) | OpenCode MCP server is missing type local or remote |
-| `opencode.mcp.local-without-command` | error | spec-required | [opencode.ai/v2/docs/mcp-servers](https://opencode.ai/v2/docs/mcp-servers) | OpenCode local MCP server declares no command |
-| `opencode.mcp.remote-without-url` | error | spec-required | [opencode.ai/v2/docs/mcp-servers](https://opencode.ai/v2/docs/mcp-servers) | OpenCode remote MCP server declares no url |
-| `opencode.mcp.invalid-launch-for-type` | error | spec-required | [opencode.ai/v2/docs/mcp-servers](https://opencode.ai/v2/docs/mcp-servers) | OpenCode MCP server launch field does not match its type |
-| `opencode.mcp.command-not-array` | error | spec-required | [opencode.ai/v2/docs/mcp-servers](https://opencode.ai/v2/docs/mcp-servers) | OpenCode V2 local MCP command is not an argv array |
+| `opencode.mcp.no-launch` | error | spec-required | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) | OpenCode MCP server declares neither command nor url |
+| `opencode.mcp.missing-type` | error | spec-required | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) | OpenCode MCP server is missing type local or remote |
+| `opencode.mcp.local-without-command` | error | spec-required | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) | OpenCode local MCP server declares no command |
+| `opencode.mcp.remote-without-url` | error | spec-required | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) | OpenCode remote MCP server declares no url |
+| `opencode.mcp.invalid-launch-for-type` | error | spec-required | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) | OpenCode MCP server launch field does not match its type |
+| `opencode.mcp.command-not-array` | error | spec-required | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers/) | OpenCode V2 local MCP command is not an argv array |
 | `continue.mcp.no-launch` | error | spec-required | [docs.continue.dev/customize/deep-dives/mcp](https://docs.continue.dev/customize/deep-dives/mcp) | Continue MCP server declares neither command, url, nor uses |
 | `continue.mcp.missing-block-metadata` | error | spec-required | [docs.continue.dev/customize/deep-dives/mcp](https://docs.continue.dev/customize/deep-dives/mcp) | Standalone Continue YAML MCP block is missing name, version, or schema |
 | `commandcode.mcp.no-launch` | error | spec-required | [commandcode.ai/docs/mcp](https://commandcode.ai/docs/mcp) | Command Code MCP server declares neither command nor url |
@@ -547,14 +547,14 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `commandcode.agent.reserved-name` | error | spec-required | [commandcode.ai/docs/agents](https://commandcode.ai/docs/agents) | Command Code custom agent uses a reserved name and is ignored |
 | `commandcode.agent.invalid-permission-mode` | error | spec-required | [commandcode.ai/docs/agents](https://commandcode.ai/docs/agents) | Command Code agent permissionMode is not a documented value |
 | `commandcode.agent.invalid-field-type` | error | spec-required | [commandcode.ai/docs/agents](https://commandcode.ai/docs/agents) | Command Code agent field has a type the spec does not accept |
-| `grok.mcp.no-launch` | error | spec-required | [docs.x.ai/build/features/mcp-servers](https://docs.x.ai/build/features/mcp-servers) | Grok MCP server declares neither command nor url |
-| `grok.hook.unknown-event` | error | spec-required | [docs.x.ai/build/features/hooks](https://docs.x.ai/build/features/hooks) | Grok hook registered under an event that is never dispatched |
+| `grok.mcp.no-launch` | error | spec-required | [docs.grok.com/build/features/mcp-servers](https://docs.grok.com/build/features/mcp-servers) | Grok MCP server declares neither command nor url |
+| `grok.hook.unknown-event` | error | spec-required | [docs.grok.com/build/features/hooks](https://docs.grok.com/build/features/hooks) | Grok hook registered under an event that is never dispatched |
 | `grok.hook.missing-script` | error | internal-consistency | _agentscan inference_ | Grok hook points at a script that does not exist, so it never runs |
-| `grok.hook.invalid-group` | error | spec-required | [docs.x.ai/build/features/hooks](https://docs.x.ai/build/features/hooks) | Grok hook group is missing the required nested hooks array, or matcher is not a string |
-| `grok.hook.command-without-command` | error | spec-required | [docs.x.ai/build/features/hooks](https://docs.x.ai/build/features/hooks) | Grok command hook is missing the command field |
-| `grok.hook.http-without-url` | error | spec-required | [docs.x.ai/build/features/hooks](https://docs.x.ai/build/features/hooks) | Grok http hook is missing the url field |
-| `grok.hook.unknown-handler-type` | error | spec-required | [docs.x.ai/build/features/hooks](https://docs.x.ai/build/features/hooks) | Grok hook uses a handler type other than command or http, or omits the required type |
-| `grok.skill.missing-frontmatter` | error | spec-required | [docs.x.ai/build/features/skills-plugins-marketplaces](https://docs.x.ai/build/features/skills-plugins-marketplaces) | Grok SKILL.md has no YAML frontmatter block |
+| `grok.hook.invalid-group` | error | spec-required | [docs.grok.com/build/features/hooks](https://docs.grok.com/build/features/hooks) | Grok hook group is missing the required nested hooks array, or matcher is not a string |
+| `grok.hook.command-without-command` | error | spec-required | [docs.grok.com/build/features/hooks](https://docs.grok.com/build/features/hooks) | Grok command hook is missing the command field |
+| `grok.hook.http-without-url` | error | spec-required | [docs.grok.com/build/features/hooks](https://docs.grok.com/build/features/hooks) | Grok http hook is missing the url field |
+| `grok.hook.unknown-handler-type` | error | spec-required | [docs.grok.com/build/features/hooks](https://docs.grok.com/build/features/hooks) | Grok hook uses a handler type other than command or http, or omits the required type |
+| `grok.skill.missing-frontmatter` | error | spec-required | [docs.grok.com/build/features/skills-plugins-marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) | Grok SKILL.md has no YAML frontmatter block |
 | `mcp.command-missing` | error | internal-consistency | _cross-provider path assertion; docs/spec/mcp.md calls it internal-consistency_ | MCP server command is a path that does not exist on disk |
 | `claude.mcp.url-without-type` | error | spec-required | [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp) | Remote MCP server has a url but no transport type |
 | `claude.mcp.reserved-name` | error | spec-required | [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp) | Claude MCP server uses a reserved name that Claude skips at load |
@@ -572,15 +572,15 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `harness.low-max-turns` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Agent maxTurns below 20 may stop work before it is done |
 | `harness.dead-reference` | info | heuristic | _Anthropic, Unhobbling agent harnesses (2026-12-08); heuristic, not a requirement_ | Instruction file names a relative file path that does not exist |
 | `codex.budget.instructions` | info | vendor-recommendation | [learn.chatgpt.com/docs/agent-configuration/agents-md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Codex AGENTS.md chain exceeds project_doc_max_bytes (32 KiB default) |
-| `cursor.rule.too-large` | info | vendor-recommendation | [cursor.com/docs/rules](https://cursor.com/docs/rules) | Cursor project rule exceeds the 500-line recommendation |
+| `cursor.rule.too-large` | info | vendor-recommendation | [docs.grok.com/build/agents-window/rules](https://docs.grok.com/build/agents-window/rules) | Cursor project rule exceeds the 500-line recommendation |
 | `windsurf.rule.too-large` | info | vendor-recommendation | [docs.devin.ai/windsurf/plugins/cascade/memories](https://docs.devin.ai/windsurf/plugins/cascade/memories) | Cascade workspace rule exceeds the 12,000-character limit |
-| `windsurf.rule.missing-trigger` | info | spec-required | [docs.windsurf.com/windsurf/cascade/memories](https://docs.windsurf.com/windsurf/cascade/memories) | Windsurf workspace rule is missing frontmatter trigger |
+| `windsurf.rule.missing-trigger` | info | vendor-recommendation | [docs.devin.ai/desktop/devin-local/customizations](https://docs.devin.ai/desktop/devin-local/customizations) | Windsurf workspace rule is missing frontmatter trigger |
 | `antigravity.rule.missing-trigger` | warning | spec-required | [antigravity.google/docs/rules](https://antigravity.google/docs/rules) | Antigravity modular rule is missing a frontmatter trigger |
 | `antigravity.rule.invalid-trigger` | warning | spec-required | [antigravity.google/docs/rules](https://antigravity.google/docs/rules) | Antigravity modular rule trigger is not always_on, model_decision, glob, or manual |
 | `antigravity.rule.missing-description` | warning | spec-required | [antigravity.google/docs/rules](https://antigravity.google/docs/rules) | Antigravity model_decision rule is missing a description |
 | `antigravity.rule.missing-globs` | warning | spec-required | [antigravity.google/docs/rules](https://antigravity.google/docs/rules) | Antigravity glob rule is missing globs |
 | `antigravity.rule.too-large` | warning | spec-required | [antigravity.google/docs/rules](https://antigravity.google/docs/rules) | Antigravity rule exceeds 24,000 bytes |
-| `windsurf.mcp.no-launch` | error | spec-required | [docs.windsurf.com/windsurf/cascade/mcp](https://docs.windsurf.com/windsurf/cascade/mcp) | Windsurf MCP server declares neither command, serverUrl, nor url |
+| `windsurf.mcp.no-launch` | error | spec-required | [docs.devin.ai/windsurf/plugins/cascade/mcp](https://docs.devin.ai/windsurf/plugins/cascade/mcp) | Windsurf MCP server declares neither command, serverUrl, nor url |
 | `devin.mcp.no-launch` | error | spec-required | [docs.devin.ai/cli/extensibility/mcp/configuration](https://docs.devin.ai/cli/extensibility/mcp/configuration) | Devin MCP server declares neither command nor url |
 | `windsurf.hook.unknown-event` | warning | spec-required | [docs.devin.ai/desktop/cascade/hooks](https://docs.devin.ai/desktop/cascade/hooks) | Windsurf hook registered under an event name outside the legacy Cascade event table |
 | `windsurf.hook.missing-script` | error | internal-consistency | _agentscan inference_ | Windsurf hook points at a script that does not exist, so it never runs |
@@ -606,10 +606,10 @@ fails CI instead of quietly turning a quoted rule into a false positive.
 | `gemini.hook.invalid-group` | error | spec-required | [geminicli.com/docs/hooks](https://geminicli.com/docs/hooks/) | Gemini hook group is missing the required nested hooks array, or matcher is not a string |
 | `gemini.hook.command-without-command` | error | spec-required | [geminicli.com/docs/hooks](https://geminicli.com/docs/hooks/) | Gemini command hook is missing the command field |
 | `gemini.hook.unknown-handler-type` | error | spec-required | [geminicli.com/docs/hooks](https://geminicli.com/docs/hooks/) | Gemini hook omits the required type or uses a value other than command |
-| `cursor.hook.unknown-event` | error | spec-required | [cursor.com/docs/hooks](https://cursor.com/docs/hooks) | Cursor hook registered under an event that is never dispatched |
+| `cursor.hook.unknown-event` | error | spec-required | [docs.grok.com/build/agents-window/hooks](https://docs.grok.com/build/agents-window/hooks) | Cursor hook registered under an event that is never dispatched |
 | `cursor.hook.missing-script` | error | internal-consistency | _agentscan inference_ | Cursor hook points at a script that does not exist, so it never runs |
-| `cursor.hook.command-without-command` | error | spec-required | [cursor.com/docs/hooks](https://cursor.com/docs/hooks) | Cursor hook is missing the required command field |
-| `cursor.hook.unknown-handler-type` | error | spec-required | [cursor.com/docs/hooks](https://cursor.com/docs/hooks) | Cursor hook declares a type other than command or prompt |
+| `cursor.hook.command-without-command` | error | spec-required | [docs.grok.com/build/agents-window/hooks](https://docs.grok.com/build/agents-window/hooks) | Cursor hook has no command (or, for a prompt hook, no prompt) |
+| `cursor.hook.unknown-handler-type` | error | spec-required | [docs.grok.com/build/agents-window/hooks](https://docs.grok.com/build/agents-window/hooks) | Cursor hook declares a type other than command or prompt |
 | `kiro.hook.unknown-event` | error | spec-required | [kiro.dev/docs/ide/whats-new-v1/hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/) | Kiro hook registered under a trigger that is never dispatched |
 | `kiro.hook.missing-script` | error | internal-consistency | _agentscan inference_ | Kiro command hook points at a script that does not exist, so it never runs |
 | `kiro.hook.command-without-command` | error | spec-required | [kiro.dev/docs/hooks](https://kiro.dev/docs/hooks/) | Kiro command hook is missing the command field |
@@ -654,36 +654,37 @@ Dimensions:
 |-----------|-------------------|------------------|--------|------------|-------------|
 | Agent Skills | `.agents/skills` (and Cursor / Codex / Command Code skill trees). Default `skills/` uses the Claude schema, not this contract | `--global` `~/.agents/skills` (Codex reads its user skills here) | required `name` / `description` plus optional `compatibility` / `metadata` / `allowed-tools`; 500-line info | n/a | `agent-skills` fixture |
 | AGENTS.md | nested walk-up | n/a | no required fields | nearest-wins | tests |
-| Claude Code | project settings, skills, agents, commands, `CLAUDE.md`, `.mcp.json` / `.claude/mcp.json`; in-tree plugin hooks / skills / agents / commands / `.mcp.json` | `--global` `$CLAUDE_CONFIG_DIR` or `~/.claude` (skills, settings, agents, `CLAUDE.md`, rules, commands) and `$CLAUDE_CONFIG_DIR/.claude.json` or `~/.claude.json` (user + matching local `mcpServers`); unread managed policy, marketplace plugins, other projects' local MCP | 34 events; required handler `type`; MCP reserved names; first-paragraph skill description; listing budget | walk-up `CLAUDE.md` / `.claude/agents` / `.claude/commands`; user+project+local layers inventoried | `claude-json` fixture |
+| Claude Code | project settings, skills, agents, commands, `CLAUDE.md`, `.mcp.json` / `.claude/mcp.json`; in-tree plugin hooks / skills / agents / commands / `.mcp.json` | `--global` `$CLAUDE_CONFIG_DIR` or `~/.claude` (skills, settings, agents, `CLAUDE.md`, rules, commands) and `$CLAUDE_CONFIG_DIR/.claude.json` or `~/.claude.json` (user + matching local `mcpServers`); unread managed policy, marketplace plugins, other projects' local MCP | 35 events; required handler `type`; MCP reserved names; first-paragraph skill description; listing budget | walk-up `CLAUDE.md` / `.claude/agents` / `.claude/commands`; user+project+local layers inventoried | `claude-json` fixture |
 | Command Code | git-root project files; per-directory `AGENTS.md` else `.commandcode/AGENTS.md` | `--global` `~/.commandcode/*`; unread `projects/{slug}/mcp.json` | 4 events; command handlers; Agent Skills; MCP `transport` / `type` | settings merge; project+user hooks coexist; skill/MCP shadow | `commandcode` fixture |
-| Codex | `.codex/hooks.json` and inline `[hooks]` in `.codex/config.toml` on the ancestor walk; skills from `.agents/skills`; AGENTS chain | `--global` `$CODEX_HOME` / `~/.codex` `hooks.json` and `config.toml` (MCP and `[hooks]`); `AGENTS.override.md` then `AGENTS.md`; unread system, managed, requirements, profiles, plugins, trust | 14 hook events; `command` / `mcp_tool`; `prompt` and `agent` parsed but skipped; SessionEnd rejects `mcp_tool`; SessionEnd and Interrupt timeout 1–3; `[features] hooks = false` warns (`codex.hook.disabled`); TOML MCP; `project_doc_max_bytes`; Agent Skills | both hook files in a layer are inventoried; trust is not modeled; override > `AGENTS.md` > fallbacks; one file per dir; root→cwd; `project_root_markers`; MCP user+project both inventoried | `codex-hooks`, `codex-toml` fixtures |
-| VS Code | `.github/hooks` without `version: 1` (legacy Local), instruction files, `.github/agents` (frontmatter hooks as vscode-native), `.vscode/mcp.json` `servers` | `--global` `~/.copilot/hooks` without `version: 1`; unread policy dirs; unread marketplace plugin `hooks.json` (install path unpublished) | 8 PascalCase events; command-only. New Copilot hooks are the Copilot row | workspace over user | `vscode-hooks`, `vscode-json` |
+| Codex | `.codex/hooks.json` and inline `[hooks]` in `.codex/config.toml` on the ancestor walk; skills from `.agents/skills`; AGENTS chain | `--global` `$CODEX_HOME` / `~/.codex` `hooks.json` and `config.toml` (MCP and `[hooks]`); `AGENTS.override.md` then `AGENTS.md`; unread system, managed, requirements, profiles, plugins, trust | 14 hook events; `command` / `mcp_tool`; `prompt` and `agent` parsed but skipped; SessionEnd rejects `mcp_tool`; SessionEnd and Interrupt timeout 1–3; `[features] hooks = false` warns (`codex.hook.disabled`); TOML MCP, `enabled = false` gets only secret checks; `project_doc_max_bytes`; Agent Skills | both hook files in a layer are inventoried; trust is not modeled; override > `AGENTS.md` > fallbacks; one file per dir; root→cwd; `project_root_markers`; MCP user+project both inventoried | `codex-hooks`, `codex-toml` fixtures |
+| VS Code | `.github/hooks` without `version: 1` (legacy Local), instruction files, `.github/agents` (frontmatter hooks take VS Code and Copilot events, `command` and `http`), `.vscode/mcp.json` `servers` | `--global` `~/.copilot/hooks` without `version: 1`; unread policy dirs; unread marketplace plugin `hooks.json` (install path unpublished) | 8 PascalCase events and their Copilot aliases (`preToolUse`); command-only. New Copilot hooks are the Copilot row | hooks from all sources run together | `vscode-hooks`, `vscode-json` |
 | Copilot CLI | `.github/hooks` with `version: 1`; inline `hooks` in `.github/copilot/settings.json` and `settings.local.json`; `.github/mcp.json` (`mcpServers`) | `--global` `$COPILOT_HOME` / `~/.copilot/hooks` with `version: 1`, `settings.json`, and `mcp-config.json` (`mcpServers`); unread `/etc/github-copilot/policy.d` | camelCase + PascalCase map; `bash` / `powershell` / `command` / `exec` / `http`; `cwd`; `timeoutSec`; prompt on `sessionStart`; user MCP `command` / `url` | documented sources coexist; policy unread; Copilot also reads `.claude/settings.json` but this scanner lints that file as Claude. Workspace `.mcp.json` stays the shared profile | `copilot-hooks` fixture |
-| Cursor | nested `.cursor/skills`; `.cursor/mcp.json`, `.cursor/hooks.json` and `.cursor/rules` on the ancestor walk only (not descendant package trees from repo root) | `--global` `~/.cursor/hooks.json` and `~/.cursor/mcp.json`; `~/.cursor/skills`; unread MDM/team hooks; unread third-party Claude import as Cursor schema | Agent Skills; MCP launch; 500-line rules; 21 hook events, optional `type` (`command` / `prompt`), required `command`. Missing `version` is not a finding | n/a | `cursor-json` fixture |
+| Cursor | nested `.cursor/skills`; `.cursor/mcp.json`, `.cursor/hooks.json` and `.cursor/rules` on the ancestor walk only (not descendant package trees from repo root) | `--global` `~/.cursor/hooks.json` and `~/.cursor/mcp.json`; `~/.cursor/skills`; unread MDM/team hooks; unread third-party Claude import as Cursor schema | Agent Skills; MCP launch; 500-line rules; 21 hook events, optional `type` (`command` / `prompt`), required `command`, or `prompt` on a prompt hook. Missing `version` is not a finding | n/a | `cursor-json` fixture |
 | Grok | `.grok/config.toml` walk-up; `.grok/hooks/*.json`; `.grok/skills`; `.grok/rules/*.md`; `Agents.md` / `AGENT.md` | `--global` `$GROK_HOME` or `~/.grok` config/hooks/skills; unread managed, requirements, plugins, `[skills] paths`, agents, credentials | `command` / `url` MCP (no `type`); 15 events; command/http; frontmatter required, name/description optional; no rules cap | closer project wins; project same-name replaces user | `grok-toml` fixture |
-| Antigravity | `.agents/mcp_config.json`; `.agents/hooks.json`, `GEMINI.md`, `.agents/GEMINI.md`, `.agents/rules/*.md`, and legacy `.agent/rules/*.md` on the ancestor walk. Workspace `AGENTS.md` stays the AGENTS.md row. `.agents/skills` stays the Agent Skills row | `--global` `~/.gemini/config` `mcp_config.json`, `hooks.json`, `rules/*.md`, `skills/`, `AGENTS.md`, and `GEMINI.md`, plus `~/.gemini/AGENTS.md` and `GEMINI.md`. Unread plugin hooks, plugin rules, plugin skills, `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/`, and `~/.gemini/antigravity/skills/` | `command` / `serverUrl` (`url` is an alias; `httpUrl` is not a launch field); 6 hook events; direct handlers or matcher groups; `type` defaults to `command`; modular rule `trigger`; 24,000-byte rule limit | n/a | `antigravity-json`, `antigravity-hooks` fixtures |
-| Gemini | `.gemini/settings.json` — MCP and `hooks` | `--global` `~/.gemini/settings.json` (hooks and MCP together); unread `/etc/gemini-cli/settings.json`, extension hooks, and `mcp-oauth-tokens.json` | `command` / `url` / `httpUrl`; underscore-alias warning; 11 hook events, required `type` (`command` only), nested groups, `$GEMINI_PROJECT_DIR` | n/a | `gemini-json` fixture |
-| Windsurf | `.devin/rules/*.md` and `.windsurf/rules/*.md`, `.windsurfrules`; `.windsurf/hooks.json`; `.windsurf/skills`; portable `AGENTS.md` / `agents.md` | `--global` `~/.codeium/windsurf/mcp_config.json`, `memories/global_rules.md`, `hooks.json`, and `skills`; `~/.devin/{global_rules.md,rules/*.md}` and legacy Windsurf rules; unread auto memories, system rules/hooks/skills, JetBrains `~/.codeium/hooks.json` | 12k JetBrains Cascade workspace rule budget; workspace `trigger`; MCP `command` / `serverUrl` / `url` (no `type`); 12 snake_case hook events; `command` / `powershell`; Agent Skills on `.windsurf/skills` | n/a (no project MCP on this row; both rule trees inventoried). Devin CLI hooks and MCP are the next row | `windsurf-rules` fixture |
-| Devin CLI | `.devin/hooks.v1.json`; `"hooks"` in `.devin/config.json` and `config.local.json`; `.devin/mcp_config.json` and `mcp_config.local.json`; `mcpServers` left in those config files; `.devin/skills` | `--global` `~/.config/devin/config.json`, `mcp_config.json`, and `skills`; unread Windows `%APPDATA%\devin` | 8 events (`PostCompaction`, not `PostCompact`); `command` / `prompt`; MCP `command` / `url` (`transport` `http` or `sse` is not a check); Agent Skills | Claude settings Devin also loads stay Claude findings | unit tests |
-| Kiro | `.kiro/hooks/*.json`, `.kiro/skills`, `.kiro/agents/**/*.json` and `*.md` on the ancestor walk | `--global` `~/.kiro/hooks/`, `~/.kiro/skills`, `~/.kiro/agents/` | 13 PascalCase triggers, including `SessionEnd`, `PreCompact`, `PostCompact`; `command` / `agent`; Agent Skills. Agents are inventory only: the name is the relative path without the extension, and no field is required | nearer workspace agent shadows a farther one and a global one with the same name | unit tests |
+| Antigravity | `.agents/mcp_config.json`; `.agents/hooks.json`, `GEMINI.md`, `.agents/GEMINI.md`, `.agents/rules/*.md`, and legacy `.agent/rules/*.md` on the ancestor walk. Workspace `AGENTS.md` stays the AGENTS.md row. `.agents/skills` stays the Agent Skills row | `--global` `~/.gemini/config` `mcp_config.json`, `hooks.json`, `rules/*.md`, `skills/`, `AGENTS.md`, and `GEMINI.md`, plus `~/.gemini/AGENTS.md` and `GEMINI.md`. Unread `~/.gemini/config/rules.json`, `skills.json` manifests, `.agent/skills`, plugin hooks, plugin rules, plugin skills, `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/`, and `~/.gemini/antigravity/skills/` | `command` / `serverUrl` (`url` is an alias; `httpUrl` is not a launch field); `disabled: true` skips launch checks, not secret checks; 6 hook events; direct handlers or matcher groups; `type` defaults to `command`; modular rule `trigger`; 24,000-byte rule limit | n/a | `antigravity-json`, `antigravity-hooks` fixtures |
+| Gemini | `.gemini/settings.json` — MCP and `hooks` | `--global` `~/.gemini/settings.json` (hooks and MCP together); unread `/etc/gemini-cli/settings.json`, extension hooks, and `mcp-oauth-tokens.json` | `command` / `url` / `httpUrl`; extension overrides need no launch field; servers in `mcp.excluded` or missing from a set `mcp.allowed` get only secret checks; underscore-alias warning; 11 hook events, required `type` (`command` only), nested groups, `$GEMINI_PROJECT_DIR` | n/a | `gemini-json` fixture |
+| Windsurf | `.devin/rules/*.md` and `.windsurf/rules/*.md`, `.windsurfrules`; `.windsurf/hooks.json`; `.windsurf/skills`; portable `AGENTS.md` / `agents.md` | `--global` `~/.codeium/windsurf/mcp_config.json`, `memories/global_rules.md`, `hooks.json`, and `skills`; `~/.devin/{global_rules.md,rules/*.md}` and legacy Windsurf rules; unread auto memories, system rules/hooks/skills, JetBrains `~/.codeium/hooks.json` | 12k JetBrains Cascade workspace rule budget; workspace `trigger`; MCP `command` / `serverUrl` / `url` (no `type`); 12 snake_case hook events (legacy, no live vendor page); `command` / `powershell`; Agent Skills on `.windsurf/skills` | n/a (no project MCP on this row; both rule trees inventoried). Devin CLI hooks and MCP are the next row | `windsurf-rules` fixture |
+| Devin CLI | `.devin/hooks.v1.json`; `"hooks"` in `.devin/config.json` and `config.local.json`; `.devin/mcp_config.json` and `mcp_config.local.json`; `mcpServers` left in those config files; `.devin/skills` | `--global` `~/.config/devin/config.json`, `mcp_config.json`, and `skills`; unread Windows `%APPDATA%\devin` | 10 events (`PostCompaction`, not `PostCompact`); `command` / `prompt`; MCP `command` / `url` (`transport` `http` or `sse` is not a check); `disabled: true` skips launch checks, not secret checks; Agent Skills | Claude settings Devin also loads stay Claude findings | unit tests |
+| Kiro | `.kiro/hooks/*.json`, `.kiro/skills`, `.kiro/agents/**/*.json` and `*.md` on the ancestor walk | `--global` `~/.kiro/hooks/`, `~/.kiro/skills`, `~/.kiro/agents/` | 15 PascalCase triggers, including `SessionEnd`, `PreCompact`, `PostCompact`, `SubagentStop`, `PermissionRequest`; `command` / `agent`; Agent Skills. Agents are inventory only: the name is the relative path without the extension, and no field is required | nearer workspace agent shadows a farther one and a global one with the same name | unit tests |
 | Cline | `.cline/skills`, `.clinerules/skills` | `--global` `~/.cline/skills`; unread hooks (no quoted event list), unread agents | Agent Skills | n/a | unit tests |
-| Roo | `.roo/skills` | `--global` `~/.roo/skills` | Agent Skills | n/a | unit tests |
-| Kilo | `.kilo/skills` | `--global` `~/.kilo/skills`; unread extra paths in `kilo.jsonc` | Agent Skills | n/a | unit tests |
-| OpenCode | `opencode.json(c)` V1 and V2 | none | V2 local `command` must be an argv array | n/a | `opencode-json` fixture |
-| Junie | `.junie/skills` | `--global` `~/.junie/skills`; unread `--skill-location` / extension skills | Agent Skills with optional `description`; `name` need not match the folder | n/a | unit tests |
+| Roo | `.roo/skills` | `--global` `~/.roo/skills`; unread mode-specific `skills-{mode}/` | Agent Skills | n/a | unit tests |
+| Kilo | `.kilo/skills` | `--global` `~/.kilo/skills`; unread extra paths in `kilo.jsonc` | Agent Skills; `name` need not match the folder | n/a | unit tests |
+| OpenCode | `opencode.json(c)` V1 and V2 | none | V2 local `command` must be an argv array; V2 `disabled: true` and V1 `enabled: false` get only secret checks | n/a | `opencode-json` fixture |
+| Junie | `.junie/skills` | `--global` `~/.junie/skills`; unread `--skill-location` / extension skills | Agent Skills with optional `description` (over 1024 characters is a warning); `name` need not match the folder | n/a | unit tests |
 | Continue | `.continue/config.yaml`, `.continue/mcpServers/*` | none | launch `command` / `url` / `uses`; standalone YAML `name` / `version` / `schema` | n/a | `continue-yaml`, `continue-mcpservers` |
 | Claude Desktop | n/a (user-only app) | `--global` `claude_desktop_config.json` and `Claude Extensions/*/manifest.json` (macOS, Windows `%APPDATA%\Claude`, Linux `~/.config/Claude`) | MCP launch; extension `manifest_version`/`dxt_version`, `name`, `version`, `description`, `author.name`, `server.type` | n/a | unit tests |
-| Zed | `.zed/settings.json` (`context_servers`, JSONC) | `--global` `~/.config/zed/settings.json` or `%APPDATA%\Zed\settings.json`; unread `$XDG_CONFIG_HOME/zed` | MCP `command` (`string` or `{path, args}`), `url`, or extension `settings` | n/a | unit tests |
-| Amp | nearest `.amp/settings.json(c)` (`amp.mcpServers`) | `--global` `~/.config/amp/settings.json(c)` + `skills`, `~/.config/agents/skills` | MCP launch; Agent Skills | nearest workspace file | unit tests |
-| Qwen Code | `.qwen/settings.json` (MCP + `hooks`), `.qwen/skills` | `--global` `~/.qwen/settings.json` + `~/.qwen/skills` | 23 hook events (`command`/`http`/`prompt`); MCP `command`/`url`/`httpUrl`; Agent Skills (`[\p{L}\p{N}_:.-]+`, no dir-match) | n/a | unit tests |
-| Factory Droid | `.factory/{mcp,hooks,settings,settings.local}.json`, `skills/`, `droids/*.md` | `--global` `~/.factory/*` | unwrapped `hooks.json` + `settings.json` hooks; MCP launch; custom droid `name` + non-empty prompt; Agent Skills | `hooks.json` replaces same event in `settings.json` | unit tests |
-| Goose | n/a (user-only) | `--global` `~/.config/goose/config.yaml` or `%APPDATA%\Block\goose\config\config.yaml` | `stdio` / `streamable_http`; `sse` flagged (`goose.mcp.no-launch`) | n/a | unit tests |
+| Zed | `.zed/settings.json` (`context_servers`, JSONC) | `--global` `~/.config/zed/settings.json` or `%APPDATA%\Zed\settings.json`; unread `$XDG_CONFIG_HOME/zed` | MCP `command` (`string` or `{path, args}`), `url`, or extension `settings`; `enabled: false` gets only secret checks | n/a | unit tests |
+| Amp | nearest `.amp/settings.json(c)` (`amp.mcpServers`) | `--global` `~/.config/amp/settings.json(c)` + `skills`, `~/.config/agents/skills` | MCP launch; `${amp:id-token}` accepted in server headers; Agent Skills | nearest workspace file | unit tests |
+| Qwen Code | `.qwen/settings.json` (MCP + `hooks`), `.qwen/skills` | `--global` `~/.qwen/settings.json` + `~/.qwen/skills` | 23 hook events (`command`/`http`/`prompt`), also for `hooks` in `.qwen/skills` frontmatter; `disableAllHooks`, `enabled: false` and names in `hooks.disabled` honoured; MCP `command`/`url`/`httpUrl`, `mcp.excluded` / `mcp.allowed` with globs; Agent Skills (`[\p{L}\p{N}_:.-]+`, no dir-match) | n/a | unit tests |
+| Factory Droid | `.factory/{mcp,hooks,settings,settings.local}.json`, `skills/`, `droids/*.md` | `--global` `~/.factory/*` | unwrapped `hooks.json` + `settings.json` hooks (JSONC, BOM accepted), `hooksDisabled` honoured; MCP launch, `disabled: true` gets only secret checks; custom droid `name` + non-empty prompt; Agent Skills | `hooks.json` replaces same event in `settings.json` | unit tests |
+| Goose | n/a (user-only) | `--global` `~/.config/goose/config.yaml` or `%APPDATA%\Block\goose\config\config.yaml` | `stdio` / `streamable_http`; `sse` flagged (`goose.mcp.no-launch`); `enabled: false` gets only secret checks | n/a | unit tests |
 
 Cursor project rules (`.cursor/rules/**/*.mdc`) are a separate surface: discovery plus `cursor.rule.too-large` at info. Claude `.claude/rules/**/*.md` is inventoried and has no published line budget. JetBrains Cascade workspace rules use a 12,000-character budget (`windsurf.rule.too-large`); do not apply the Cursor 500-line check. Antigravity modular rules require `trigger` and a raw file over 24,000 bytes is `antigravity.rule.too-large`. Portable `AGENTS.md` / `agents.md` stay `sourceProvider: unknown` — this scanner does not claim exclusive Windsurf or Antigravity ownership.
 
 Agent definitions are checked for structure only. A Claude agent's frontmatter
-`name` is not compared to the filename; it must be lowercase letters and
-hyphens and unique. Command Code supplies `name` from the filename when
+`name` is not compared to the filename; it must be unique in its agents
+directory, at most 256 characters, contain no `:` and not start with `-`.
+Command Code supplies `name` from the filename when
 frontmatter omits it, and does not emit missing-name or missing-description.
 Model identifiers and tool names are likewise not validated: both would need a
 hardcoded list, which is the shape that already shipped a false error. See
@@ -719,11 +720,11 @@ under `--global`, plus VS Code workspace hooks and Command Code settings hooks:
 | `.commandcode/settings.json` · `.commandcode/settings.local.json` (and user settings under `--global`) | Command Code project root (git root, or cwd outside a git repo), `$COMMANDCODE_PROJECT_DIR`, `$COMMANDCODE_CWD` |
 | `.grok/hooks/*.json` | project root and the hooks directory |
 | `$GROK_HOME/hooks` or `~/.grok/hooks` under `--global` | same Grok 15-event / command-or-http split |
-| `.github/agents/*.agent.md` frontmatter | vscode-native (command-only); project root and the agent file's directory |
+| `.github/agents/*.agent.md` frontmatter | VS Code and Copilot events, `command` / `http`; project root and the agent file's directory |
 | `.kiro/hooks/*.json` | project root; array-of-hooks, not Claude event-keyed objects |
 | `~/.kiro/hooks/` under `--global` | scanned project root |
 | `.cursor/hooks.json` | project root |
-| `~/.cursor/hooks.json` under `--global` | scanned project root |
+| `~/.cursor/hooks.json` under `--global`, or when the home directory is scanned | `~/.cursor` |
 | `.gemini/settings.json` `hooks` | project root, `$GEMINI_PROJECT_DIR` |
 | `~/.gemini/settings.json` `hooks` under `--global` | scanned project root, `$GEMINI_PROJECT_DIR` |
 
@@ -738,8 +739,9 @@ A value is only resolved when it is path-like and the answer is certain; shell
 programs (`a && b`, `$(...)`, pipes), bare PATH binaries (`npx`, `uvx`), and
 unresolved env vars are skipped. A false "broken" on a working `npx` server
 would be worse than silence. `node -e "<code>"` is never treated as a path.
-Only `$CLAUDE_PROJECT_DIR`, `$COMMANDCODE_PROJECT_DIR`, and `$COMMANDCODE_CWD`
-are expanded — other variables are left alone rather than guessed at. Schema
+Only `$CLAUDE_PROJECT_DIR`, `$COMMANDCODE_PROJECT_DIR`, `$COMMANDCODE_CWD`,
+`$GEMINI_PROJECT_DIR`, and `$QWEN_PROJECT_DIR` (and a plugin's
+`${CLAUDE_PLUGIN_ROOT}`) are expanded — other variables are left alone rather than guessed at. Schema
 checks judge misconfiguration, not whether a correctly shaped entry will start
 at runtime.
 
@@ -820,8 +822,8 @@ first.
   applied there. `.agents/skills`, `.cursor/skills`,
   `.commandcode/skills`, `.kiro/skills`, `.cline/skills`, `.clinerules/skills`, `.roo/skills`,
   `.kilo/skills`, and `.junie/skills` use the Agent Skills contract. Junie
-  does not require `description` and does not require `name` to match the
-  folder.
+  does not require `description`. Junie, Qwen, Factory and Kilo do not require
+  `name` to match the folder.
 - **Copilot CLI policy hooks are unread.** `/etc/github-copilot/policy.d` and the
   Windows policy directory are machine-wide admin files. User
   `~/.copilot/hooks` and `~/.copilot/settings.json` (or `$COPILOT_HOME/…`)
@@ -864,9 +866,10 @@ first.
 - **VS Code marketplace plugin hooks are unread.** In-tree Claude plugins
   stay Claude. VS Code's `hooks.json` / `hooks/hooks.json` inside an
   installed plugin package is not a project path.
-- **Windsurf Devin CLI MCP and auto memories are unread.** Cascade MCP is
-  global-only (`~/.codeium/windsurf/mcp_config.json`, `--global`). The Devin
-  Local agent uses unpublished CLI config files — that path is not guessed.
+- **Windsurf auto memories are unread.** Under the Windsurf profile, MCP is
+  global-only (`~/.codeium/windsurf/mcp_config.json`, `--global`). Cascade
+  itself now opens `~/.config/devin/mcp_config.json`, which the Devin CLI
+  reader covers.
   Auto-generated files under `~/.codeium/windsurf/memories/` other than
   `global_rules.md` are not opened. System / enterprise rule, hook, and
   skill directories (`/etc/devin/rules`, `/etc/windsurf/rules`,

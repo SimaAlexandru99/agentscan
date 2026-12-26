@@ -1,67 +1,67 @@
 {
   "https://agents.md/": {
-    "hash": "17e5c3c5efa9bfbd",
-    "recorded": "2026-12-01"
+    "hash": "248531d19fc175f0",
+    "recorded": "2026-12-26"
   },
   "https://agentskills.io/specification": {
     "hash": "6ab624944b159389",
     "recorded": "2026-11-14"
   },
   "https://ampcode.com/docs/customize/mcp": {
-    "hash": "320fabfe7816665a",
-    "recorded": "2026-12-01"
+    "hash": "b10950db7807aa4c",
+    "recorded": "2026-12-26"
   },
   "https://antigravity.google/docs/hooks": {
-    "hash": "88ba0ae10e19f173",
-    "recorded": "2026-12-01"
+    "hash": "fc386d5ec142f37e",
+    "recorded": "2026-12-26"
   },
   "https://antigravity.google/docs/mcp": {
-    "hash": "1c4edd663408b190",
-    "recorded": "2026-12-02"
+    "hash": "69793e9c0b9444b7",
+    "recorded": "2026-12-26"
   },
   "https://antigravity.google/docs/rules": {
-    "hash": "479ae94db42164af",
-    "recorded": "2026-12-01"
+    "hash": "938e82b69b61da70",
+    "recorded": "2026-12-26"
   },
   "https://code.claude.com/docs/en/hooks": {
-    "hash": "dcae7b5f5f155599",
-    "recorded": "2026-12-02"
+    "hash": "a7d0b46cef0d4bff",
+    "recorded": "2026-12-26"
   },
   "https://code.claude.com/docs/en/mcp": {
-    "hash": "792821ee00f55f9b",
-    "recorded": "2026-12-02"
+    "hash": "c71ff35b1442a949",
+    "recorded": "2026-12-26"
   },
   "https://code.claude.com/docs/en/memory": {
-    "hash": "3c5c2a007114943c",
-    "recorded": "2026-12-01"
+    "hash": "1e9517fdb4ebc98e",
+    "recorded": "2026-12-26"
   },
   "https://code.claude.com/docs/en/skills": {
-    "hash": "d0415ffcabacc69b",
-    "recorded": "2026-12-02"
+    "hash": "e096ae8c070b4950",
+    "recorded": "2026-12-26"
   },
   "https://code.claude.com/docs/en/sub-agents": {
-    "hash": "90617dc84975befa",
-    "recorded": "2026-12-02"
+    "hash": "ed13b729d7dce0bc",
+    "recorded": "2026-12-26"
   },
   "https://code.visualstudio.com/docs/agent-customization/custom-agents": {
-    "hash": "abbd96eb613f5a8b",
-    "recorded": "2026-12-02"
+    "hash": "adf67047983f4aac",
+    "recorded": "2026-12-26"
   },
   "https://code.visualstudio.com/docs/agent-customization/custom-instructions": {
-    "hash": "191531afd66b0098",
-    "recorded": "2026-12-02"
+    "hash": "2aa809dd1a2178de",
+    "recorded": "2026-12-26"
   },
   "https://code.visualstudio.com/docs/agent-customization/hooks": {
-    "hash": "ce00b37555f81d2b",
-    "recorded": "2026-12-02"
+    "hash": "d6234eaf3e107398",
+    "recorded": "2026-12-26"
   },
   "https://code.visualstudio.com/docs/agents/reference/hooks-reference": {
-    "hash": "fdeb379cf5da9f47",
-    "recorded": "2026-12-02"
+    "hash": "0112905895460a61",
+    "recorded": "2026-12-26"
   },
   "https://code.visualstudio.com/docs/agents/reference/mcp-configuration": {
-    "hash": "cccc348af5b4680e",
-    "recorded": "2026-12-02"
+    "hash": "04a1e0bc2fde64d9",
+    "recorded": "2026-12-26"
   },
   "https://commandcode.ai/docs/agents": {
     "hash": "f28cdfe8a1706da2",
@@ -72,8 +72,8 @@
     "recorded": "2026-12-02"
   },
   "https://commandcode.ai/docs/mcp": {
-    "hash": "5f782fc9b0f98cf3",
-    "recorded": "2026-12-02"
+    "hash": "c893c5750dc07b60",
+    "recorded": "2026-12-26"
   },
   "https://commandcode.ai/docs/memory": {
     "hash": "0c574d4a85bb664f",
@@ -82,30 +82,6 @@
   "https://commandcode.ai/docs/skills": {
     "hash": "32e134b19e7cf6c9",
     "recorded": "2026-11-14"
-  },
-  "https://cursor.com/docs/context/mcp": {
-    "hash": "7f3773f3ea6a0d50",
-    "recorded": "2026-12-01"
-  },
-  "https://cursor.com/docs/hooks": {
-    "hash": "68996b8c9dec2389",
-    "recorded": "2026-12-01"
-  },
-  "https://cursor.com/docs/reference/third-party-hooks": {
-    "hash": "91b3716ebf1b914a",
-    "recorded": "2026-12-01"
-  },
-  "https://cursor.com/docs/rules": {
-    "hash": "de7b164309a25c77",
-    "recorded": "2026-12-01"
-  },
-  "https://cursor.com/docs/skills": {
-    "hash": "cb28179113f971e5",
-    "recorded": "2026-12-01"
-  },
-  "https://developers.openai.com/codex/config-advanced": {
-    "hash": "020602c0f915a3c7",
-    "recorded": "2026-12-01"
   },
   "https://docs.cline.bot/customization/skills": {
     "hash": "03fad8a3270d19ef",
@@ -116,28 +92,32 @@
     "recorded": "2026-09-02"
   },
   "https://docs.devin.ai/cli/extensibility/hooks/overview": {
-    "hash": "a5d8a1a6da1c5fea",
-    "recorded": "2026-11-14"
+    "hash": "4a05d98c5bca7b10",
+    "recorded": "2026-12-26"
   },
   "https://docs.devin.ai/cli/extensibility/mcp/configuration": {
-    "hash": "a3c4be52a40b7e6f",
-    "recorded": "2026-11-14"
+    "hash": "9805a1740179317e",
+    "recorded": "2026-12-26"
   },
   "https://docs.devin.ai/desktop/cascade/hooks": {
-    "hash": "c263674e2de083a3",
-    "recorded": "2026-11-14"
+    "hash": "bc09fef369e30d58",
+    "recorded": "2026-12-26"
   },
-  "https://docs.devin.ai/desktop/cascade/skills": {
-    "hash": "c263674e2de083a3",
-    "recorded": "2026-11-14"
+  "https://docs.devin.ai/desktop/devin-local/customizations": {
+    "hash": "bc09fef369e30d58",
+    "recorded": "2026-12-26"
+  },
+  "https://docs.devin.ai/windsurf/plugins/cascade/mcp": {
+    "hash": "62620d3836997c6e",
+    "recorded": "2026-12-26"
   },
   "https://docs.devin.ai/windsurf/plugins/cascade/memories": {
     "hash": "a9f904aa330d2de4",
     "recorded": "2026-12-02"
   },
   "https://docs.factory.com/harness/hooks": {
-    "hash": "0184c05aac8be2e7",
-    "recorded": "2026-12-01"
+    "hash": "1aee2c68feeda1a0",
+    "recorded": "2026-12-26"
   },
   "https://docs.factory.com/harness/mcp": {
     "hash": "e813b8cbd18a31ad",
@@ -148,88 +128,92 @@
     "recorded": "2026-11-14"
   },
   "https://docs.factory.com/harness/subagents": {
-    "hash": "e87bb664cede965d",
-    "recorded": "2026-12-01"
+    "hash": "16b274d2c823e750",
+    "recorded": "2026-12-26"
   },
   "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference": {
-    "hash": "71228df06186dfe2",
-    "recorded": "2026-12-01"
+    "hash": "41dbeb87ef6300af",
+    "recorded": "2026-12-26"
   },
   "https://docs.github.com/en/copilot/reference/hooks-reference": {
-    "hash": "6ce228bc4171213c",
-    "recorded": "2026-12-01"
+    "hash": "e922758a10dedab4",
+    "recorded": "2026-12-26"
   },
-  "https://docs.roocode.com/features/skills": {
-    "hash": "983201deec6cf963",
-    "recorded": "2026-09-06"
+  "https://docs.grok.com/build/agents-window/hooks": {
+    "hash": "9b3daa606b33da20",
+    "recorded": "2026-12-26"
   },
-  "https://docs.windsurf.com/windsurf/cascade/agents-md": {
-    "hash": "c263674e2de083a3",
-    "recorded": "2026-11-14"
+  "https://docs.grok.com/build/agents-window/mcp": {
+    "hash": "72a9eba21c40bf19",
+    "recorded": "2026-12-26"
   },
-  "https://docs.windsurf.com/windsurf/cascade/mcp": {
-    "hash": "c263674e2de083a3",
-    "recorded": "2026-11-14"
+  "https://docs.grok.com/build/agents-window/reference/third-party-hooks": {
+    "hash": "a3938710b7e38b5b",
+    "recorded": "2026-12-26"
   },
-  "https://docs.windsurf.com/windsurf/cascade/memories": {
-    "hash": "c263674e2de083a3",
-    "recorded": "2026-11-14"
+  "https://docs.grok.com/build/agents-window/rules": {
+    "hash": "19c55602fe104f98",
+    "recorded": "2026-12-26"
   },
-  "https://docs.x.ai/build/features/hooks": {
-    "hash": "ac5441fff8eae1e1",
-    "recorded": "2026-12-01"
+  "https://docs.grok.com/build/agents-window/skills": {
+    "hash": "885de6fb2e078d24",
+    "recorded": "2026-12-26"
   },
-  "https://docs.x.ai/build/features/mcp-servers": {
-    "hash": "63fd60145a581943",
-    "recorded": "2026-12-01"
+  "https://docs.grok.com/build/features/hooks": {
+    "hash": "9ac4e485c4815e8f",
+    "recorded": "2026-12-26"
   },
-  "https://docs.x.ai/build/features/project-rules": {
-    "hash": "aad7da70eaa062cf",
-    "recorded": "2026-12-01"
+  "https://docs.grok.com/build/features/mcp-servers": {
+    "hash": "fdbacd159eb0cf80",
+    "recorded": "2026-12-26"
   },
-  "https://docs.x.ai/build/features/skills-plugins-marketplaces": {
-    "hash": "2eb8f3587fa6dac3",
-    "recorded": "2026-12-01"
+  "https://docs.grok.com/build/features/project-rules": {
+    "hash": "08f4d7f76b7b9908",
+    "recorded": "2026-12-26"
   },
-  "https://docs.x.ai/build/features/subagents": {
-    "hash": "1a0844cb0045ad8e",
-    "recorded": "2026-12-01"
+  "https://docs.grok.com/build/features/skills-plugins-marketplaces": {
+    "hash": "465a72ec55bcadca",
+    "recorded": "2026-12-26"
+  },
+  "https://docs.grok.com/build/features/subagents": {
+    "hash": "8a1127791361fb17",
+    "recorded": "2026-12-26"
   },
   "https://geminicli.com/docs/hooks/": {
     "hash": "82f7b952e8f973c6",
     "recorded": "2026-09-06"
   },
   "https://geminicli.com/docs/hooks/reference/": {
-    "hash": "77c7bb72ecdd05f8",
-    "recorded": "2026-09-06"
+    "hash": "5473ce08cd411553",
+    "recorded": "2026-12-26"
   },
   "https://geminicli.com/docs/tools/mcp-server/": {
-    "hash": "fb7fec3632b45bfa",
-    "recorded": "2026-11-14"
+    "hash": "401d3051901651db",
+    "recorded": "2026-12-26"
   },
   "https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md": {
     "hash": "2d6fcfe7e08190f7",
     "recorded": "2026-09-03"
   },
   "https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/reference.md": {
-    "hash": "9ca6653bf30f06e5",
-    "recorded": "2026-09-03"
+    "hash": "9a64e00d879688a0",
+    "recorded": "2026-12-26"
   },
   "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md": {
-    "hash": "528a908204e035cb",
-    "recorded": "2026-11-14"
+    "hash": "93772f77aa11593f",
+    "recorded": "2026-12-26"
   },
   "https://goose-docs.ai/docs/guides/config-files/": {
-    "hash": "88b83fc7d50471e7",
-    "recorded": "2026-12-01"
+    "hash": "c14fee59b9939a5f",
+    "recorded": "2026-12-26"
   },
   "https://junie.jetbrains.com/docs/agent-skills.html": {
-    "hash": "91957d7a65806abc",
-    "recorded": "2026-12-02"
+    "hash": "d468384637719dca",
+    "recorded": "2026-12-26"
   },
   "https://kilo.ai/docs/customize/skills": {
-    "hash": "2a0233c2856e0742",
-    "recorded": "2026-11-14"
+    "hash": "fcd0776ce0af9fee",
+    "recorded": "2026-12-26"
   },
   "https://kiro.dev/docs/hooks/": {
     "hash": "81eb96afb32a94d5",
@@ -240,52 +224,56 @@
     "recorded": "2026-12-01"
   },
   "https://kiro.dev/docs/skills/": {
-    "hash": "798114825da4cd87",
-    "recorded": "2026-12-01"
+    "hash": "c704ba2d0e37437e",
+    "recorded": "2026-12-26"
   },
   "https://learn.chatgpt.com/docs/agent-configuration/agents-md": {
     "hash": "6f867f0d8ce0364e",
     "recorded": "2026-11-14"
   },
   "https://learn.chatgpt.com/docs/agent-configuration/subagents": {
-    "hash": "d5d291a4cc432975",
-    "recorded": "2026-12-01"
+    "hash": "62e02b7c56518e81",
+    "recorded": "2026-12-26"
+  },
+  "https://learn.chatgpt.com/docs/config-file/config-advanced": {
+    "hash": "5ea2d7edc6934cf6",
+    "recorded": "2026-12-26"
   },
   "https://learn.chatgpt.com/docs/extend/mcp": {
-    "hash": "6bd55ac93e49d791",
-    "recorded": "2026-12-01"
+    "hash": "d0d882c6db7e6bcb",
+    "recorded": "2026-12-26"
   },
   "https://learn.chatgpt.com/docs/hooks": {
-    "hash": "57711ae842c116b8",
-    "recorded": "2026-12-01"
+    "hash": "73135d365d967b93",
+    "recorded": "2026-12-26"
   },
   "https://modelcontextprotocol.io/docs/develop/connect-local-servers": {
     "hash": "7e8895270c28bbb1",
     "recorded": "2026-12-01"
   },
   "https://opencode.ai/docs/mcp-servers/": {
-    "hash": "7b77f5bdc28f1446",
-    "recorded": "2026-12-01"
-  },
-  "https://opencode.ai/v2/docs/mcp-servers": {
-    "hash": "7b77f5bdc28f1446",
-    "recorded": "2026-12-01"
+    "hash": "c88a20680a49547f",
+    "recorded": "2026-12-26"
   },
   "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/": {
-    "hash": "6e168e2e112b8997",
-    "recorded": "2026-11-14"
+    "hash": "42ad971bb96d6e9b",
+    "recorded": "2026-12-26"
   },
   "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/": {
-    "hash": "6d96ce730276ad98",
-    "recorded": "2026-11-14"
+    "hash": "82dd019338efddbf",
+    "recorded": "2026-12-26"
   },
   "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/": {
-    "hash": "9113864c375e1656",
-    "recorded": "2026-11-14"
+    "hash": "6f5a01c39b45e99b",
+    "recorded": "2026-12-26"
   },
   "https://raw.githubusercontent.com/anthropics/mcpb/main/MANIFEST.md": {
     "hash": "af83f4dd90d37f0c",
     "recorded": "2026-11-14"
+  },
+  "https://roocodeinc.github.io/Roo-Code/features/skills/": {
+    "hash": "983201deec6cf963",
+    "recorded": "2026-12-26"
   },
   "https://zed.dev/docs/ai/mcp": {
     "hash": "2c3015eaa6e167b7",

@@ -1,8 +1,8 @@
 # Codex skills
 
-**Source:** https://developers.openai.com/codex/skills (moved from https://learn.chatgpt.com/docs/build-skills)
+**Source:** https://learn.chatgpt.com/docs/build-skills (moved from https://developers.openai.com/codex/skills, 2026-12-26)
 **Also:** https://agentskills.io/specification (the `SKILL.md` schema the Codex page builds on)
-**Read:** 2026-11-14
+**Read:** 2026-12-26 (locations and required fields unchanged)
 **Depends on it:** `agent-skills.skill.*`
 
 Codex loads Agent Skills from `.agents/skills`, not `.codex/skills`. Product
@@ -10,7 +10,7 @@ identity stays `codex`; the file schema is `agent-skills`. The Codex page
 requires `name` and `description` in `SKILL.md`. The rule that `name` matches
 the directory comes from the Agent Skills spec, not the Codex page.
 
-Quoted (2026-11-14):
+Quoted:
 
 > Codex reads skills from repository, user, admin, and system locations. For
 > repositories, Codex scans .agents/skills in every directory from your current
@@ -28,8 +28,9 @@ Supported locations:
 Symlinked skill folders are followed. The page does not list `.codex/skills`
 or `~/.codex/skills`; earlier captures of this file did.
 
-Disabling: `[[skills.config]]` entries in `~/.codex/config.toml` disable one
-skill. `[skills.bundled]` turns off system skills per project.
+Disabling: `[[skills.config]]` entries in `~/.codex/config.toml` disable a
+skill by path or name. `[skills.bundled]` with `enabled = false` turns off the
+bundled system skills for one trusted project.
 
 There is no separate Codex skill schema in this capture. Do not invent
 Codex-only frontmatter fields.

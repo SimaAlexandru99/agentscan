@@ -2,8 +2,8 @@
 
 **Source:** https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/
 **Also:** https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md
-**Read:** 2026-11-14
-**Depends on it:** (new) — proposed `qwen.skill.*` rules, or reuse of `agent-skills.skill.*` after a check of the name rule below
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** `agent-skills.skill.*` on `.qwen/skills`, with the name rule below
 
 ## Location
 
@@ -54,8 +54,10 @@ priority: 10
 Other documented frontmatter, all optional: `allowedTools` (read; an
 `allowed-tools` field written for another agent "is ignored"), `paths` (gates
 model discovery by file touched), `user-invocable: false`,
-`disable-model-invocation`, and `hooks` (skill-scoped; see
-[qwen-hooks.md](qwen-hooks.md)).
+`disable-model-invocation`, and `hooks`. Quoted:
+"`hooks:` is read for project, user, and bundled Skills." agentscan checks them on
+`.qwen/skills` against the Qwen events in [qwen-hooks.md](qwen-hooks.md), not
+Claude's.
 
 Extension skills are registered as `<extensionName>:<name>` at load time. The
 file keeps the authored name. Personal, project and bundled skills keep their
@@ -70,11 +72,11 @@ reuse claim is made here.
 
 | Scope | Path | Opened by agentscan |
 |-------|------|---------------------|
-| Project | `<project>/.qwen/skills/<skill>/SKILL.md` | planned: yes |
-| Project | `<project>/.agents/skills/<skill>/SKILL.md` | planned: yes |
-| User | `~/.qwen/skills/<skill>/SKILL.md` | planned: yes, under `--global` |
-| User | `~/.agents/skills/<skill>/SKILL.md` | planned: yes, under `--global` |
-| Custom | directories in `skills.directories` | no, unless named by the user's config |
+| Project | `<project>/.qwen/skills/<skill>/SKILL.md` | yes |
+| Project | `<project>/.agents/skills/<skill>/SKILL.md` | yes, as portable Agent Skills |
+| User | `~/.qwen/skills/<skill>/SKILL.md` | `--global` only |
+| User | `~/.agents/skills/<skill>/SKILL.md` | `--global` only, as portable Agent Skills |
+| Custom | directories in `skills.directories` | no |
 | Extension | `<ext>/skills/` | no |
 
 ## Unverified

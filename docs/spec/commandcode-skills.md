@@ -1,7 +1,7 @@
 # Command Code skills
 
 **Source:** https://commandcode.ai/docs/skills
-**Read:** 2026-12-02 — Confirmed SKILL.md and the ten-level ancestor search.
+**Read:** 2026-12-26. Earlier: 2026-12-02
 **Depends on it:** `agent-skills.skill.*` on `.commandcode/skills` and extra
 locations; discovery of `.agents/skills` compatibility paths
 
@@ -50,6 +50,9 @@ config.
   cwd outside a git repo)
 - "Settings layers overwrite the array whole — the highest layer that defines
   `skills` wins."
+
+`disabledSkills` (string[], unioned across layers) turns skills off by name.
+agentscan does not read it, so a disabled skill is still checked.
 
 ## `.agents` compatibility
 

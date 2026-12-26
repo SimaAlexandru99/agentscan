@@ -2,8 +2,8 @@
 
 **Source:** https://qwenlm.github.io/qwen-code-docs/en/users/features/sub-agents/
 **Also:** https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/sub-agents.md
-**Read:** 2026-11-14
-**Depends on it:** (new) — proposed `qwen.agent.*` rules
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** none (Qwen subagents are not scanned)
 
 ## Location
 
@@ -74,8 +74,8 @@ No Gemini subagent capture exists in `docs/spec/`. Nothing is reused.
 
 | Scope | Path | Opened by agentscan |
 |-------|------|---------------------|
-| Project | `<project>/.qwen/agents/*.md` | planned: yes |
-| User | `~/.qwen/agents/*.md` | planned: yes, under `--global` |
+| Project | `<project>/.qwen/agents/*.md` | no |
+| User | `~/.qwen/agents/*.md` | no |
 | Extension | `<ext>/agents/*.md` | no |
 | Not documented | `.agents/agents/`, `.claude/agents/` | no. Not in the Qwen docs |
 

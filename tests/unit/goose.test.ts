@@ -40,4 +40,16 @@ describe("Goose extensions in ~/.config/goose/config.yaml (docs/spec/goose-mcp.m
       expect(facts.configErrors).toEqual([]);
     });
   });
+
+  test("a switched-off extension gets secret checks, not launch checks or a budget slot", () => {
+    const home = mkPinnedRoot("agentscan-goose-off-");
+    const off = Array.from({ length: 7 }, (_, i) => `  s${i}: { type: stdio, enabled: false, cmd: ./gone, envs: { API_KEY: plain-value } }`);
+    const remote = "  r: { type: streamable_http, enabled: false, uri: \"https://example.com/mcp\", headers: { Authorization: plain-value } }";
+    write(home, ".config/goose/config.yaml", ["extensions:", ...off, remote, "  old: { type: sse, enabled: false }"].join("\n"));
+    const project = mkPinnedProject("agentscan-goose-off-project-");
+    withHome(home, () => {
+      const ids = findingsFor(project, true).findings.map((f) => f.ruleId).filter((id) => id.includes("mcp"));
+      expect(ids.sort()).toEqual([...Array.from({ length: 7 }, () => "mcp.literal-env"), "mcp.literal-credential"].sort());
+    });
+  });
 });

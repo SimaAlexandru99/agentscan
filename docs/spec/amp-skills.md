@@ -2,8 +2,8 @@
 
 **Source:** https://ampcode.com/docs/customize/skills
 **Also:** https://ampcode.com/docs/customize/global-plugins-and-skills (skill locations)
-**Read:** 2026-11-14
-**Depends on it:** (new)
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** `agent-skills.skill.*` on the directories below
 
 ## Format
 
@@ -60,8 +60,8 @@ mcpServers and ignores mcp.json."
 
 Fields for local servers: `command` (string), `args` (string array, optional),
 `env` (object, optional). Fields for remote servers: `url` (string),
-`headers` (object, optional). Common: `includeTools` (string array, optional,
-"recommended").
+`headers` (object, optional). Common: `includeTools` (string array, "optional but
+recommended").
 
 Quoted: "Amp sets AMP_SKILL_DIR in each local server's environment to the
 absolute path of the skill directory."
@@ -70,10 +70,10 @@ absolute path of the skill directory."
 
 | Scope | Path | Opened by agentscan |
 |-------|------|---------------------|
-| Project | `.agents/skills/<name>/SKILL.md` (and searched parent dirs) | planned |
-| Project (Claude-compatible) | `.claude/skills/<name>/SKILL.md` | planned |
-| User | `~/.agents/skills/`, `~/.config/agents/skills/`, `~/.config/amp/skills/` | planned |
-| User (Claude-compatible) | `~/.claude/skills/` | planned |
+| Project | `.agents/skills/<name>/SKILL.md` (and searched parent dirs) | yes |
+| Project (Claude-compatible) | `.claude/skills/<name>/SKILL.md` | yes, as Claude Code skills |
+| User | `~/.agents/skills/`, `~/.config/agents/skills/`, `~/.config/amp/skills/` | `--global` only |
+| User (Claude-compatible) | `~/.claude/skills/` | `--global` only, as Claude Code skills |
 | Config path | `amp.skills.path` directories | no, path comes from settings |
 
 ## Staleness risk: HIGH

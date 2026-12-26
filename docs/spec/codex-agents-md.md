@@ -1,13 +1,13 @@
 # Codex AGENTS.md instruction chain
 
 **Source:** https://learn.chatgpt.com/docs/agent-configuration/agents-md
-**Also:** https://developers.openai.com/codex/config-advanced (moved from https://learn.chatgpt.com/docs/config-file/config-advanced)
-**Read:** 2026-11-14
+**Also:** https://learn.chatgpt.com/docs/config-file/config-advanced (moved from https://developers.openai.com/codex/config-advanced, 2026-12-26)
+**Read:** 2026-12-26 (chain, size cap and config keys unchanged)
 **Depends on it:** `codex.budget.instructions`
 
 ## Discovery
 
-Quoted precedence:
+Precedence, from the guide:
 
 1. Global scope (`~/.codex`, or `CODEX_HOME`): `AGENTS.override.md` if it
    exists, otherwise `AGENTS.md`. Only the first non-empty file at this level.
@@ -35,7 +35,7 @@ at, so `codex.budget.instructions` keeps the combined-chain reading. It is
 
 ## Config knobs (`.codex/config.toml`)
 
-Quoted from config-advanced (read 2026-08-31):
+From the guide and config-advanced:
 
 - `project_doc_max_bytes` — combined size cap (default 32 KiB).
 - `project_doc_fallback_filenames` — extra names after `AGENTS.md` in each

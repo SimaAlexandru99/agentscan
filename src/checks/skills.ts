@@ -1,6 +1,7 @@
 import { basename, dirname, isAbsolute, resolve, sep } from "node:path";
 import { shouldCheckSkillRuntime } from "../facts/commandcode";
 import { toPosix } from "../facts/paths";
+import type { Provider } from "../facts/provider";
 import { skillsMarker } from "../facts/providers";
 import type { Facts, LockedSkillFact, SkillFact } from "../facts/types";
 import type { Finding } from "../findings";
@@ -18,6 +19,8 @@ const AGENT_SKILLS_NAME = /^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u;
 const QWEN_SKILL_NAME = /^[\p{L}\p{N}_:.-]+$/u;
 const AGENT_SKILLS_NAME_MAX = 64;
 const AGENT_SKILLS_DESCRIPTION_MAX = 1024;
+/** Products that identify a skill by its frontmatter `name`, whatever the folder. See docs/spec/{junie,qwen,factory,kilo}-skills.md. */
+const NAME_INDEPENDENT_OF_DIRECTORY: ReadonlySet<Provider> = new Set(["junie", "qwen", "factory", "kilo"]);
 
 function isValidAgentSkillsName(name: string): boolean {
   return AGENT_SKILLS_NAME.test(name) && name === name.toLowerCase();
@@ -108,7 +111,7 @@ export function checkSkillStructure(facts: Facts): Finding[] {
           make("claude.skill.missing-frontmatter", skillSubject(skill), {
             message: "SKILL.md has no YAML frontmatter block",
             reason:
-              "Skill discovery reads `name` and `description` from frontmatter; without it the skill cannot be matched to a task.",
+              "The skill still loads, but Claude has no `description` to route on: it uses the first non-empty line of the file instead. See docs/spec/skills.md.",
             evidence: skillEvidence(skill, `${skill.path}/SKILL.md`),
             suggest: "Add a --- delimited block with name and description",
           }),
@@ -200,8 +203,7 @@ function checkAgentSkillsFrontmatter(skill: SkillFact): Finding[] {
         }),
       );
     }
-    // Neither Qwen nor Factory documents a name-directory match (docs/spec/{qwen,factory}-skills.md).
-    if (name !== dirName && skill.sourceProvider !== "junie" && skill.sourceProvider !== "qwen" && skill.sourceProvider !== "factory") {
+    if (name !== dirName && !NAME_INDEPENDENT_OF_DIRECTORY.has(skill.sourceProvider)) {
       out.push(
         make("agent-skills.skill.name-does-not-match-directory", skillSubject(skill), {
           message: `Skill name "${name}" does not match directory "${dirName}"`,
@@ -231,10 +233,14 @@ function checkAgentSkillsFrontmatter(skill: SkillFact): Finding[] {
       );
     }
   } else if (skill.description.length > AGENT_SKILLS_DESCRIPTION_MAX) {
+    const truncated = skill.sourceProvider === "junie";
     out.push(
       make("agent-skills.skill.description-too-long", skillSubject(skill), {
+        severity: truncated ? "warning" : "error",
         message: `Skill description is ${skill.description.length} characters (max ${AGENT_SKILLS_DESCRIPTION_MAX})`,
-        reason: "The Agent Skills spec limits `description` to 1024 characters. See docs/spec/agent-skills.md.",
+        reason: truncated
+          ? "Junie truncates a description longer than 1,024 characters, so the end of it never reaches the model. See docs/spec/junie-skills.md."
+          : "The Agent Skills spec limits `description` to 1024 characters. See docs/spec/agent-skills.md.",
         evidence: skillEvidence(skill, `${skill.path}/SKILL.md`),
         suggest: "Shorten the description",
       }),
@@ -441,7 +447,7 @@ export function checkLockIntegrity(facts: Facts, requireLock: boolean): Finding[
 export function checkDuplicateDescriptions(facts: Facts): Finding[] {
   const groups = new Map<string, string[]>();
   for (const skill of facts.skills) {
-    if (skill.source !== "project" || skill.description === undefined) {
+    if (skill.source !== "project" || skill.description === undefined || skill.hiddenFromModel === true) {
       continue;
     }
     // Group by owning directory: nested discovery flattens every `.claude/skills`
@@ -493,6 +499,7 @@ export function checkDescriptionBudget(
     (s) =>
       s.source === "project" &&
       s.hasSkillMd &&
+      s.hiddenFromModel !== true &&
       s.schemaProfile !== "agent-skills" &&
       s.schemaProfile !== "grok" &&
       listingText(s).length > 0,

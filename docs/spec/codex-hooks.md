@@ -1,8 +1,7 @@
 # Codex hooks
 
 **Source:** https://learn.chatgpt.com/docs/hooks
-**Read:** 2026-12-01 (`[features] hooks` re-read: on by default, `codex_hooks`
-is a deprecated alias; `codex.hook.disabled` added). Earlier: 2026-11-12.
+**Read:** 2026-12-26 (events, handlers, timeouts and `[features] hooks` unchanged; background and cloud hooks are new and unchecked)
 **Depends on it:** `codex.hook.*`
 
 ## Files
@@ -21,11 +20,11 @@ Unread: plugin `hooks/hooks.json`, `requirements.toml`, managed policy, system `
 ## `[features] hooks` (2026-12-01)
 
 Quoted (https://learn.chatgpt.com/docs/hooks, "Turn hooks off"): "Hooks are
-enabled by default. To turn them off in config.toml, set: `[features] hooks =
-false`. Use hooks as the feature key. codex_hooks still works as a deprecated
-alias." The config reference agrees: "`features.hooks` — Enable lifecycle hooks
-loaded from hooks.json or inline [hooks] config. `features.codex_hooks` is a
-deprecated alias."
+enabled by default. To turn them off in `config.toml`, set:" `hooks = false`
+under `[features]`. "Use `hooks` as the feature key. `codex_hooks` still works as
+a deprecated alias." The config reference says of `features.hooks`: "Enable
+lifecycle hooks loaded from hooks.json or inline [hooks] config.
+features.codex_hooks is a deprecated alias."
 
 `codex.hook.disabled` (warning) fires once per Codex hooks file when the
 effective value is `false`. Effective value: `hooks` wins over `codex_hooks` in
@@ -58,7 +57,7 @@ Omitted timeouts default to 600 seconds for most hooks, and the page quotes no m
 
 ## `[hooks.state]` (2026-11-14)
 
-Quoted (https://developers.openai.com/codex/hooks): "Codex records trust
+Quoted: "Codex records trust
 against the hook's current hash, so new or changed hooks are marked for review
 and skipped until trusted." Real `config.toml` files on two Windows machines
 store that record as `[hooks.state."<file>:<event>:<i>:<j>"]` tables. agentscan

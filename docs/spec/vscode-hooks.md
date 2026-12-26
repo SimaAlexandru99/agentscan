@@ -2,18 +2,17 @@
 
 **Source:** https://code.visualstudio.com/docs/agents/reference/hooks-reference
 **Also:** https://code.visualstudio.com/docs/agent-customization/hooks
-**Read:** 2026-12-02 — Confirmed separate Copilot and legacy Local formats, including Local platform overrides.
-**Re-read:** 2026-09-07 (agent frontmatter hooks parsed as vscode-native)
+**Read:** 2026-12-26 (eight events and command properties unchanged; Copilot aliases accepted; location quotes refreshed). Earlier: 2026-12-02
 
-The source page is now titled "Legacy Local hooks reference". Quoted
-(2026-11-14): "Use this reference to interpret an existing Local hook while
-migrating to the Copilot harness. For new hooks, start with Configure agent
-hooks, which uses the shared Copilot runtime." Also quoted: "The Local harness
-is deprecated and will be removed in February 2027." New Copilot hooks are `version: 1`
-camelCase files, documented in [copilot-hooks.md](copilot-hooks.md). A
-numeric `version` does not select a different Local payload. This profile
-stays the eight PascalCase command-only events. Do not delete them to match
-the customization guide: that guide's event table is the Copilot harness.
+The source page is now titled "Legacy Local hooks reference". Quoted:
+"For new hooks, start with Configure agent hooks, which uses the shared Copilot
+runtime." Also quoted: "The Local harness is deprecated and will be removed in
+February 2027." New Copilot hooks are `version: 1` camelCase files, documented
+in [copilot-hooks.md](copilot-hooks.md). This profile stays command-only, with
+the eight PascalCase events and their Copilot aliases. Do not delete the
+PascalCase names to match the customization guide: that guide's event table is
+the Copilot harness.
+
 **Depends on it:** `vscode.hook.unknown-event`, `vscode.hook.missing-script`,
 `vscode.hook.command-without-command`, `vscode.hook.unknown-handler-type`,
 `vscode.hook.invalid-group`
@@ -23,11 +22,11 @@ documented in [copilot-hooks.md](copilot-hooks.md), not here.
 
 ## Project files
 
-Quoted:
+Quoted (guide, "Choose a hook source", automation shared with a repository):
 
-> Workspace: `.github/hooks/*.json`
+> `.github/hooks/*.json` at the repository root
 
-Official example (no `version` field):
+Example (no `version` field):
 
 ```json
 {
@@ -42,12 +41,12 @@ Official example (no `version` field):
 }
 ```
 
-Use an explicit `type: "command"` and at least one command property. Changed
-2026-11-14: "The Local parser also accepts entries without type as command
-hooks." Acted on 2026-12-01: an entry without `type` is a command hook, and only
+Quoted: "Use an explicit `type: "command"` and at least one command property in
+this format." and "The Local parser also accepts entries without type as command
+hooks." An entry without `type` is a command hook, and only
 a present non-`command` type is `vscode.hook.unknown-handler-type`.
 
-Added 2026-12-01: "If an override is not defined for that platform, it uses
+Quoted: "If an override is not defined for that platform, it uses
 command. Local accepts bash as a fallback for linux and osx, and powershell as a
 fallback for windows." An entry with no `command` but a `bash` or `powershell`
 string is therefore not `vscode.hook.command-without-command`. The fallback for
@@ -57,15 +56,15 @@ also says it "accepts nested Claude command groups but ignores matcher values"
 (Claude-format settings files are read from `.claude/settings.json`, gated by
 `chat.useClaudeHooks` on the Local harness).
 
-Quoted locations also include custom-agent frontmatter `hooks` in
-`.github/agents/*.agent.md` (scanned as vscode-native) and plugin
-`hooks.json` / `hooks/hooks.json`. In-tree Claude plugins
+The guide also lists custom-agent frontmatter `hooks` in
+`.github/agents/*.agent.md` (see [vscode-agents.md](vscode-agents.md)) and agent
+plugins. In-tree Claude plugins
 (`.claude-plugin/plugin.json`) stay Claude. VS Code marketplace plugin
 install directories are unread (path changes; not a project file).
 
-Quoted command properties: `cwd`, `env`, `timeout`, and OS-specific overrides
+Command properties: `cwd`, `env`, `timeout`, and OS-specific overrides
 (`windows` / `linux` / `osx`). Official docs select the OS-specific command
-from the extension host platform. Added 2026-11-14: "It accepts `timeoutSec`
+from the extension host platform. Quoted: "It accepts `timeoutSec`
 when `timeout` is absent. Do not specify both timeout aliases when migrating;
 the Copilot runtime gives them the opposite precedence."
 
@@ -82,46 +81,53 @@ check rather than inventing a folder under the project.
 `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PreCompact`,
 `SubagentStart`, `SubagentStop`, `Stop`.
 
-Do not validate these files against the Claude 33-event set, and do not
-accept Copilot camelCase names (`sessionStart`) unless the file is Copilot
-CLI (`version: 1`).
+Do not validate these files against the Claude event set.
 
-**CHANGED-MEANING (2026-11-14, not yet acted on):** the Local reference now
-says: "Local accepts PascalCase and Copilot event aliases in hook files; a
-numeric version does not select a different Local payload schema." The
-customization guide repeats it: "The Local parser accepts PascalCase and Copilot
-event aliases, command aliases, and nested Claude command groups." If "Copilot
-event aliases" covers camelCase names, the rule above and
-`vscode.hook.unknown-event` need an owner decision. The page does not say which
-names count.
+Quoted: "Local accepts PascalCase and Copilot event aliases in hook files; a
+numeric version does not select a different Local payload schema." The guide
+repeats it: "The Local parser accepts PascalCase and Copilot event aliases,
+command aliases, and nested Claude command groups."
 
-## Other locations (read 2026-09-02)
+Decided 2026-12-26: in a file without `version: 1`, the camelCase Copilot names
+that have a Local counterpart are accepted: `sessionStart`,
+`userPromptSubmitted`, `preToolUse`, `postToolUse`, `preCompact`,
+`subagentStart`, `subagentStop`, `agentStop` (`VSCODE_LOCAL_HOOK_EVENTS`). The
+page does not list the aliases; that they are these names is an inference from
+the Copilot mapping in [copilot-hooks.md](copilot-hooks.md). A Copilot-only event
+such as `errorOccurred` has no Local counterpart and stays
+`vscode.hook.unknown-event`. agentscan does not suggest adding `version: 1`,
+which the Copilot harness needs.
 
-Quoted location table rows beyond `.github/hooks/*.json`:
+This scanner keys Copilot files on `version: 1`, the marker the Copilot reference
+documents. Neither VS Code page still describes how it tells the formats apart.
 
-> Workspace (Claude format) | `.claude/settings.json`, `.claude/settings.local.json`
-> Custom agent | `hooks` field in `.agent.md` frontmatter (see Agent-scoped hooks)
-> Plugin | `hooks.json` or `hooks/hooks.json`, depending on the plugin format
+## Other locations
 
-The Claude-format files are read with the Claude profile (VS Code says it
-"parses Claude Code's hook configuration format"). `.github/agents/*.md`
-frontmatter `hooks:` is read as VS Code hooks. Plugin `hooks.json` is unread —
-the page does not say where a VS Code plugin root sits inside a repository.
+Quoted (guide, "Existing Local hooks"):
 
-Quoted Copilot CLI conversion: "VS Code parses Copilot CLI hook configurations
-and converts the lowerCamelCase hook event names (like `preToolUse`) to the
-PascalCase format used by VS Code." The page does not say how it tells a
-Copilot CLI file apart; this scanner keys on `version: 1`, which the Copilot
-reference documents as the file format marker. A camelCase name in a file
-without `version: 1` therefore stays `vscode.hook.unknown-event`.
+> Local discovers repository and user hook files, configured
+> `chat.hookFilesLocations`, and agent or plugin hooks. Claude settings files
+> require `chat.useClaudeHooks`.
+
+`.claude/settings.json` and `.claude/settings.local.json` are read with the
+Claude profile. `.github/agents/*.md` frontmatter `hooks:` accepts VS Code and
+Copilot forms ([vscode-agents.md](vscode-agents.md)). `chat.hookFilesLocations`
+and the `chat.useHooks` switch live in VS Code settings, which are unread. Plugin
+`hooks.json` is unread — the page does not say where a VS Code plugin root sits
+inside a repository.
 
 ## User location
 
-Quoted user scope: `~/.copilot/hooks`, `~/.claude/settings.json`.
-`~/.copilot/hooks` is scanned only under `--global`. Files there with
-`version: 1` are Copilot CLI; files without it stay native VS Code.
-`~/.claude/settings.json` is Claude user settings, opened only under `--global`.
+Quoted (guide): "User hook files in `~/.copilot/hooks/`, or
+`$COPILOT_HOME/hooks/` when `COPILOT_HOME` is set." Scanned only under
+`--global`. Files there with `version: 1` are Copilot CLI; files without it stay
+native VS Code. `~/.claude/settings.json` is Claude user settings, opened only
+under `--global`.
 
-Quoted: workspace hooks take precedence over user hooks for the same event.
+No source shadows another. Quoted (guide; replaces an earlier claim that
+workspace hooks take precedence):
+
+> Applicable hooks from multiple sources run together. A new repository hook does
+> not replace a user or plugin hook for the same event.
 
 ## Staleness risk: HIGH

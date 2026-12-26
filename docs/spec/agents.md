@@ -1,7 +1,7 @@
 # Agent definitions — frontmatter
 
 **Source:** https://code.claude.com/docs/en/sub-agents
-**Read:** 2026-12-02 — confirmed required name and description in Claude subagent files.
+**Read:** 2026-12-26 (required fields, name rules and skip list unchanged)
 **Depends on it:** `claude.agent.missing-frontmatter`, `claude.agent.missing-description`,
 `claude.agent.missing-name`, `claude.agent.invalid-name`, `claude.agent.duplicate-name`
 (`src/checks/agents.ts`)

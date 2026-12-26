@@ -182,10 +182,13 @@ describe("VS Code native vs Copilot CLI hooks", () => {
       JSON.stringify({
         hooks: {
           sessionStart: [{ type: "command", command: "true" }],
+          sessionEnd: [{ type: "command", command: "true" }],
         },
       }),
     );
-    expect(ruleIds(root)).toContain("vscode.hook.unknown-event");
+    // `sessionStart` aliases a Local event; `sessionEnd` exists only in Copilot CLI.
+    const unknown = analyze({ dir: root }).findings.filter((f) => f.ruleId === "vscode.hook.unknown-event");
+    expect(unknown.map((f) => f.subject)).toEqual(["hook:sessionEnd"]);
   });
 
   test("a PascalCase twin of a documented Copilot event is a warning naming the documented event", () => {

@@ -2,7 +2,7 @@
 
 **Source:** https://agentskills.io/specification
 **Also:** https://github.com/agentskills/agentskills/blob/main/skills-ref/src/skills_ref/validator.py (reference validator)
-**Read:** 2026-11-14
+**Read:** 2026-12-26 (page unchanged; validator name rule re-read)
 **Depends on it:** `agent-skills.skill.missing-frontmatter`, `agent-skills.skill.missing-name`,
 `agent-skills.skill.missing-description`, `agent-skills.skill.invalid-name`,
 `agent-skills.skill.name-does-not-match-directory`, `agent-skills.skill.name-too-long`,
@@ -36,15 +36,16 @@ A skill is a directory containing, at minimum, a `SKILL.md` file.
 
 Quoted name rules:
 
-> Must be 1-64 characters. May only contain unicode lowercase alphanumeric
-> characters (`a-z`, `0-9`) and hyphens (`-`). Must not start or end with a
-> hyphen. Must not contain consecutive hyphens. Must match the parent
-> directory name.
+> - Must be 1-64 characters
+> - May only contain unicode lowercase alphanumeric characters (`a-z`, `0-9`) and hyphens (`-`)
+> - Must not start or end with a hyphen (`-`)
+> - Must not contain consecutive hyphens (`--`)
+> - Must match the parent directory name
 
 ### "unicode lowercase alphanumeric" is wider than `[a-z0-9]`
 
 The reference validator that the spec page points at (`skills-ref validate`)
-implements the name rule as (read 2026-09-02):
+implements the name rule as:
 
 > Skill names support i18n characters (Unicode letters) plus hyphens. Names
 > must be lowercase and cannot start/end with hyphens.
@@ -60,14 +61,29 @@ The validator also NFKC-normalises before comparing `name` to the directory.
 This scanner compares the raw strings; a mismatch that exists only between
 Unicode normalisation forms is not reported either way.
 
-Quoted optional fields (2026-08-31):
+Quoted optional fields:
 
-> `compatibility` — Must be 1-500 characters if provided.
-> `metadata` — A map from string keys to string values.
-> `allowed-tools` — A space-separated string of tools that are pre-approved to run.
+> - Must be 1-500 characters if provided
+> - A map from string keys to string values
+> - A space-separated string of tools that are pre-approved to run
+
+(`compatibility`, `metadata` and `allowed-tools`, in that order.)
 
 When an optional field is absent, do not invent a requirement. When it is
 present and off-contract, emit the matching `agent-skills.skill.invalid-*` check.
+
+### Products that differ
+
+The portable contract is applied to every `agent-skills` folder, with these
+exceptions:
+
+- `agent-skills.skill.name-does-not-match-directory` is skipped for Junie, Qwen,
+  Factory and Kilo. Kilo says "the `name` field does not need to match the
+  folder"; the other three pages state no such rule. See
+  [junie-skills.md](junie-skills.md), [qwen-skills.md](qwen-skills.md),
+  [factory-skills.md](factory-skills.md) and [kilo-skills.md](kilo-skills.md).
+- `agent-skills.skill.description-too-long` is a **warning** for Junie, which
+  truncates the text instead of rejecting it. It is an error elsewhere.
 
 ## Recommendations
 

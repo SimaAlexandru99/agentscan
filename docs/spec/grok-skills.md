@@ -1,7 +1,7 @@
 # Grok Build skills
 
-**Source:** https://docs.x.ai/build/features/skills-plugins-marketplaces
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Source:** https://docs.grok.com/build/features/skills-plugins-marketplaces (moved from https://docs.x.ai/build/features/skills-plugins-marketplaces, 2026-12-26)
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01
 **Depends on it:** `grok.skill.missing-frontmatter`, `skill.missing-skill-md`,
 `skill.broken-reference`
 
@@ -42,6 +42,9 @@ Quoted field table (not the Agent Skills spec):
 | `allowed-tools` | Does not grant or restrict tools. Accepts a YAML list or a comma/space-separated string. |
 | `metadata` | String map. |
 | `user-invocable` | Default `true`. Only the literal `true` counts. |
+
+The table also lists `paths`, `argument-hint` and `disable-model-invocation`,
+which are not checked.
 
 `name` and `description` are optional (directory / first paragraph fallback).
 Do not emit `grok.skill.missing-name` or `grok.skill.missing-description`.

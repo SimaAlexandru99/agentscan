@@ -18,6 +18,50 @@ harnesses" (2026-12-08): all-caps boosters, reasoning scaffolds, verification
 rituals, per-edit LLM reviewer hooks, `maxTurns` below 20, and backticked
 file paths that do not exist. **169 checks**.
 
+Spec refresh, vendor pages re-read on 2026-12-26. Documented configuration
+that was reported by mistake no longer is:
+
+- Claude Code: `Interrupt` is a known hook event (35 events) for `command`,
+  `http`, and `mcp_tool` handlers. `disableAllHooks` is honoured, with the
+  first of local, project, and (`--global`) user settings that sets it
+  deciding, also when the scanned repository is itself a plugin. Skills with `disable-model-invocation: true` no longer count
+  toward the listing budget or duplicate descriptions.
+- Cursor: a `type: "prompt"` hook with a `prompt` needs no `command`. Scripts in
+  `~/.cursor/hooks.json` resolve from `~/.cursor`, not the scanned project,
+  also when the scanned directory is the home directory.
+- VS Code and Copilot: `.github/agents` frontmatter hooks accept Copilot events
+  and `http` handlers beside the VS Code ones. A `.github/hooks` file without
+  `version` accepts Copilot aliases such as `preToolUse`. `disableAllHooks` is
+  honoured in hook files and Copilot settings.
+- Devin: `PreCompact` and `SessionTitle` are known events.
+- Kiro: `SubagentStop`, `PermissionRequest`, and the alias `permissionRequest`
+  are known triggers.
+- Qwen Code: hook names in `hooks.disabled`, `disableAllHooks`, and `enabled: false` are
+  honoured; hooks in `.qwen/skills` use Qwen's events; `$QWEN_PROJECT_DIR`
+  scripts are now checked.
+- Factory Droid: hook and settings files may carry comments, trailing commas,
+  and a BOM. A `%NAME%` script path is not treated as a relative path.
+  `hooksDisabled` is honoured, the nearest level that sets it deciding.
+- Hook scripts: a partly quoted path such as `"$CLAUDE_PROJECT_DIR"/x.sh` is read
+  as one word, so a missing script there is now reported and an existing
+  `"$VAR/dir"/x.sh` no longer is. Leading `NAME=value` words, escaped spaces, and
+  redirections after a word follow the shell. A path with a second variable or a
+  glob, and a project variable under `--global-only`, are not checked.
+- MCP: `${env:api-key}`, `${command:id}`, and Amp's `${amp:id-token}` count as
+  references. Servers with `disabled: true` (Devin, Antigravity, Factory,
+  OpenCode V2) or `enabled: false` (Codex, Zed, Goose, OpenCode V1), and Gemini and Qwen
+  servers outside `mcp.allowed` or in `mcp.excluded`, get no launch findings and
+  do not count toward `budget.mcp` (secret checks still run). A Gemini entry with only override keys may belong
+  to an extension and is not `gemini.mcp.no-launch`.
+- Skills: Kilo does not require `name` to match the folder. For Junie a
+  description over 1024 characters is a `warning`, because Junie truncates it.
+- `windsurf.rule.missing-trigger` is `vendor-recommendation`: the page makes
+  `trigger` optional.
+- Source links follow the moved Cursor, Grok, Codex, Roo, OpenCode, and Windsurf
+  pages. `windsurf.hook.*` has no live vendor page any more; its capture is the
+  last published text.
+- `spec:check` also reports new one-word hook events.
+
 ## 2.5.0 — 2026-12-01
 
 Spec refresh: every vendor page `spec:check` flagged was re-read on

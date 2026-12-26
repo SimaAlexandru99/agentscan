@@ -1,8 +1,8 @@
 # Factory Droid skills
 
 **Source:** https://docs.factory.com/harness/skills (same text at https://docs.factory.com/cli/configuration/skills)
-**Read:** 2026-11-14
-**Depends on it:** (new)
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** `agent-skills.skill.*` on `.factory/skills`
 
 Quoted:
 
@@ -30,12 +30,12 @@ Supporting files: "Supporting files are not loaded automatically."
 
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
 | Project | `.factory/skills/<name>/SKILL.md` | yes |
-| Project compatibility | `.agents/skills/**/SKILL.md`, `.agent/skills/**/SKILL.md` | yes |
+| Project compatibility | `.agents/skills/**/SKILL.md`, `.agent/skills/**/SKILL.md` | `.agents` yes; `.agent` no |
 | Personal | `~/.factory/skills/<name>/SKILL.md` | `--global` only |
-| Personal compatibility | `~/.agents/skills/**/SKILL.md`, `~/.agent/skills/**/SKILL.md` | `--global` only |
+| Personal compatibility | `~/.agents/skills/**/SKILL.md`, `~/.agent/skills/**/SKILL.md` | `.agents` under `--global`; `.agent` no |
 
 ## Unverified
 

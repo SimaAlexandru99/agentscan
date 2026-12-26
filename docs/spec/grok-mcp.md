@@ -1,11 +1,12 @@
 # Grok Build MCP (config.toml)
 
-**Source:** https://docs.x.ai/build/features/mcp-servers
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Source:** https://docs.grok.com/build/features/mcp-servers (moved from https://docs.x.ai/build/features/mcp-servers, 2026-12-26)
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01
 **Depends on it:** `grok.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`, `mcp.literal-credential`
 
-Also consulted: https://docs.x.ai/build/settings (user vs project vs managed
-scopes; `$GROK_HOME`).
+Also consulted: https://docs.grok.com/build/settings (moved from
+https://docs.x.ai/build/settings, 2026-12-26) for user vs project vs managed
+scopes and `$GROK_HOME`.
 
 ## Files
 

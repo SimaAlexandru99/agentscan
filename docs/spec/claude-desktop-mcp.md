@@ -1,17 +1,17 @@
 # Claude Desktop MCP (claude_desktop_config.json)
 
 **Source:** https://modelcontextprotocol.io/docs/develop/connect-local-servers
-**Also:** https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp (remote connectors, a separate mechanism; article dateModified 2026-11-13)
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Also:** https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp (remote connectors, a separate mechanism; article dateModified 2026-12-19)
+**Read:** 2026-12-26 (the source URL now redirects to https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers). Earlier: 2026-12-01, 2026-11-14
 **Depends on it:** `claude-desktop.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`
 
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
-| User, macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` | planned |
-| User, Windows | `%APPDATA%\Claude\claude_desktop_config.json` | planned |
-| User, Linux | `~/.config/Claude/claude_desktop_config.json` | planned |
+| User, macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` | `--global` only |
+| User, Windows | `%APPDATA%\Claude\claude_desktop_config.json` | `--global` only |
+| User, Linux | `~/.config/Claude/claude_desktop_config.json` | `--global` only |
 | Project | none documented | never |
 | Logs | `~/Library/Logs/Claude`, `%APPDATA%\Claude\logs`, `~/.config/Claude/logs` | unread |
 
@@ -37,14 +37,17 @@ Top-level key: `mcpServers`, an object keyed by a friendly server name.
 
 Quoted (MCP page, Step 3, Windows example):
 
-> "mcpServers": { "filesystem": { "command": "npx", "args": [ "-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\username\\Desktop", "C:\\Users\\username\\Downloads" ] } }
+> "mcpServers": { "filesystem": { "command": "npx", "args": [ "-y", "@modelcontextprotocol/server-filesystem@2.4.1", "C:\\Users\\username\\Desktop", "C:\\Users\\username\\Downloads" ] } }
+
+The page now pins the package. Quoted: "Always specify an exact version, as shown
+above."
 
 Entry fields quoted from "Understanding the Configuration":
 
 - `"filesystem"`: "A friendly name for the server that appears in Claude Desktop"
 - `"command": "npx"`: "Uses Node.js's npx tool to run the server"
 - `args`: the example passes `-y` and the package name, then "The remaining arguments: Directories the server is allowed to access". Package-specific; the docs do not define `args` semantics beyond this.
-- `env`: documented only in troubleshooting. Quoted: "you may need to add the expanded value of `%APPDATA%` to your `env` key in `claude_desktop_config.json`". Example shows `"env": { "APPDATA": "C:\\Users\\user\\AppData\\Roaming\\", "BRAVE_API_KEY": "..." }`.
+- `env`: documented only in troubleshooting. Quoted: "you may need to add the expanded value of `%APPDATA%` to your `env` key in `claude_desktop_config.json`". Example shows `"env": { "APPDATA": "C:\\Users\\username\\AppData\\Roaming" }`.
 
 No `type`, `url`, `cwd` or `disabled` key appears on the MCP page. See Unverified.
 
@@ -56,7 +59,9 @@ Quoted (Troubleshooting):
 
 Quoted (Windows):
 
-> npm should be installed globally. The `npx` command may continue to fail if you have not installed npm globally. If npm is already installed globally, you will find `%APPDATA%\npm` exists on your system.
+> npm should be installed globally
+>
+> The `npx` command may continue to fail if you have not installed npm globally. If npm is already installed globally, you will find `%APPDATA%\npm` exists on your system.
 
 Restart rule, quoted (Step 4): "After saving the configuration file, completely quit Claude Desktop and restart it. The application needs to restart to load the new configuration and start the MCP server."
 

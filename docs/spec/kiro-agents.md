@@ -2,7 +2,7 @@
 
 **Source:** https://kiro.dev/docs/custom-agents/ (moved; the old
 https://kiro.dev/docs/agents returns a client-side redirect to it, not an HTTP redirect)
-**Read:** 2026-11-14
+**Read:** 2026-12-26. Earlier: 2026-11-14
 **Depends on it:** discovery only. No new rule id. This page is not in
 `SPEC_SURFACES`.
 

@@ -11,7 +11,7 @@ import { CODEX_HOOK_EVENTS, CODEX_SHORT_TIMEOUT_MAX, CODEX_SHORT_TIMEOUT_MIN } f
 import {
   COPILOT_HOOK_EVENTS,
   KNOWN_HOOK_EVENTS,
-  VSCODE_HOOK_EVENTS,
+  VSCODE_LOCAL_HOOK_EVENTS,
   type HookDefect,
   type HookDefectDetail,
   type HookHandlerType,
@@ -75,7 +75,7 @@ export const PROFILES = {
     layout: "nested",
   },
   "vscode-native": {
-    events: VSCODE_HOOK_EVENTS,
+    events: VSCODE_LOCAL_HOOK_EVENTS,
     ruleIdPrefix: "vscode",
     defects: ["invalid-group", "command-without-command", "unknown-handler-type"],
     layout: "flat-array",

@@ -185,7 +185,7 @@ describe("Cursor hooks in .cursor/hooks.json", () => {
     expect(ruleIds).not.toContain("claude.hook.unknown-handler-type");
   });
 
-  test("prompt is an accepted type but still needs a command", () => {
+  test("a prompt hook needs a prompt or a command", () => {
     const root = mkPinnedProject("agentscan-cursor-hooks-prompt-", "cursor-hooks");
     script(root, ".cursor/hooks/x.sh");
     write(
@@ -195,13 +195,14 @@ describe("Cursor hooks in .cursor/hooks.json", () => {
         version: 1,
         hooks: {
           preToolUse: [{ type: "prompt", command: ".cursor/hooks/x.sh" }],
+          beforeReadFile: [{ type: "prompt", prompt: "Is this safe?" }],
           postToolUse: [{ type: "prompt" }],
         },
       }),
     );
     const ruleIds = scan(root).ruleIds;
     expect(ruleIds).not.toContain("cursor.hook.unknown-handler-type");
-    expect(ruleIds).toContain("cursor.hook.command-without-command");
+    expect(ruleIds.filter((id) => id === "cursor.hook.command-without-command")).toHaveLength(1);
   });
 
   test("Claude PascalCase names are not Cursor event names", () => {

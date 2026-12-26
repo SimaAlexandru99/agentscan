@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { FENCE_BLOCK } from "../facts/text";
+import { isShadowed } from "../facts/precedence";
 import type { Facts } from "../facts/types";
 import type { Evidence, Finding } from "../findings";
 import { make } from "./make";
@@ -118,7 +119,7 @@ function phraseFinding(
 function perEditReviewer(facts: Facts): Finding[] {
   return facts.hooks
     .filter((hook) => {
-      if (hook.event !== "PostToolUse") {
+      if (hook.event !== "PostToolUse" || isShadowed(hook)) {
         return false;
       }
       const m = hook.matcher;

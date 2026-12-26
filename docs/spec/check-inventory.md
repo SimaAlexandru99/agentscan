@@ -1,6 +1,6 @@
 # Check inventory — 2026-09-02 re-verification
 
-**Read:** 2026-09-02; addendum 2026-09-03
+**Read:** 2026-12-26 (tables updated; the audit itself is 2026-09-02, with a 2026-09-03 addendum)
 **Scope:** every one of the 99 ids in `src/checks/registry.ts`, re-read against
 the official page each one cites. This file is the audit record; the per-page
 captures next to it hold the quoted lines.
@@ -43,9 +43,56 @@ Spot-checked against live pages (no check-code change):
 
 Kiro / Cline / Roo / Kilo / Junie pages were read 2026-09-07. The scanner
 opens Kiro `.kiro/hooks/*.json` + `.kiro/skills` and Cline / Roo / Kilo /
-Junie skill directories. Cline hooks, Cline agents, and Kiro agents stay
-unread (no quoted event list or filename pattern). See plans 045–049.
+Junie skill directories. Cline hooks and Cline agents stay unread (no quoted
+event list or filename pattern); `.kiro/agents` was added later, as inventory
+only. See plans 045–049.
 See [codex-mcp.md](codex-mcp.md) and [gemini-mcp.md](gemini-mcp.md).
+
+## 2026-12-26 full re-read
+
+Every page in `SPEC_SURFACES` was read again and the rows below were brought up
+to date. Regression tests: `tests/unit/spec-drift-2026-12-26.test.ts`. A row
+changed on that date says so.
+
+False positives fixed:
+
+| id | What was reported | Published line |
+|----|-------------------|----------------|
+| `claude.hook.unknown-event` | `Interrupt` | event table, 35 names |
+| `devin.hook.unknown-event` | `PreCompact`, `SessionTitle` | event table, 10 names |
+| `vscode.hook.unknown-event` | Copilot aliases such as `preToolUse` in a versionless hook file | "Local accepts PascalCase and Copilot event aliases in hook files" |
+| `vscode.hook.unknown-event`, `vscode.hook.unknown-handler-type` | Copilot events and `http` handlers in `.github/agents` frontmatter | Copilot: "Runtime names such as `postToolUse` and aliases such as `PostToolUse` are accepted." |
+| `cursor.hook.command-without-command` | `type: "prompt"` with a `prompt` and no `command` | the page's own prompt example |
+| `cursor.hook.missing-script` | user hooks resolved against the project | user hooks "Run from `~/.cursor/`" |
+| `qwen.hook.unknown-event` | the `hooks.disabled` list | "add the hook's name or its stable `hookKey` to `hooks.disabled` in `settings.json`" |
+| `kiro.hook.unknown-event` | `SubagentStop`, `PermissionRequest`, `permissionRequest` | "The camelCase alias `permissionRequest` is also accepted." |
+| `*.hook.missing-script` | the quoted part of `"$VAR/dir"/x.sh`, read as the whole path; `"$VAR"/x.sh` was not checked at all | shell quoting; the Claude page's own skill example uses the second form |
+| `claude.hook.unknown-event` | Qwen events in `.qwen/skills` frontmatter (now the Qwen profile) | "`hooks:` is read for project, user, and bundled Skills." |
+| `factory.hook.missing-script` | a path starting with `%FACTORY_PROJECT_DIR%` | "cmd.exe expands `%NAME%`" |
+| `config.unreadable` | comments or a BOM in Factory hook and settings files | "JSONC comments or a UTF-8 byte order mark": "Accepted." |
+| `gemini.mcp.no-launch` | an entry with only override keys for an extension's server | "you can still override its settings in your local `settings.json`" |
+| `mcp.literal-env`, `mcp.literal-credential` | `${env:api-key}`, `${command:...}`, and `${amp:id-token}` in an Amp server | Cursor, VS Code and Amp MCP pages |
+| `agent-skills.skill.name-does-not-match-directory` | Kilo skills | "the `name` field does not need to match the folder" |
+| `skill.description-budget`, `skill.duplicate-description` | Claude skills with `disable-model-invocation: true` | "Description not in context, full skill loads when invoked" |
+
+Switched-off config no longer gets runtime findings: `disableAllHooks` (Claude,
+Copilot CLI, Qwen), Qwen `enabled: false` and names in `hooks.disabled`, Factory
+`hooksDisabled`, MCP servers with `disabled: true` (Devin, Antigravity, Factory,
+OpenCode V2) or `enabled: false` (Codex, Zed, Goose, OpenCode V1), and Gemini and Qwen
+`mcp.excluded` / `mcp.allowed`. Secret checks on those MCP entries still run, and
+`budget.mcp` does not count them. `qwen.hook.missing-script` now resolves `$QWEN_PROJECT_DIR`.
+
+Severity and label changes: `agent-skills.skill.description-too-long` is a
+warning for Junie, and `windsurf.rule.missing-trigger` is a
+`vendor-recommendation`.
+
+Known gaps, not checked: literal OAuth client secrets, Claude skill names that do
+not load ([skills.md](skills.md)), `.claude/AGENTS.md`, Roo `skills-{mode}`
+directories, a Qwen prompt hook without `prompt`, a Qwen `args` that is not a
+list of strings, Factory `args` outside a plugin, and Factory droid `tools`
+values that fail validation. Still checked although switched off: Qwen hooks that
+`hooks.disabled` lists by `hookKey`, and MCP servers that another file or
+`gemini mcp disable` switches off.
 
 ## Result
 
@@ -65,8 +112,9 @@ hook checks (`windsurf.hook.unknown-event`, `windsurf.hook.missing-script`,
 and the `.windsurf/skills` surface ([windsurf-skills.md](windsurf-skills.md)),
 bringing the registry to 102. They are not in the tables below. At merge time
 both source pages were re-read: the 12 snake_case events match the page, and
-"At least one of `command` or `powershell` must be specified" is quoted
-verbatim. Their content hashes are in `scripts/spec-hashes.json`.
+"At least one of `command` or `powershell` must be specified" was quoted
+verbatim. As of 2026-12-26 that contract has no live source; see
+[windsurf-hooks.md](windsurf-hooks.md). Their content hashes are in `scripts/spec-hashes.json`.
 
 **Added in plan 039:** `mcp.literal-credential` (security; headers / auth
 literals) and Copilot CLI inline settings discovery (existing
@@ -113,27 +161,27 @@ Source: https://code.claude.com/docs/en/hooks
 
 | id | sev | provenance | verdict | note |
 |----|-----|------------|---------|------|
-| `claude.hook.unknown-event` | error | spec-required | holds | 34 names in the event table; matches `KNOWN_HOOK_EVENTS` exactly |
-| `claude.hook.missing-script` | error | internal-consistency | holds | new `args` exec form already walked; `${CLAUDE_PLUGIN_DATA}` is skipped, not guessed |
+| `claude.hook.unknown-event` | error | spec-required | holds | 35 names in the event table (`Interrupt` added 2026-12-26); matches `KNOWN_HOOK_EVENTS` exactly |
+| `claude.hook.missing-script` | error | internal-consistency | holds | new `args` exec form already walked; `${CLAUDE_PLUGIN_DATA}` is skipped, not guessed; no finding when `disableAllHooks` is `true` (2026-12-26) |
 | `claude.hook.invalid-group` | error | internal-consistency | holds | every official example nests `{ matcher, hooks }` |
 | `claude.hook.command-without-command` | error | spec-required | holds | "`command` — yes" |
 | `claude.hook.http-without-url` | error | spec-required | holds | "`url` — yes" |
 | `claude.hook.mcp-tool-without-server-or-tool` | error | spec-required | holds | "`server` — yes", "`tool` — yes" |
 | `claude.hook.unknown-handler-type` | error | spec-required | holds | "`type` — yes — `command`, `http`, `mcp_tool`, `prompt`, or `agent`" |
 | `claude.hook.prompt-without-prompt` | error | spec-required | holds | "`prompt` — yes" for prompt and agent |
-| `claude.hook.incompatible-handler` | error | spec-required | holds | three tiers (13 all-five, 18 command/http/mcp_tool, `SessionStart`+`Setup` command/mcp_tool) match verbatim |
+| `claude.hook.incompatible-handler` | error | spec-required | holds | five groups (2026-12-26): 12 events take all five types; `PermissionRequest` all but `agent`; 20 take command/http/mcp_tool, `Interrupt` included; `SessionStart` command/mcp_tool; `Setup` command only |
 
 ### Native VS Code hooks — [vscode-hooks.md](vscode-hooks.md)
 
-Source: https://code.visualstudio.com/docs/agent-customization/hooks
+Sources: https://code.visualstudio.com/docs/agents/reference/hooks-reference · https://code.visualstudio.com/docs/agent-customization/hooks
 
 | id | sev | provenance | verdict | note |
 |----|-----|------------|---------|------|
-| `vscode.hook.unknown-event` | error | spec-required | holds | "VS Code supports eight hook events" — same eight |
+| `vscode.hook.unknown-event` | error | spec-required | holds | the same eight PascalCase events, plus their Copilot aliases: "Local accepts PascalCase and Copilot event aliases in hook files" (2026-12-26). Agent frontmatter also accepts Copilot events |
 | `vscode.hook.missing-script` | error | internal-consistency | holds | OS overrides still selected by host platform |
 | `vscode.hook.invalid-group` | error | internal-consistency | holds | |
-| `vscode.hook.command-without-command` | error | spec-required | holds | "Each hook entry must specify `type: "command"` and a command" |
-| `vscode.hook.unknown-handler-type` | error | spec-required | holds | same line |
+| `vscode.hook.command-without-command` | error | spec-required | holds | "Use an explicit `type: "command"` and at least one command property in this format"; `bash` / `powershell` count as fallbacks |
+| `vscode.hook.unknown-handler-type` | error | spec-required | holds | same line; an entry without `type` is a command hook, and agent frontmatter also accepts `http` (2026-12-26) |
 
 ### Copilot CLI hooks — [copilot-hooks.md](copilot-hooks.md)
 
@@ -142,7 +190,7 @@ Source: https://docs.github.com/en/copilot/reference/hooks-reference
 | id | sev | provenance | verdict | note |
 |----|-----|------------|---------|------|
 | `copilot.hook.unknown-event` | error / warning | spec-required | **corrected** | 14 camelCase names hold; PascalCase `SessionEnd`, `PostToolUseFailure`, `ErrorOccurred`, `PermissionRequest` are documented and were rejected. An undocumented PascalCase twin of a documented camelCase event (e.g. `Notification`) is a warning naming the documented spelling (heuristic, audit 2026-11-13) |
-| `copilot.hook.missing-script` | error | internal-consistency | holds | now also path-checks `exec` |
+| `copilot.hook.missing-script` | error | internal-consistency | holds | also path-checks `exec`; no finding when `disableAllHooks` is `true` in that `version: 1` file or in the deciding Copilot `settings.json` (2026-12-26) |
 | `copilot.hook.command-without-command` | error | spec-required | **corrected** | "one of `bash`, `powershell`, or `command`, unless `exec` is specified" — `exec` was not accepted |
 | `copilot.hook.http-without-url` | error | spec-required | holds | "`url` — Yes" |
 | `copilot.hook.prompt-without-prompt` | error | spec-required | holds | "`prompt` — Yes" |
@@ -160,11 +208,11 @@ Source: https://commandcode.ai/docs/hooks · https://commandcode.ai/docs/setting
 | `commandcode.hook.invalid-group` | error | spec-required | holds | "`hooks` — Required — array"; "`matcher` — Optional — string" |
 | `commandcode.hook.command-without-command` | error | spec-required | holds | "`command` — Required when `type: "command"` — string" |
 | `commandcode.hook.unknown-handler-type` | error | spec-required | holds | "`type` — Required — Supports command adapter only" |
-| `commandcode.hook.timeout-out-of-bounds` | error | spec-required | holds | settings page: "optional `timeout` (in seconds, 0–600)" |
+| `commandcode.hook.timeout-out-of-bounds` | error | spec-required | holds | settings page: `timeout` is 0–600 seconds |
 
 ### Grok Build hooks — [grok-hooks.md](grok-hooks.md)
 
-Source: https://docs.x.ai/build/features/hooks
+Source: https://docs.grok.com/build/features/hooks (moved from https://docs.x.ai/build/features/hooks, 2026-12-26)
 
 | id | sev | provenance | verdict | note |
 |----|-----|------------|---------|------|
@@ -177,30 +225,30 @@ Source: https://docs.x.ai/build/features/hooks
 
 ### Skills — [skills.md](skills.md), [agent-skills.md](agent-skills.md), [grok-skills.md](grok-skills.md)
 
-Sources: https://code.claude.com/docs/en/skills · https://agentskills.io/specification · skills-ref validator · https://docs.x.ai/build/features/skills-plugins-marketplaces
+Sources: https://code.claude.com/docs/en/skills · https://agentskills.io/specification · skills-ref validator · https://docs.grok.com/build/features/skills-plugins-marketplaces (moved from https://docs.x.ai/build/features/skills-plugins-marketplaces, 2026-12-26)
 
 | id | sev | provenance | verdict | note |
 |----|-----|------------|---------|------|
 | `skill.missing-skill-md` | warning | internal-consistency | holds | "A skill is a directory containing, at minimum, a `SKILL.md` file" |
-| `claude.skill.missing-frontmatter` | warning | spec-required | holds | |
-| `claude.skill.missing-description` | info | vendor-recommendation | holds | "`description` — Recommended … If omitted, uses the first paragraph" |
+| `claude.skill.missing-frontmatter` | warning | spec-required | holds | the skill still loads: "it treats the whole file, `---` markers included, as skill content"; the reason text is about the lost `description` (2026-12-26) |
+| `claude.skill.missing-description` | info | vendor-recommendation | holds | "If omitted, uses the first non-empty line of the markdown content" |
 | `agent-skills.skill.missing-frontmatter` | error | spec-required | holds | "must contain YAML frontmatter" |
 | `agent-skills.skill.missing-name` | error | spec-required | holds | "`name` — Yes" |
 | `agent-skills.skill.missing-description` | error | spec-required | holds | "`description` — Yes … Non-empty" |
 | `agent-skills.skill.invalid-name` | error | spec-required | **corrected** | "unicode lowercase alphanumeric"; validator uses `isalnum()` + lowercase; ASCII regex rejected `résumé-builder` |
-| `agent-skills.skill.name-does-not-match-directory` | error | spec-required | holds | "Must match the parent directory name" |
+| `agent-skills.skill.name-does-not-match-directory` | error | spec-required | holds | "Must match the parent directory name"; not applied to Junie, Qwen, Factory or Kilo (Kilo since 2026-12-26) |
 | `agent-skills.skill.name-too-long` | error | spec-required | holds | "Must be 1-64 characters" |
-| `agent-skills.skill.description-too-long` | error | spec-required | holds | "Must be 1-1024 characters" |
+| `agent-skills.skill.description-too-long` | error / warning | spec-required | holds | "Must be 1-1024 characters"; warning for Junie, "Descriptions longer than 1,024 characters are truncated." (2026-12-26) |
 | `agent-skills.skill.invalid-compatibility` | error | spec-required | holds | "Must be 1-500 characters if provided" |
 | `agent-skills.skill.invalid-metadata` | error | spec-required | holds | "A map from string keys to string values" |
 | `agent-skills.skill.invalid-allowed-tools` | error | spec-required | holds | "A space-separated string" (Agent Skills profile only; Claude and Grok accept lists) |
 | `agent-skills.skill.body-too-large` | info | vendor-recommendation | holds | "Keep your main `SKILL.md` under 500 lines" |
 | `grok.skill.missing-frontmatter` | error | spec-required | holds | "`SKILL.md` starts with YAML frontmatter"; name/description optional |
 | `skill.broken-reference` | warning | internal-consistency | holds | "use relative paths from the skill root" |
-| `skill.duplicate-description` | info | heuristic | holds | labelled heuristic; no spec claim |
+| `skill.duplicate-description` | info | heuristic | holds | labelled heuristic; no spec claim; Claude skills with `disable-model-invocation: true` are left out (2026-12-26) |
 | `skill.locked-not-installed` | warning | internal-consistency | holds | lockfile vs disk |
 | `skill.not-in-lock` | info | heuristic | holds | installer policy |
-| `skill.description-budget` | info | vendor-recommendation | holds | "1% of the model's context window"; "capped at 1,536 characters" |
+| `skill.description-budget` | info | vendor-recommendation | holds | "1% of the model's context window"; "capped at 1,536 characters"; Claude skills with `disable-model-invocation: true` are left out (2026-12-26) |
 | `skill.no-lockfile` | info | heuristic | holds | opt-in only |
 
 ### Agents — [agents.md](agents.md), [claude-subagents.md](claude-subagents.md), [commandcode-agents.md](commandcode-agents.md)
@@ -225,16 +273,16 @@ Sources: https://code.claude.com/docs/en/sub-agents · https://commandcode.ai/do
 | `claude.mcp.no-launch` | error | spec-required | code.claude.com/docs/en/mcp | holds | |
 | `claude.mcp.url-without-type` | error | spec-required | same | holds | quote verbatim on the page |
 | `claude.mcp.reserved-name` | error | spec-required | same | holds | `workspace`, `claude-in-chrome`, `computer-use`, `Claude Preview`, `Claude Browser` |
-| `mcp.command-missing` | error | internal-consistency | all | holds | |
+| `mcp.command-missing` | error | internal-consistency | all | holds | skipped for a server its own file switches off (2026-12-26) |
 | `security.hardcoded-secret` | error | security | all | holds | token shapes; value never echoed |
-| `mcp.literal-env` | warning | security | all | **corrected** | Gemini documents `%VAR_NAME%` (Windows) as interpolation; it was reported as a literal |
-| `vscode.mcp.no-launch` | error | spec-required | code.visualstudio.com/…/mcp-servers | holds | `servers` wrapper; `command` or `url` |
-| `cursor.mcp.no-launch` | error | spec-required | cursor.com/docs/context/mcp | holds | `command` or `url`; no url-without-type rule |
-| `antigravity.mcp.no-launch` | error | spec-required | antigravity.google/docs/mcp | holds | "you must define the `serverUrl` field. Legacy fields like `url` or `httpUrl` are not supported" |
-| `codex.mcp.no-launch` | error | spec-required | developers.openai.com/codex/mcp | holds | "`command` (required)" / "`url` (required)" |
-| `gemini.mcp.no-launch` | error | spec-required | gemini-cli docs/tools/mcp-server.md | holds | "Required (one of the following): `command`, `url`, `httpUrl`" |
+| `mcp.literal-env` | warning | security | all | **corrected** | Gemini documents `%VAR_NAME%` (Windows) as interpolation; it was reported as a literal. `${env:api-key}` and `${command:...}` count as references since 2026-12-26 |
+| `vscode.mcp.no-launch` | error | spec-required | code.visualstudio.com/…/mcp-configuration | holds | `servers` wrapper; `command` or `url` |
+| `cursor.mcp.no-launch` | error | spec-required | docs.grok.com/build/agents-window/mcp (moved from cursor.com/docs/context/mcp) | holds | `command` or `url`; no url-without-type rule |
+| `antigravity.mcp.no-launch` | error | spec-required | antigravity.google/docs/mcp | holds | `command` or `serverUrl`; "You can also use `url`"; `httpUrl` is not a launch field; skipped for `disabled: true` (2026-12-26) |
+| `codex.mcp.no-launch` | error | spec-required | learn.chatgpt.com/docs/extend/mcp | holds | "`command` (required)" / "`url` (required)"; skipped for `enabled = false` (2026-12-26) |
+| `gemini.mcp.no-launch` | error | spec-required | gemini-cli docs/tools/mcp-server.md | holds | "Required (one of the following)": `command`, `url`, `httpUrl`; an entry with only override keys is an extension override and is not reported, nor is a server in `mcp.excluded` or missing from a set `mcp.allowed` (2026-12-26) |
 | `gemini.mcp.underscore-alias` | warning | vendor-recommendation | same | holds | "Do not use underscores (`_`) in your MCP server names" |
-| `opencode.mcp.no-launch` | error | spec-required | opencode.ai/v2/docs/mcp-servers | holds | fallback only |
+| `opencode.mcp.no-launch` | error | spec-required | opencode.ai/docs/mcp-servers/ (moved from opencode.ai/v2/docs/mcp-servers) | holds | fallback only; every `opencode.mcp.*` finding is skipped for V2 `disabled: true` and V1 `enabled: false` (2026-12-26) |
 | `opencode.mcp.missing-type` | error | spec-required | same | holds | "must be `"local"`" / "must be `"remote"`" |
 | `opencode.mcp.local-without-command` | error | spec-required | same | holds | "`command` — Yes" |
 | `opencode.mcp.remote-without-url` | error | spec-required | same | holds | |
@@ -246,8 +294,8 @@ Sources: https://code.claude.com/docs/en/sub-agents · https://commandcode.ai/do
 | `commandcode.mcp.invalid-transport` | error | spec-required | same + code.claude.com/docs/en/mcp | **corrected** | Claude's `streamable-http` alias on shared `.mcp.json`, and `sse` ("OAuth works with HTTP and SSE transport servers") on Command Code files, were reported as invalid |
 | `commandcode.mcp.http-without-url` | error | spec-required | same | holds | schema tab: `transport: "http"` + `url` |
 | `commandcode.mcp.stdio-without-command` | error | spec-required | same | holds | |
-| `grok.mcp.no-launch` | error | spec-required | docs.x.ai/build/features/mcp-servers | holds | `command` or `url`; no `type` |
-| `windsurf.mcp.no-launch` | error | spec-required | docs.windsurf.com/windsurf/cascade/mcp | holds | "requires a `serverUrl` or `url` field" |
+| `grok.mcp.no-launch` | error | spec-required | docs.grok.com/build/features/mcp-servers (moved from docs.x.ai) | holds | `command` or `url`; no `type` |
+| `windsurf.mcp.no-launch` | error | spec-required | docs.devin.ai/windsurf/plugins/cascade/mcp (moved from docs.windsurf.com/windsurf/cascade/mcp) | holds | "requires a `serverUrl` or `url` field" |
 
 ### Budgets and rule files — [thresholds.md](thresholds.md), [cursor-rules.md](cursor-rules.md), [windsurf-rules.md](windsurf-rules.md), [codex-agents-md.md](codex-agents-md.md)
 
@@ -256,7 +304,7 @@ Sources: https://code.claude.com/docs/en/sub-agents · https://commandcode.ai/do
 | `budget.agents-md` | info | heuristic | agents.md | holds | page has no size rule; stays labelled heuristic |
 | `budget.claude-md` | info | vendor-recommendation | code.claude.com/docs/en/memory | holds | "Size: target under 200 lines per CLAUDE.md file" |
 | `budget.agents` | info | heuristic | secondary | holds | labelled heuristic |
-| `budget.mcp` | info | heuristic | secondary | holds | labelled heuristic |
+| `budget.mcp` | info | heuristic | secondary | holds | labelled heuristic; switched-off servers are not counted, shadowed ones are (2026-12-26) |
 | `harness.boosters` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | more than 5 all-caps IMPORTANT/MUST/CRITICAL/NEVER/ALWAYS/MANDATORY per file, fences skipped |
 | `harness.reasoning-scaffold` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | think step by step / out loud, `<thinking>` / `<brainstorm>` |
 | `harness.verification-ritual` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | double-check, re-verify, verify after every/each |
@@ -264,10 +312,10 @@ Sources: https://code.claude.com/docs/en/sub-agents · https://commandcode.ai/do
 | `harness.low-max-turns` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | Claude agent `maxTurns` from 1 to 19 |
 | `harness.dead-reference` | info | heuristic | Anthropic, Unhobbling agent harnesses (2026-12-08) | holds | backticked relative path with a slash and an extension, missing from the file's directory and every ancestor |
 | `codex.budget.instructions` | info | vendor-recommendation | learn.chatgpt.com/…/agents-md | holds | "stops adding files once the combined size reaches … `project_doc_max_bytes` (32 KiB by default)" |
-| `cursor.rule.too-large` | info | vendor-recommendation | cursor.com/docs/rules | holds | "Keep rules under 500 lines" |
-| `windsurf.rule.too-large` | info | vendor-recommendation | docs.windsurf.com/…/memories | holds | "Workspace rule files are limited to 12,000 characters each" |
-| `windsurf.rule.global-too-large` | info | vendor-recommendation | same | holds | "The global rules file is limited to 6,000 characters" |
-| `windsurf.rule.missing-trigger` | info | spec-required | same | holds; info because the page does not say what a missing trigger does (audit 2026-11-13) | "Each workspace rule declares an activation mode in its frontmatter via the `trigger` field" |
+| `cursor.rule.too-large` | info | vendor-recommendation | docs.grok.com/build/agents-window/rules (moved from cursor.com/docs/rules) | holds | "Keep rules under 500 lines" |
+| `windsurf.rule.too-large` | info | vendor-recommendation | docs.devin.ai/windsurf/plugins/cascade/memories (moved from docs.windsurf.com/…/memories) | holds | "Rules files are limited to 12000 characters each" |
+| `windsurf.rule.global-too-large` | — | — | same | removed after this audit | the 6,000-character limit is no longer on any page read |
+| `windsurf.rule.missing-trigger` | info | vendor-recommendation | docs.devin.ai/desktop/devin-local/customizations (moved from docs.windsurf.com/…/memories) | holds; was `spec-required` until 2026-12-26 | "Each file can declare when it applies with `trigger` frontmatter": optional, so the finding only asks to state the mode |
 
 ## Corrections
 

@@ -1,12 +1,16 @@
 # Codex custom agents
 
 **Source:** https://learn.chatgpt.com/docs/agent-configuration/subagents
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-26 (required fields and paths unchanged)
 **Depends on it:** `codex.agent.missing-field`
 
 Quoted:
 
-> Every standalone custom agent file must define: name, description, developer_instructions
+> Every standalone custom agent file must define:
+>
+> - `name`
+> - `description`
+> - `developer_instructions`
 
 ## Files
 

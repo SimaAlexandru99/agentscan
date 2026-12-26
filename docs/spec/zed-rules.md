@@ -3,16 +3,16 @@
 **Source:** https://zed.dev/docs/ai/instructions
 **Also:** https://github.com/zed-industries/zed/blob/main/docs/src/ai/instructions.md (read 2026-11-14)
 **Replaces:** https://zed.dev/docs/ai/rules (now HTTP 404; its content moved to Instructions and Skills)
-**Read:** 2026-11-14
-**Depends on it:** (new)
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** none (no Zed-specific rule)
 
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
-| Personal (Linux, macOS) | `~/.config/zed/AGENTS.md` | yes (planned) |
-| Personal (Windows) | `%APPDATA%\Zed\AGENTS.md` | yes (planned, Windows only) |
-| Project | first match of the list below, at the worktree root | yes (planned) |
+| Personal (Linux, macOS) | `~/.config/zed/AGENTS.md` | no |
+| Personal (Windows) | `%APPDATA%\Zed\AGENTS.md` | no |
+| Project | first match of the list below, at the worktree root | only files other captures cover (`AGENTS.md`, `CLAUDE.md` and so on), attributed to those tools; the first-match order is not modelled |
 
 ## Personal instructions
 

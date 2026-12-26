@@ -1,7 +1,7 @@
 # Command Code custom slash commands
 
 **Source:** https://commandcode.ai/docs/reference/slash-commands
-**Read:** 2026-08-31
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-08-31
 **Depends on it:** inventory of `.commandcode/commands` and
 `~/.commandcode/commands`. No spec-required field checks.
 

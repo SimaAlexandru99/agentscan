@@ -95,6 +95,8 @@ function countFinding(args: {
  */
 export function runBudgets(facts: Facts, options: Thresholds): Finding[] {
   const claudeAgents = facts.agents.filter((agent) => agent.sourceProvider === "claude").length;
+  // Shadowed servers still count; a switched-off one is what the advice below asks for.
+  const mcpServers = facts.mcp.filter((server) => server.switchedOff !== true).length;
   return [
     ...policyLengthFinding({
       ruleId: "budget.agents-md",
@@ -129,10 +131,10 @@ export function runBudgets(facts: Facts, options: Thresholds): Finding[] {
     }),
     ...countFinding({
       ruleId: "budget.mcp",
-      count: facts.mcp.length,
+      count: mcpServers,
       limit: options.mcp,
       countLabel: "mcp",
-      message: `MCP surface above sweet spot (${facts.mcp.length} > ${options.mcp})`,
+      message: `MCP surface above sweet spot (${mcpServers} > ${options.mcp})`,
       reason:
         "Heuristic proxy, not a published requirement. Tool-count research is about definitions in context, not server entries on disk, and this scanner cannot count live tools without opening a network connection. Treat the server count as a hint. See docs/spec/thresholds.md.",
       suggest:

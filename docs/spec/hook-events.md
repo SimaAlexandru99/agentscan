@@ -1,16 +1,14 @@
 # Hook events
 
 **Source:** https://code.claude.com/docs/en/hooks
-**Read:** 2026-12-02 — Confirmed the command, HTTP, MCP tool, prompt and agent handler types.
-to `command` only; command fields `args`, `async`, `asyncRewake`, `shell`,
-`onFailure` and common `if` re-read). Earlier: 2026-11-14, 2026-09-03.
+**Read:** 2026-12-26 (`Interrupt` added; handler types, required fields and command fields unchanged)
 **Depends on it:** `claude.hook.unknown-event`, `claude.hook.unknown-handler-type`,
 `claude.hook.command-without-command`, `claude.hook.http-without-url`,
 `claude.hook.mcp-tool-without-server-or-tool`, `claude.hook.prompt-without-prompt`,
 `claude.hook.incompatible-handler`
 (`src/facts/hook-schema.ts`, `src/discover/hooks.ts`, `src/checks/hooks.ts`)
 
-## The complete set — 34 names
+## The complete set — 35 names
 
 ```
 SessionStart          Setup                 UserPromptSubmit
@@ -25,10 +23,11 @@ CwdChanged            DirectoryAdded        FileChanged
 WorktreeCreate        WorktreeRemove        PreCompact
 PostCompact           Elicitation           ElicitationResult
 SessionEnd            PreModelSwitch        PostModelSwitch
+Interrupt
 ```
 
 Cadence, per the docs: once per session (`SessionStart`, `SessionEnd`), once per
-turn (`UserPromptSubmit`, `Stop`, `StopFailure`, `PostToolBatch`), and per tool
+turn (`UserPromptSubmit`, `Stop`, `StopFailure`, `Interrupt`), and per tool
 call inside the agentic loop (`PreToolUse`, `PostToolUse`). The rest fire on
 specific conditions — config changes, compaction, subagents, MCP interactions.
 
@@ -69,6 +68,11 @@ command that runs while a skill or a command such as /security-review loads.
 [...] Requires Claude Code v2.1.332 or later." Its matcher is the tool that runs
 the command: `Bash` or `PowerShell`.
 
+`Interrupt` (quoted, 2026-12-26): "Runs when an interrupt ends Claude's turn in
+the main conversation, such as when you press Esc. [...] Requires Claude Code
+v2.1.335 or later." The scanner accepts it with `command`, `http` and `mcp_tool`
+handlers; `prompt` and `agent` are `claude.hook.incompatible-handler`.
+
 Quoted HTTP field: when `type` is `"http"`, `url` is required
 (`claude.hook.http-without-url`).
 
@@ -78,12 +82,12 @@ Quoted MCP tool fields: `server` and `tool` are required. Do not accept
 Quoted prompt and agent fields: `prompt` is required.
 
 Official examples nest matcher groups: `{ "matcher": "...", "hooks": [ ... ] }`.
-The 2026-08-31 page does not document a flat handler array. Flat arrays are
+The page does not document a flat handler array. Flat arrays are
 `claude.hook.invalid-group`.
 
 ## Event / handler compatibility
 
-Quoted:
+The event names below are bullet lists on the page. Quoted (2026-12-26):
 
 > Events that support all five hook types (`command`, `http`, `mcp_tool`,
 > `prompt`, and `agent`): PermissionDenied, PostToolBatch,
@@ -91,19 +95,19 @@ Quoted:
 > TaskCompleted, TaskCreated, TeammateIdle, UserPromptExpansion,
 > UserPromptSubmit.
 
-> `PermissionRequest` supports `command`, `http`, `mcp_tool`, and `prompt` hooks
-> but not `agent` hooks. If you configure an agent hook on this event, Claude
+> `PermissionRequest` supports `command`, `http`, `mcp_tool`, and `prompt` hooks.
+> If you configure an agent hook on this event, Claude
 > Code skips it and the permission flow proceeds unchanged.
 
 > Events that support `command`, `http`, and `mcp_tool` hooks but not `prompt`
 > or `agent`: ConfigChange, CwdChanged, DirectoryAdded, Elicitation,
-> ElicitationResult, FileChanged, InstructionsLoaded, MessageDisplay,
+> ElicitationResult, FileChanged, InstructionsLoaded, Interrupt, MessageDisplay,
 > Notification, PostCompact, PostModelSwitch, PreCompact, PreModelSwitch,
 > PreSkillShellCommand, SessionEnd, StopFailure, SubagentStart, WorktreeCreate,
 > WorktreeRemove.
 
-> Setup supports only command hooks. SessionStart supports only command and
-> mcp_tool hooks.
+> `Setup` and `SessionStart` support fewer hook types: `Setup`: only `command`
+> hooks. `SessionStart`: only `command` and `mcp_tool` hooks.
 
 Until 2026-11-14 the page put `Setup` with `SessionStart` (`command` and
 `mcp_tool`). An `mcp_tool` hook on `Setup` is now `claude.hook.incompatible-handler`.
@@ -120,16 +124,19 @@ projects. It reported `PostToolBatch` — a documented event — as a dead hook 
 
 - **`TaskCreate`** — appears on the page as "`TaskCreated` | When a task is being
   created via `TaskCreate`". It is a tool name; the event is `TaskCreated`.
-  Recorded in `scripts/spec-drift.ts` so it is not re-adjudicated.
+  Recorded in `scripts/hook-event-candidates.ts` so it is not re-adjudicated.
 - **`TaskUpdate`** — mentioned as the tool that can trigger `TaskCompleted`.
-  Not an event. Recorded in `scripts/spec-drift.ts`.
+  Not an event. Recorded in `scripts/hook-event-candidates.ts`.
+- **`Bash`**, **`Esc`** — a tool name and a key name that sit alone in the first
+  cell of a table row, where one-word events such as `Interrupt` also sit.
+  Recorded in the same file.
 
 ## Staleness risk: HIGH
 
 This is the single most likely thing here to go out of date, and the failure
 mode is a false error on a working hook. Upstream adds events without notice.
 
-- Escape hatch for users: `ignoreRules: ["hook.unknown-event"]`
+- Escape hatch for users: `ignoreRules: ["claude.hook.unknown-event"]`
 - Correct response to a report of a false positive: re-read the source above and
   update the set, not tell the user to ignore the rule.
 - `bun run spec:check` diffs this set against the live page. Run it at release

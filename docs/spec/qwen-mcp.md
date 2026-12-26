@@ -3,8 +3,8 @@
 **Source:** https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/
 **Also:** https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/mcp.md
 **Also:** https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/ (the `mcpServers` table)
-**Read:** 2026-11-14
-**Depends on it:** (new) — proposed `qwen.mcp.*` rules; reuse of the Gemini launch and env parsers is listed under "Gemini comparison"
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** `qwen.mcp.no-launch`; reuse of the Gemini launch and env parsers is listed under "Gemini comparison"
 
 ## Project file
 
@@ -30,7 +30,10 @@ Global allow and deny lists live in a separate top-level `mcp` object:
 > `mcp.excluded`: deny-list of MCP server names
 
 Both support `*` and `?` glob patterns. `mcp.excluded` wins when a name matches
-both.
+both, and an entry without a glob character is "matched exactly". A server in
+`mcp.excluded`, or missing from a set `mcp.allowed`, gets no `qwen.mcp.no-launch`
+or `mcp.command-missing`. Secret checks still run on it. Only the lists in the same
+file are applied; user and project layers are not merged.
 
 ## Launch fields
 
@@ -103,11 +106,27 @@ Quoted:
 
 agentscan does not open either token file.
 
+## Project `.mcp.json`
+
+Until 2026-11-14 this capture said the Qwen docs never mention `.mcp.json`. They
+do now. Quoted:
+
+> If a server from the project’s `.mcp.json` or `.qwen/settings.json` is pending approval in the interactive session, use the approval prompt to connect it.
+
+> If you edit the project’s `.mcp.json`, restart Qwen Code in the same project to load the changes.
+
+The page does not give that file's fields, or say which file wins when both
+define a name. agentscan still reads `.mcp.json` as a Claude Code and Command Code
+file and does not attribute it to Qwen.
+
+Quoted: "In an untrusted folder, the session skips MCP connections, including
+servers configured at user scope." The scanner does not simulate trust or approval.
+
 ## Scope of this capture
 
-Not documented here: `.mcp.json` (no mention in the Qwen docs, so do not read
-it), MCP prompts/resources, and the `qwen mcp` CLI output format. Those do not
-affect the launch-field contract.
+Not covered here: MCP prompts/resources, the per-server MCP App limits
+(`appResourceMaxBytes`, `appResourceTimeoutMs`), and the `qwen mcp` CLI output
+format. Those do not affect the launch-field contract.
 
 ## Gemini comparison
 
@@ -135,8 +154,8 @@ Compared with [gemini-mcp.md](gemini-mcp.md) (read 2026-11-14 capture plus the
    a quoted Gemini warning. The Qwen docs contain no such warning. Do not port
    that rule to Qwen without a Qwen source.
 3. **Extra fields.** Qwen documents `discoveryTimeoutMs`, `versionNegotiation`,
-   `oauth`, `description`, and the top-level `mcp.allowed` / `mcp.excluded` lists.
-   None are in the Gemini capture.
+   `oauth`, and `description`. None are in the Gemini capture. Both products have
+   `mcp.allowed` / `mcp.excluded`, but only Qwen documents globs in them.
 4. **Discovery timeouts.** Qwen has per-transport handshake defaults (30 s stdio,
    5 s remote). The Gemini capture records none.
 5. **Default tool-call timeout.** Qwen states 600000 ms. The Gemini capture does
@@ -149,16 +168,16 @@ Compared with [gemini-mcp.md](gemini-mcp.md) (read 2026-11-14 capture plus the
 
 | Scope | Path | Opened by agentscan |
 |-------|------|---------------------|
-| Project | `<project>/.qwen/settings.json` (`mcpServers`, `mcp`) | planned: yes |
-| User | `~/.qwen/settings.json` (`mcpServers`, `mcp`) | planned: yes, under `--global` as with Gemini |
+| Project | `<project>/.qwen/settings.json` (`mcpServers`) | yes |
+| User | `~/.qwen/settings.json` (`mcpServers`) | `--global` only |
 | Token store | `~/.qwen/mcp-oauth-tokens.json`, `~/.qwen/mcp-oauth-tokens-v2.json` | no, never |
-| Not documented | `.mcp.json`, `.qwen/mcp.json` | no |
+| Project | `.mcp.json` | yes, but not attributed to Qwen; see above |
+| Not documented | `.qwen/mcp.json` | no |
 
 ## Unverified
 
-- Whether `mcpServers` entries in a project `.qwen/settings.json` need approval
-  before they run. The MCP page describes `trust` only. The hooks page describes
-  an approval gate for project hooks, which is a different mechanism.
+- Which entry wins when `.mcp.json` and `.qwen/settings.json` define the same
+  server name, and whether `.mcp.json` takes `httpUrl` or `type`.
 - Whether `~/.qwen/settings.json` is read by `qwen` only, or by the `qwen mcp`
   CLI too. The docs say the CLI "writes to user scope by default", which is
   consistent with that file.

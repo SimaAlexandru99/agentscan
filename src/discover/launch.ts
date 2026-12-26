@@ -1,7 +1,9 @@
 import { userHome } from "../home";
+import { existsSync } from "node:fs";
 import { basename, isAbsolute, join, posix, win32 } from "node:path";
 import { COMMANDCODE_PROJECT_DIR } from "../facts/commandcode";
 import { GEMINI_PROJECT_DIR } from "../facts/gemini";
+import { QWEN_PROJECT_DIR } from "../facts/qwen";
 import { isFile, isRecord } from "./fs";
 
 import type { OsPlatform } from "../facts/types";
@@ -58,28 +60,32 @@ const INLINE_CODE_FLAGS = /^-(?:e|p|c)$/;
 /** Anything that makes a command a shell program rather than one argv. */
 export const SHELL_METACHARS = /[|;&`]|\$\(/;
 const CLAUDE_PROJECT_DIR = /^\$(?:CLAUDE_PROJECT_DIR\b|\{CLAUDE_PROJECT_DIR\})/;
-const PROJECT_DIRS = [CLAUDE_PROJECT_DIR, COMMANDCODE_PROJECT_DIR, GEMINI_PROJECT_DIR];
+const PROJECT_DIRS = [CLAUDE_PROJECT_DIR, COMMANDCODE_PROJECT_DIR, GEMINI_PROJECT_DIR, QWEN_PROJECT_DIR];
+/** cmd.exe `%NAME%`: a runtime value, never a relative path segment. */
+const CMD_VARIABLE = /^%[A-Za-z_][A-Za-z0-9_]*%/;
 const PLUGIN_ROOT = /^\$(?:CLAUDE_PLUGIN_ROOT\b|\{CLAUDE_PLUGIN_ROOT\})/;
 const SCRIPT_EXT = /\.(?:js|mjs|cjs|ts|tsx|jsx|py|sh|bash|zsh|rb|pl|php|ps1|cmd|bat)$/i;
 const OS_KEYS = ["windows", "linux", "osx"] as const;
 
-function unquote(token: string): string {
-  return (token.startsWith('"') && token.endsWith('"')) ||
-    (token.startsWith("'") && token.endsWith("'"))
-    ? token.slice(1, -1)
-    : token;
-}
+/** A second variable or a glob: which file it names is only known when the command runs. */
+const RUNTIME_PATH = /\$[A-Za-z_{]|[*?]/;
+const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
 
+/**
+ * Shell words: `"$VAR/dir"/rest` is one word, whichever part of it is quoted.
+ * An unquoted `<` or `>` ends a word, and leading `NAME=value` words are dropped.
+ */
 function tokenize(command: string): string[] | undefined {
   const trimmed = command.trim();
   if (trimmed.length === 0 || SHELL_METACHARS.test(trimmed)) {
     return undefined;
   }
-  const tokens = trimmed.match(/"[^"]*"|'[^']*'|\S+/g);
-  if (tokens === null || tokens.length === 0) {
+  const tokens = trimmed.match(/(?:"[^"]*"|'[^']*'|\\ |[^\s<>])+|[<>]+/g) ?? [];
+  const start = tokens.findIndex((token) => !ASSIGNMENT.test(token));
+  if (start === -1) {
     return undefined;
   }
-  return tokens.map(unquote);
+  return tokens.slice(start).map((token) => token.replace(/"([^"]*)"|'([^']*)'|\\( )/g, "$1$2$3"));
 }
 
 function interpreterName(executable: string): string {
@@ -108,7 +114,7 @@ export function isProjectDirPlaceholder(value: string): boolean {
 
 function afterPlaceholder(re: RegExp, value: string): string | undefined {
   const match = re.exec(value);
-  return match === null ? undefined : value.slice(match[0].length).replace(/^\//, "");
+  return match === null ? undefined : value.slice(match[0].length);
 }
 
 /**
@@ -119,7 +125,14 @@ export type ScriptBases = {
   project: string;
   plugin?: string;
   own?: string;
+  /** Documented working directory of the hook, when it is not `project`: bare paths resolve only there. */
+  runDir?: string;
 };
+
+/** Under `--global-only` the project does not exist, so its variable has no value to check. */
+function hasNoProject(script: string, bases: ScriptBases): boolean {
+  return isProjectDirPlaceholder(script) && !existsSync(bases.project);
+}
 
 function scriptLocations(script: string, bases: ScriptBases, cwdAbs?: string): string[] {
   if (script.startsWith("~/")) {
@@ -128,13 +141,13 @@ function scriptLocations(script: string, bases: ScriptBases, cwdAbs?: string): s
   for (const re of PROJECT_DIRS) {
     const rel = afterPlaceholder(re, script);
     if (rel !== undefined) {
-      return [join(bases.project, rel)];
+      return [join(bases.project + rel)];
     }
   }
   if (bases.plugin !== undefined) {
     const rel = afterPlaceholder(PLUGIN_ROOT, script);
     if (rel !== undefined) {
-      return [join(bases.plugin, rel)];
+      return [join(bases.plugin + rel)];
     }
   }
   if (isAbsolute(script)) {
@@ -173,7 +186,7 @@ export function checkLaunchScript(
 ): ScriptCheck | undefined {
   const cwd = resolveLaunchCwd(launch.cwd, bases.project, hostPlatform);
   const script = scriptCandidateFromLaunch(launch, bases);
-  if (script === undefined || skipLaunchExistenceCheck(launch, cwd, script, hostPlatform)) {
+  if (script === undefined || hasNoProject(script, bases) || skipLaunchExistenceCheck(launch, cwd, script, hostPlatform)) {
     return undefined;
   }
   const cwdAbs = cwd.status === "ok" ? cwd.abs : undefined;
@@ -186,16 +199,19 @@ export function checkCommandScript(
   hostPlatform: NodeJS.Platform = process.platform,
 ): ScriptCheck | undefined {
   const script = hookScriptPath(command, bases);
-  if (script === undefined || pathSkipsExistenceCheck(script, hostPlatform)) {
+  if (script === undefined || hasNoProject(script, bases) || pathSkipsExistenceCheck(script, hostPlatform)) {
     return undefined;
   }
-  return { scriptPath: script, exists: scriptLocations(script, bases).some(isFile) };
+  return { scriptPath: script, exists: scriptLocations(script, bases, bases.runDir).some(isFile) };
 }
 
 function expandPlaceholder(
   candidate: string,
   bases: { plugin?: string },
 ): string | undefined {
+  if (CMD_VARIABLE.test(candidate) || RUNTIME_PATH.test(candidate.slice(1))) {
+    return undefined;
+  }
   if (!candidate.startsWith("$")) {
     return candidate;
   }

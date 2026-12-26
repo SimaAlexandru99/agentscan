@@ -8,7 +8,7 @@ import {
   type McpLaunchKind,
   type McpSchemaProfile,
 } from "../facts/provider";
-import { INTERPOLATED, QWEN_INTERPOLATED } from "../facts/text";
+import { AMP_HEADER_INTERPOLATED, INTERPOLATED, QWEN_INTERPOLATED } from "../facts/text";
 import type { McpFact } from "../facts/types";
 import {
   CLAUDE_MCP_TRANSPORTS,
@@ -262,6 +262,73 @@ export function commandcodeMcpDefect(
   return undefined;
 }
 
+/** Pages that document `disabled: true` as "not started". See docs/spec/{devin,antigravity,factory}-mcp.md. */
+const DISABLED_FLAG_PROFILES: ReadonlySet<McpSchemaProfile> = new Set(["devin-json", "antigravity-json", "factory-json"]);
+
+/** Pages that document `enabled: false` instead. See docs/spec/{codex,zed,goose}-mcp.md. OpenCode's switch depends on its schema. */
+const ENABLED_FLAG_PROFILES: ReadonlySet<McpSchemaProfile> = new Set(["codex-toml", "zed-json", "goose-yaml"]);
+
+const SWITCHED_OFF = { effective: false, switchedOff: true } as const;
+
+/** Tool lists, `env`, and the scalars, which the page says a local value replaces. `headers` has no quoted merge rule. */
+const GEMINI_OVERRIDE_KEYS = new Set([
+  "excludeTools",
+  "includeTools",
+  "env",
+  "timeout",
+  "trust",
+  "cwd",
+  "authProviderType",
+  "targetAudience",
+  "targetServiceAccount",
+]);
+
+/** Only override keys: settings merged into a server that an extension provides. See docs/spec/gemini-mcp.md. */
+function isExtensionOverride(entry: Record<string, unknown>): boolean {
+  const keys = Object.keys(entry);
+  return keys.length > 0 && keys.every((key) => GEMINI_OVERRIDE_KEYS.has(key));
+}
+
+/** `*` is any sequence and `?` one character. Quadratic at worst, never exponential. */
+function globMatches(pattern: string, text: string): boolean {
+  let p = 0;
+  let t = 0;
+  let star = -1;
+  let starText = 0;
+  while (t < text.length) {
+    if (pattern[p] === "*") {
+      star = p++;
+      starText = t;
+    } else if (p < pattern.length && (pattern[p] === "?" || pattern[p] === text[t])) {
+      p += 1;
+      t += 1;
+    } else if (star !== -1) {
+      p = star + 1;
+      t = ++starText;
+    } else {
+      return false;
+    }
+  }
+  while (pattern[p] === "*") {
+    p += 1;
+  }
+  return p === pattern.length;
+}
+
+/**
+ * Gemini and Qwen connect neither a server in `mcp.excluded` nor one missing
+ * from a set `mcp.allowed`. Only Qwen's lists take globs. See docs/spec/{gemini,qwen}-mcp.md.
+ */
+function notConnected(doc: Record<string, unknown>, profile: McpSchemaProfile, name: string): boolean {
+  if ((profile !== "gemini-json" && profile !== "qwen-json") || !isRecord(doc.mcp)) {
+    return false;
+  }
+  const lists = (entries: unknown[]): boolean =>
+    entries.some((entry) => entry === name || (profile === "qwen-json" && typeof entry === "string" && globMatches(entry, name)));
+  const { allowed, excluded } = doc.mcp;
+  return (Array.isArray(excluded) && lists(excluded)) || (Array.isArray(allowed) && !lists(allowed));
+}
+
 function parseMcpServers(
   raw: unknown,
   filePath: string,
@@ -288,6 +355,8 @@ function parseMcpServers(
     let hasServerUrl = false;
     let hasHttpUrl = false;
     let extensionProvided = false;
+    let extensionOverride = false;
+    let switchedOff = notConnected(obj, profile, name);
     let commandPathObject = false;
     let transport: string | undefined;
     let transportField: McpFact["transportField"];
@@ -303,6 +372,10 @@ function parseMcpServers(
         typeof entry.serverUrl === "string" && entry.serverUrl.length > 0;
       hasHttpUrl = typeof entry.httpUrl === "string" && entry.httpUrl.length > 0;
       commandPathObject = isRecord(entry.command) && typeof entry.command.path === "string";
+      extensionOverride = profile === "gemini-json" && isExtensionOverride(entry);
+      switchedOff ||=
+        (DISABLED_FLAG_PROFILES.has(profile) && entry.disabled === true) ||
+        (ENABLED_FLAG_PROFILES.has(profile) && entry.enabled === false);
       extensionProvided = entry.command === undefined && entry.url === undefined && isRecord(entry.settings);
       const declared = transportFromEntry(entry);
       transport = declared.transport;
@@ -312,7 +385,10 @@ function parseMcpServers(
       }
       const interpolated = profile === "qwen-json" ? QWEN_INTERPOLATED : INTERPOLATED;
       literalEnvKeys = literalEnvKeysFrom(entry, interpolated);
-      literalCredentialFields = literalCredentialFieldsFrom(entry, interpolated);
+      literalCredentialFields = literalCredentialFieldsFrom(
+        entry,
+        profile === "amp-json" ? AMP_HEADER_INTERPOLATED : interpolated,
+      );
     }
     const launchKind: McpLaunchKind =
       profile === "continue-yaml" && uses !== undefined
@@ -345,6 +421,8 @@ function parseMcpServers(
         ...(hasServerUrl ? { hasServerUrl: true } : {}),
         ...(hasHttpUrl ? { hasHttpUrl: true } : {}),
         ...(extensionProvided ? { extensionProvided: true } : {}),
+        ...(extensionOverride ? { extensionOverride: true } : {}),
+        ...(switchedOff ? SWITCHED_OFF : {}),
         ...(commandPathObject ? { commandPathObject: true } : {}),
         ...(variant.command === undefined ? {} : { command: variant.command }),
         ...(variant.commandExists === undefined ? {} : { commandExists: variant.commandExists }),
@@ -833,7 +911,9 @@ function annotateOpenCode(
       isRecord(raw)
         ? (raw as Record<string, unknown>)
         : {};
-    return { ...fact, ...classifyOpenCodeEntry(entry, schema) };
+    // V2: "Use `disabled`, not an `enabled` field". V1 has only `enabled`.
+    const switchedOff = schema === "v2" ? entry.disabled === true : entry.enabled === false;
+    return { ...fact, ...classifyOpenCodeEntry(entry, schema), ...(switchedOff ? SWITCHED_OFF : {}) };
   });
 }
 
@@ -1072,9 +1152,10 @@ export function discoverNestedContinueMcp(root: string, io: ScanIO): McpFact[] {
 /**
  * Goose user `config.yaml` `extensions:` map. Only called under `--global`.
  * `stdio` is `cmd`/`args`/`envs`, `streamable_http` is `uri`/`headers`.
- * `enabled: false`, `builtin`, `platform`, unknown types, and entries without
- * `cmd`/`uri` (required-ness is unverified) are skipped. `sse` is kept with no
- * launch field: "SSE is not supported". See docs/spec/goose-mcp.md.
+ * `builtin`, `platform`, unknown types, and entries without `cmd`/`uri`
+ * (required-ness is unverified) are skipped. `enabled: false` gets secret
+ * checks only. An enabled `sse` is kept with no launch field: "SSE is not
+ * supported". See docs/spec/goose-mcp.md.
  */
 export function discoverGooseUserMcp(root: string, io: ScanIO): McpFact[] {
   const appData = windowsAppData();
@@ -1096,14 +1177,14 @@ export function discoverGooseUserMcp(root: string, io: ScanIO): McpFact[] {
   }
   const servers: Record<string, unknown> = {};
   for (const [id, ext] of Object.entries(raw.extensions)) {
-    if (!isRecord(ext) || ext.enabled === false) {
+    if (!isRecord(ext)) {
       continue;
     }
     if (ext.type === "stdio" && typeof ext.cmd === "string" && ext.cmd.length > 0) {
-      servers[id] = { command: ext.cmd, args: ext.args, env: ext.envs };
+      servers[id] = { command: ext.cmd, args: ext.args, env: ext.envs, enabled: ext.enabled };
     } else if (ext.type === "streamable_http" && typeof ext.uri === "string" && ext.uri.length > 0) {
-      servers[id] = { url: ext.uri, headers: ext.headers, ...(ext.envs !== undefined ? { env: ext.envs } : {}) };
-    } else if (ext.type === "sse") {
+      servers[id] = { url: ext.uri, headers: ext.headers, enabled: ext.enabled, ...(ext.envs !== undefined ? { env: ext.envs } : {}) };
+    } else if (ext.type === "sse" && ext.enabled !== false) {
       servers[id] = {};
     }
   }

@@ -128,7 +128,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "AGENTS.md",
     surface: "instructions",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-26",
     url: "https://agents.md/",
   },
   {
@@ -179,8 +179,8 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "codex",
     surface: "mcp",
-    lastVerified: "2026-12-01",
-    url: "https://developers.openai.com/codex/config-advanced",
+    lastVerified: "2026-12-26",
+    url: "https://learn.chatgpt.com/docs/config-file/config-advanced",
   },
   {
     provider: "codex",
@@ -190,13 +190,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "vscode",
     surface: "instructions",
-    lastVerified: "2026-12-02",
+    lastVerified: "2026-12-26",
     url: "https://code.visualstudio.com/docs/agent-customization/custom-instructions",
   },
   {
     provider: "vscode",
     surface: "agents",
-    lastVerified: "2026-12-02",
+    lastVerified: "2026-12-26",
     url: "https://code.visualstudio.com/docs/agent-customization/custom-agents",
   },
   {
@@ -217,8 +217,8 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "cursor",
     surface: "skills",
-    lastVerified: "2026-12-01",
-    url: "https://cursor.com/docs/skills",
+    lastVerified: "2026-12-26",
+    url: "https://docs.grok.com/build/agents-window/skills",
   },
   {
     provider: "cursor",
@@ -258,13 +258,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "gemini",
     surface: "hooks",
-    lastVerified: "2026-09-03",
+    lastVerified: "2026-12-26",
     url: "https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md",
   },
   {
     provider: "gemini",
     surface: "hooks",
-    lastVerified: "2026-09-03",
+    lastVerified: "2026-12-26",
     url: "https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/reference.md",
   },
   {
@@ -290,7 +290,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "commandcode",
     surface: "skills",
-    lastVerified: "2026-12-02",
+    lastVerified: "2026-12-26",
     url: "https://commandcode.ai/docs/skills",
   },
   {
@@ -301,7 +301,7 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "commandcode",
     surface: "instructions",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-26",
     url: "https://commandcode.ai/docs/memory",
   },
   {
@@ -327,14 +327,14 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "grok",
     surface: "rules",
-    lastVerified: "2026-12-01",
-    url: "https://docs.x.ai/build/features/project-rules",
+    lastVerified: "2026-12-26",
+    url: "https://docs.grok.com/build/features/project-rules",
   },
   {
     provider: "grok",
     surface: "agents",
-    lastVerified: "2026-12-01",
-    url: "https://docs.x.ai/build/features/subagents",
+    lastVerified: "2026-12-26",
+    url: "https://docs.grok.com/build/features/subagents",
   },
   { provider: "windsurf", surface: "rules", ...SPEC_PAGES.windsurfCascadeRules },
   {
@@ -345,8 +345,8 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "windsurf",
     surface: "instructions",
-    lastVerified: "2026-12-02",
-    url: "https://docs.windsurf.com/windsurf/cascade/agents-md",
+    lastVerified: "2026-12-26",
+    url: "https://docs.devin.ai/desktop/devin-local/customizations",
   },
   {
     provider: "windsurf",
@@ -371,8 +371,8 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "windsurf",
     surface: "skills",
-    lastVerified: "2026-12-02",
-    url: "https://docs.devin.ai/desktop/cascade/skills",
+    lastVerified: "2026-12-26",
+    url: "https://docs.devin.ai/desktop/devin-local/customizations",
   },
   {
     provider: "vscode",
@@ -387,26 +387,20 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "gemini",
     surface: "hooks",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-12-26",
     url: "https://geminicli.com/docs/hooks/reference/",
   },
   {
     provider: "gemini",
     surface: "mcp",
-    lastVerified: "2026-09-07",
+    lastVerified: "2026-12-26",
     url: "https://geminicli.com/docs/tools/mcp-server/",
-  },
-  {
-    provider: "opencode",
-    surface: "mcp",
-    lastVerified: "2026-12-01",
-    url: "https://opencode.ai/docs/mcp-servers/",
   },
   {
     provider: "cursor",
     surface: "hooks",
-    lastVerified: "2026-12-01",
-    url: "https://cursor.com/docs/reference/third-party-hooks",
+    lastVerified: "2026-12-26",
+    url: "https://docs.grok.com/build/agents-window/reference/third-party-hooks",
   },
   {
     provider: "kiro",
@@ -421,31 +415,31 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "kiro",
     surface: "skills",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-26",
     url: "https://kiro.dev/docs/skills/",
   },
   {
     provider: "cline",
     surface: "skills",
-    lastVerified: "2026-11-14",
+    lastVerified: "2026-12-26",
     url: "https://docs.cline.bot/customization/skills",
   },
   {
     provider: "roo",
     surface: "skills",
-    lastVerified: "2026-09-07",
-    url: "https://docs.roocode.com/features/skills",
+    lastVerified: "2026-12-26",
+    url: "https://roocodeinc.github.io/Roo-Code/features/skills/",
   },
   {
     provider: "kilo",
     surface: "skills",
-    lastVerified: "2026-11-14",
+    lastVerified: "2026-12-26",
     url: "https://kilo.ai/docs/customize/skills",
   },
   {
     provider: "junie",
     surface: "skills",
-    lastVerified: "2026-12-02",
+    lastVerified: "2026-12-26",
     url: "https://junie.jetbrains.com/docs/agent-skills.html",
   },
   {
@@ -473,13 +467,13 @@ export const SPEC_SURFACES: SpecSurface[] = [
   {
     provider: "qwen",
     surface: "skills",
-    lastVerified: "2026-11-14",
+    lastVerified: "2026-12-26",
     url: "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/",
   },
   { provider: "factory", surface: "hooks", ...SPEC_PAGES.factoryHooks },
   { provider: "factory", surface: "mcp", ...SPEC_PAGES.factoryMcp },
   { provider: "factory", surface: "agents", ...SPEC_PAGES.factoryAgents },
-  { provider: "factory", surface: "skills", lastVerified: "2026-11-14", url: "https://docs.factory.com/harness/skills" },
+  { provider: "factory", surface: "skills", lastVerified: "2026-12-26", url: "https://docs.factory.com/harness/skills" },
   { provider: "goose", surface: "mcp", ...SPEC_PAGES.gooseMcp },
 ];
 

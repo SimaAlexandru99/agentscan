@@ -40,6 +40,8 @@ export type SkillFact = {
   nameKind?: YamlScalarKind;
   descriptionKind?: YamlScalarKind;
   whenToUse?: string;
+  /** Claude `disable-model-invocation: true`: the description never enters context. See docs/spec/skills.md. */
+  hiddenFromModel?: boolean;
   /** First non-empty body line after frontmatter, used when Claude omits description. */
   firstNonEmptyLine?: string;
   bodyLines?: number;
@@ -103,6 +105,8 @@ export type McpFact = {
   hasUrl: boolean;
   hasServerUrl?: boolean;
   hasHttpUrl?: boolean;
+  /** Gemini: only override keys, so the launch fields come from an installed extension. See docs/spec/gemini-mcp.md. */
+  extensionOverride?: boolean;
   /** Zed: no command or url but `settings`; the server comes from an installed extension (zed.dev/docs/ai/mcp, "As Extensions"). */
   extensionProvided?: boolean;
   /** `command` given as an object with a string `path` (Zed's `{path, args, env}` form, unverified in zed-mcp.md). */
@@ -129,9 +133,12 @@ export type McpFact = {
   /**
    * Layer precedence: Command Code ranks settings / user mcp.json / project
    * `.mcp.json` (nested `.mcp.json` is Claude's file, unranked); Grok ranks
-   * walked `.grok/config.toml` files and the user file. `false` is shadowed.
+   * walked `.grok/config.toml` files and the user file. `false` is shadowed,
+   * or switched off (then `switchedOff` is set too).
    */
   effective?: boolean;
+  /** Its own tool is told not to connect it (`disabled`, `enabled: false`, an allow or deny list). */
+  switchedOff?: true;
   /**
    * Claude `~/.claude.json` layer. Top-level `mcpServers` is user scope;
    * `projects.<path>.mcpServers` is local scope for one project.
@@ -143,6 +150,8 @@ export type McpFact = {
 export type HookFact = {
   path: string;
   event: string;
+  /** Qwen handler `name`, which `hooks.disabled` can list. */
+  name?: string;
   /** The tool matcher of the hook's group (or flat entry), when it is a string. */
   matcher?: string;
   command?: string;
@@ -167,6 +176,7 @@ export type HookFact = {
   scriptPath?: string;
   scriptExists?: boolean;
   commandcodeSettingsLayer?: "local" | "project" | "user";
+  /** `false`: shadowed by a higher layer, or switched off by its tool's own setting. */
   effective?: boolean;
 };
 

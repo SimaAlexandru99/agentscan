@@ -1,7 +1,7 @@
 # Kiro skills
 
 **Source:** https://kiro.dev/docs/skills/
-**Read:** 2026-12-01 (`.agents/skills` locations added). Earlier: 2026-11-14
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01 (`.agents/skills` locations added), 2026-11-14
 **Depends on it:** `agent-skills.skill.*` on `.kiro/skills`
 
 Quoted (2026-11-14): Kiro supports the Agent Skills open standard.

@@ -214,12 +214,11 @@ describe("Kiro hook profile is not Claude", () => {
   });
 });
 
-describe("Cline/Roo/Kilo Agent Skills", () => {
+describe("Cline/Roo Agent Skills", () => {
   for (const [label, rel] of [
     ["Cline", ".cline/skills"],
     ["Cline", ".clinerules/skills"],
     ["Roo", ".roo/skills"],
-    ["Kilo", ".kilo/skills"],
   ] as const) {
     test(`${label} matching name is clean; mismatch errors`, () => {
       const root = mkPinnedProject(`agentscan-${label.toLowerCase()}-skill-`, label.toLowerCase());

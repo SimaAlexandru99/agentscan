@@ -1,15 +1,15 @@
 # Claude Desktop extensions (MCPB manifest.json)
 
 **Source:** https://raw.githubusercontent.com/anthropics/mcpb/main/MANIFEST.md
-**Read:** 2026-11-14
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-11-14
 **Depends on it:** `claude-desktop.extension.missing-field`
 
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
-| Extension package | `manifest.json` at the package root | planned |
-| Installed extension | `Claude Extensions/<id>/manifest.json` | unverified, see below; not opened |
+| Extension package | `manifest.json` at the package root | no, only installed copies |
+| Installed extension | `Claude Extensions/<id>/manifest.json` | `--global` only; the location is not in the vendor docs, see below |
 
 The spec's example layout puts `manifest.json` at the root of the package,
 beside `server/`:

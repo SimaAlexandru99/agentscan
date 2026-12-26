@@ -37,12 +37,14 @@ import {
   resolveSkillLocation,
   winningSkillsExtraDirs,
 } from "./commandcode";
-import { discoverCursorHooksFile, discoverCursorUserMcp } from "./cursor";
+import { discoverCursorHooksFile, discoverCursorProjectHooks, discoverCursorUserMcp } from "./cursor";
 import { discoverDevinProject, discoverDevinUser } from "./devin";
-import { discoverFactoryProject, discoverFactoryUser } from "./factory";
+import { applyFactoryHooksDisabled, discoverFactoryProject, discoverFactoryUser } from "./factory";
 import { discoverKiroHooksDir } from "./kiro";
 import { applyGrokMcpPrecedence, discoverGrokUserMcp } from "./grok";
 import {
+  applyDisableAllHooks,
+  applyQwenDisabledHooks,
   discoverClaudeUserHooks,
   discoverCopilotSettingsHooks,
   discoverCopilotUserHooks,
@@ -88,7 +90,7 @@ import {
   discoverNestedClaudeSkills,
   discoverSkillsInDir,
 } from "./skills";
-import { newScanIO, type ScanIO } from "./fs";
+import { isFile, newScanIO, type ScanIO } from "./fs";
 import { ancestorDirsInclusive, type ScanContext } from "./scan-context";
 import { discoverZedProjectMcp, discoverZedUserMcp } from "./zed";
 import { discoverAmpProjectMcp, discoverAmpUserMcp } from "./amp";
@@ -255,11 +257,11 @@ const SOURCES: Source[] = [
   },
   {
     id: "cursor",
-    project: (dir, { io }) => ({
-      hooks: discoverCursorHooksFile(join(dir, ".cursor", "hooks.json"), dir, io),
+    project: (dir, { root, io }) => ({
+      hooks: discoverCursorProjectHooks(dir, root, io),
     }),
     user: ({ root, io }) => ({
-      hooks: discoverCursorHooksFile(join(providerHome("cursor"), "hooks.json"), root, io),
+      hooks: discoverCursorHooksFile(join(providerHome("cursor"), "hooks.json"), root, io, providerHome("cursor")),
       mcp: discoverCursorUserMcp(root, io),
     }),
   },
@@ -460,7 +462,8 @@ export function discoverAgentSurface(
     merge(source.nested?.(scan, rules));
   }
   const pluginRoots = findPluginRoots(scanBoundary, io);
-  addHooks(discoverPluginHooks(scanBoundary, io, pluginRoots));
+  const pluginHooks = discoverPluginHooks(scanBoundary, io, pluginRoots);
+  addHooks(pluginHooks);
   const pluginSurfaces = discoverPluginSurfaces(
     scanBoundary,
     io,
@@ -501,6 +504,22 @@ export function discoverAgentSurface(
     agentsSkillsRoots,
     includeGlobal,
   });
+  // By origin, not by path: the scan root can be a plugin and still have its own settings hooks.
+  // Its `skills/` is the plugin's too, although the default skill paths read it first.
+  const pluginSkillDirs = pluginRoots.map((dir) => resolve(dir, "skills"));
+  if (isFile(join(scanBoundary, ".claude-plugin", "plugin.json"))) {
+    pluginSkillDirs.push(resolve(scanBoundary, "skills"));
+  }
+  const fromPlugins = new Set([
+    ...pluginHooks,
+    ...skills
+      .filter((skill) => pluginSkillDirs.some((dir) => isInside(resolve(skill.path), dir)))
+      .flatMap((skill) => skill.frontmatterHooks ?? []),
+    ...[...pluginSurfaces.skills, ...pluginSurfaces.agents, ...pluginSurfaces.commands].flatMap((s) => s.frontmatterHooks ?? []),
+  ]);
+  applyDisableAllHooks(allHooks.filter((hook) => !fromPlugins.has(hook)), dirs, includeGlobal, io);
+  applyQwenDisabledHooks(allHooks, includeGlobal, io);
+  applyFactoryHooksDisabled(allHooks, dirs, includeGlobal, io);
 
   const codex = readCodexProjectConfig(dirs, config.mcpPaths, io);
   const codexProjectRoot = resolveCodexProjectRoot(startDir, scanBoundary, codex.projectRootMarkers);

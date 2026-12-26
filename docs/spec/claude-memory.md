@@ -1,7 +1,7 @@
 # Claude Code memory — CLAUDE.md and `.claude/rules/`
 
 **Source:** https://code.claude.com/docs/en/memory
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-26 (load-order wording changed; `AGENTS.md` fallback recorded)
 **Depends on it:** `budget.claude-md`, walk-up `CLAUDE.md` discovery, `.claude/rules/` inventory, `--global` user memory
 
 ## Project locations
@@ -19,10 +19,25 @@ Quoted:
 Quoted:
 
 > Claude Code loads `CLAUDE.md` and `CLAUDE.local.md` from your current working
-> directory and every directory above it.
+> directory and the directories above it.
+
+> Claude Code skips the filesystem root when it checks parent directories.
 
 > All discovered files are concatenated into context rather than overriding
 > each other.
+
+## When Claude reads `AGENTS.md`
+
+Quoted (2026-12-26; Claude Code v2.1.277 or later):
+
+> By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your
+> working directory or above it.
+
+A `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` there counts. When none
+does, Claude reads "every `AGENTS.md` and `.claude/AGENTS.md` in your working
+directory and the directories above it". agentscan inventories `AGENTS.md` on its
+own row ([agents-md.md](agents-md.md)), does not model this fallback, and does
+not read `.claude/AGENTS.md`.
 
 ## Size
 
@@ -45,10 +60,10 @@ No numeric line budget is stated for individual rule files. Do not apply
 
 ## User memory (`--global`)
 
-Quoted (read 2026-09-03):
+Quoted:
 
-> User instructions | `~/.claude/CLAUDE.md` | Personal preferences for all
-> projects
+> User instructions | `~/.claude/CLAUDE.md`, or `CLAUDE.md` in the directory you
+> set as `CLAUDE_CONFIG_DIR` | Personal preferences for all projects
 
 > Personal rules in `~/.claude/rules/` apply to every project on your
 > machine.

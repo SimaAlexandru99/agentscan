@@ -1,7 +1,7 @@
 # Factory Droid custom droids (subagents)
 
 **Source:** https://docs.factory.com/harness/subagents (same text at https://docs.factory.com/cli/configuration/custom-droids)
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01, 2026-11-14
 **Depends on it:** `factory.droid.*`
 
 Quoted:
@@ -18,7 +18,7 @@ Frontmatter (table): `name` (Required; "Lowercase letters, digits, `-`, `_` (`^[
 
 > The body after the frontmatter is the system prompt and cannot be empty.
 
-Tool policy rules enforced at load: `TodoWrite` and `Skill` always included; `ExitSpecMode` and `GenerateDroid` cannot be enabled by a custom droid (validation error); `tools: all` is rejected.
+Tool policy rules enforced at load: `TodoWrite` and `Skill` always included; `ExitSpecMode` and `GenerateDroid` cannot be enabled by a custom droid (validation error); `tools: all` is rejected. agentscan checks none of these three.
 
 Tool categories: `read-only`, `edit` (`Create`, `Edit`, `ApplyPatch`), `execute` (`Execute`), `web` (`WebSearch`, `FetchUrl`), `mcp`. Tool IDs are case-sensitive.
 
@@ -28,7 +28,7 @@ Claude Code agents are not loaded directly. The page says they are converted onl
 
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
 | Project | `.factory/droids/<name>.md` (top level only) | yes |
 | Personal | `~/.factory/droids/<name>.md` (top level only) | `--global` only |

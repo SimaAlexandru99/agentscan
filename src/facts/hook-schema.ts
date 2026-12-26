@@ -25,7 +25,7 @@ export type HookHandlerType = "command" | "http" | "mcp_tool" | "prompt" | "agen
 /** Copilot CLI handler `type` values. See docs/spec/copilot-hooks.md. */
 export const COPILOT_HANDLER_TYPES = new Set(["command", "http", "prompt"]);
 
-/** Source: docs/spec/hook-events.md (read 2026-12-01) */
+/** Source: docs/spec/hook-events.md (read 2026-12-26) */
 export const KNOWN_HOOK_EVENTS = new Set([
   "SessionStart",
   "Setup",
@@ -46,6 +46,7 @@ export const KNOWN_HOOK_EVENTS = new Set([
   "TaskCompleted",
   "Stop",
   "StopFailure",
+  "Interrupt",
   "TeammateIdle",
   "InstructionsLoaded",
   "ConfigChange",
@@ -89,6 +90,16 @@ export const COPILOT_TO_VSCODE_EVENT: Readonly<Record<string, string>> = {
   subagentStop: "SubagentStop",
   agentStop: "Stop",
 };
+
+/**
+ * A `.github/hooks` file without `version`: "Local accepts PascalCase and
+ * Copilot event aliases in hook files". Only aliases with a Local counterpart
+ * are listed. Source: docs/spec/vscode-hooks.md (read 2026-12-26)
+ */
+export const VSCODE_LOCAL_HOOK_EVENTS = new Set([
+  ...VSCODE_HOOK_EVENTS,
+  ...Object.keys(COPILOT_TO_VSCODE_EVENT),
+]);
 
 /** Copilot-only events. Not valid on native VS Code files. */
 export const COPILOT_ONLY_EVENTS = new Set([
@@ -153,6 +164,7 @@ const CLAUDE_COMMAND_HTTP_MCP_EVENTS = new Set([
   "ElicitationResult",
   "FileChanged",
   "InstructionsLoaded",
+  "Interrupt",
   "MessageDisplay",
   "Notification",
   "PostCompact",

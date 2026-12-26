@@ -1,14 +1,12 @@
 # OpenCode MCP (V1 and V2)
 
-**Source:** https://opencode.ai/docs/mcp-servers/ (V2 canonical; `/v2/docs/mcp-servers` 301s here)
+**Source:** https://opencode.ai/docs/mcp-servers/ (V2; moved from
+https://opencode.ai/v2/docs/mcp-servers, 2026-12-26)
 **Also:** https://opencode.ai/v1/docs/mcp-servers/ (V1; moved from `/docs/mcp-servers/`, which now serves V2)
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
-**Re-read:** 2026-09-07
+**Read:** 2026-12-26 (no captured fact changed)
 **Depends on it:** `opencode.mcp.no-launch`, `opencode.mcp.missing-type`,
 `opencode.mcp.local-without-command`, `opencode.mcp.remote-without-url`,
 `opencode.mcp.invalid-launch-for-type`, `opencode.mcp.command-not-array`
-
-Also consulted for V1 shape: https://opencode.ai/v1/docs/mcp-servers/
 
 ## Project files
 
@@ -36,9 +34,16 @@ error. Missing type is `opencode.mcp.missing-type`, not a generic no-launch.
 V1 places named servers directly under `mcp`, with `type: "local"` + `command`
 array, or `type: "remote"` + `url`, and an `enabled` flag (not V2 `disabled`).
 
-Verified 2026-11-14. V1 page: `enabled` — "Enable or disable the MCP server
-on startup." V2 page: "Use disabled, not an enabled field, to keep one
-configured without connecting it." V2 `disabled` defaults to `false`.
+V1 page: `enabled` — "Enable or disable the MCP server on startup." V2 page: "Use
+`disabled`, not an `enabled` field, to keep one configured without connecting
+it". V2 `disabled` defaults to `false`.
+
+A server with V2 `disabled: true` or V1 `enabled: false` gets no launch, type or
+`mcp.command-missing` finding. Secret checks still run on it. Each switch counts
+only in its own schema.
+
+Not checked in V2: `protocol`, `pool`, `codemode`, `timeout`, `mcp.timeout`, and a
+literal `oauth.client_secret`.
 
 Never apply V1 required fields to a V2 `mcp.servers` map.
 

@@ -1,8 +1,8 @@
 # Codex MCP (config.toml)
 
 **Source:** https://learn.chatgpt.com/docs/extend/mcp
-**Also:** https://developers.openai.com/codex/config-advanced
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Also:** https://learn.chatgpt.com/docs/config-file/config-advanced (moved from https://developers.openai.com/codex/config-advanced, 2026-12-26)
+**Read:** 2026-12-26 (launch contract unchanged)
 **Depends on it:** `codex.mcp.no-launch`, `mcp.command-missing`, `security.hardcoded-secret`, `mcp.literal-env`
 
 ## Files
@@ -16,14 +16,14 @@
 | Requirements | admin `requirements.toml` | unread |
 | Credentials | `$CODEX_HOME/auth.json` | never |
 
-Quoted from the MCP page (2026-08-31):
+Quoted from the MCP page:
 
 > Codex stores MCP configuration in `config.toml` alongside other Codex
 > configuration settings. By default this is `~/.codex/config.toml`, but you
 > can also scope MCP servers to a project with `.codex/config.toml` (trusted
 > projects only).
 
-Quoted from config-advanced (2026-08-31):
+Quoted from config-advanced:
 
 > Codex stores its local state under `CODEX_HOME` (defaults to `~/.codex`).
 >
@@ -58,13 +58,15 @@ STDIO: `command` (required), optional `args`, `env`, `env_vars`, `cwd`.
 Streamable HTTP: `url` (required). No `type` field is required. Official
 examples set `url` alone.
 
-Quoted (still on the page 2026-09-03):
+Quoted:
 
 > Configure each MCP server with a `[mcp_servers.<server-name>]` table
 > in the configuration file.
 
-> STDIO servers — `command` (required) … Streamable HTTP servers —
-> `url` (required).
+> - `command` (required): The command that starts the server.
+> - `url` (required): The server address.
+
+(the first line under "STDIO servers" and under "Streamable HTTP servers")
 
 Applying Claude's `url`-without-`type` rule to Codex is a false positive.
 
@@ -76,6 +78,16 @@ fields, not a new launch requirement: `experimental_environment` (named
 `output_token_limit`, `mcp_optional_startup_grace_ms`, and a longer
 OAuth CIMD/DCR section. None of those change `codex.mcp.no-launch`.
 Plugin-provided MCP (manifest / `.mcp.json` `clientId`) stays unread.
+
+Quoted (2026-12-26), `enabled`: "Set `false` to disable a server
+without deleting it." A server with `enabled = false` gets no launch or
+`mcp.command-missing` finding. Secret checks still run on it.
+
+Not checked: a literal OAuth client secret. Quoted (2026-12-26): "Codex saves
+the secret as `mcp_servers.example.oauth.client_secret` in `config.toml`. Keep
+that file private and out of version control." `mcp.literal-credential` reads
+only `headers`, `http_headers` and `auth`, so such a value is reported only when
+it has a known token shape.
 
 Other keys in `config.toml` are not MCP servers and must be ignored.
 User-file `project_doc_max_bytes` / fallbacks / markers are not applied

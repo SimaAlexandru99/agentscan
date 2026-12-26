@@ -118,6 +118,9 @@ export function readCapped(
   return { text: buf.subarray(0, cap).toString("utf8"), byteLength: buf.length, truncated };
 }
 
+/** Droid accepts "JSONC comments or a UTF-8 byte order mark" here; `.factory/mcp.json` is a different page. See docs/spec/factory-hooks.md. */
+const FACTORY_HOOK_FILE = /(?:^|\/)\.factory\/(?:hooks|hooks\/hooks|settings(?:\.local)?)\.json$/;
+
 type ConfigFormat = "json" | "jsonc" | "toml" | "yaml";
 
 function configFormat(path: string): ConfigFormat {
@@ -127,7 +130,7 @@ function configFormat(path: string): ConfigFormat {
   if (/\.jsonc$/i.test(normalized)) return "jsonc";
   // Same path table as profile detection, so MCP and hooks agree on
   // `.gemini/settings.json`. See docs/spec/{vscode,opencode,gemini}-mcp.md.
-  return mcpFileIsJsonc(normalized) ? "jsonc" : "json";
+  return mcpFileIsJsonc(normalized) || FACTORY_HOOK_FILE.test(normalized) ? "jsonc" : "json";
 }
 
 /**
@@ -211,7 +214,7 @@ function parseConfigFile(path: string, errors: ConfigErrorFact[]): unknown | und
       case "json":
         return JSON.parse(text) as unknown;
       case "jsonc":
-        return parseJsonc(text);
+        return parseJsonc(text.replace(/^\uFEFF/, ""));
       case "toml":
         return parseToml(text);
       case "yaml":

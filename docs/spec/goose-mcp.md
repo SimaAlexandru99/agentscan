@@ -2,7 +2,7 @@
 
 **Source:** https://goose-docs.ai/docs/guides/config-files/
 **Also:** https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/using-extensions.md (Config Entry, Remote extensions with a pre-registered OAuth client)
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01, 2026-11-14
 **Depends on it:** `goose.mcp.no-launch`
 
 Goose calls MCP servers "extensions". They live under the top-level
@@ -45,6 +45,10 @@ Quoted type list:
 > Supported extension types are builtin, platform, stdio, and streamable_http. SSE is not supported; migrate old SSE configurations to streamable_http.
 
 So `type: sse` is not a valid value. Do not accept it as a launch type.
+
+An `enabled: false` extension gets no `goose.mcp.no-launch` or
+`mcp.command-missing`. Secret checks still run on its `stdio` and
+`streamable_http` fields.
 
 ## Launch fields by type
 

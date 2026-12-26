@@ -1,7 +1,7 @@
 # Command Code hooks
 
 **Source:** https://commandcode.ai/docs/hooks
-**Read:** 2026-12-02 — Confirmed the four hook events and nested matcher and handler format.
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-02
 **Depends on it:** `commandcode.hook.unknown-event`, `commandcode.hook.invalid-group`, `commandcode.hook.command-without-command`, `commandcode.hook.unknown-handler-type`, `commandcode.hook.timeout-out-of-bounds`, `commandcode.hook.missing-script`
 
 Also consulted: https://commandcode.ai/docs/settings (settings.local.json is a
@@ -20,7 +20,7 @@ Project-local `.commandcode/settings.local.json` is a settings.json-family
 file (settings page) and is read as a hook source. User settings only under
 `--global`.
 
-Do not apply Claude's 31-event list or Claude handler types (`http`,
+Do not apply Claude's event list or Claude handler types (`http`,
 `mcp_tool`, `prompt`, `agent`) to these files.
 
 ## Four events only

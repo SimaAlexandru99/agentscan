@@ -1,7 +1,7 @@
 # MCP configuration
 
 **Source:** https://code.claude.com/docs/en/mcp
-**Read:** 2026-12-02 — Confirmed HTTP, SSE, stdio and WebSocket launch examples.
+**Read:** 2026-12-26 (transports, reserved names and scope order unchanged; `sdk` entries and local-scope wording changed)
 **Depends on it:** `claude.mcp.no-launch`, `claude.mcp.url-without-type`, `claude.mcp.reserved-name`, `mcp.hardcoded-secret`, `mcp.literal-env`, `mcp.literal-credential`, `mcp.command-missing`
 
 ## Shared path `.mcp.json`
@@ -15,8 +15,8 @@ Claude-only and still requires `type` for a remote `url`.
 
 ## Top-level key
 
-`mcpServers`. The docs use it 12 times; the string `"servers"` (the VS Code
-spelling) appears zero times in the Claude Code MCP reference.
+`mcpServers`. The string `"servers"` (the VS Code spelling) does not appear in
+the Claude Code MCP reference.
 
 ```json
 {
@@ -45,6 +45,22 @@ Windsurf's remote example puts `API_KEY` under `headers`; Grok interpolates
 `${VAR}` and `{{session_id}}` in `headers`. Field paths are reported; values
 are never echoed. Token-shaped literals still fire `security.hardcoded-secret`
 first.
+
+Two more forms count as references since 2026-12-26: a hyphenated
+`${env:api-key}` ([cursor-mcp.md](cursor-mcp.md)) and `${command:...}`
+([vscode-mcp.md](vscode-mcp.md)). `${amp:id-token}` counts only in an Amp server
+([amp-mcp.md](amp-mcp.md)).
+
+OAuth client secrets are deliberately unchecked: Codex
+`oauth.client_secret`, Devin `oauthClientSecret` and Antigravity
+`oauth.clientSecret` are caught only when the value has a known token shape.
+
+Launch, command and other runtime checks skip a server its tool does not
+connect: `disabled: true` in Devin and Antigravity files, and Gemini
+`mcp.excluded` / `mcp.allowed`. Secret and literal checks still run on it.
+`budget.mcp` still counts it. The same switch is not read in Codex
+(`enabled = false`), OpenCode V2 and Factory (`disabled: true`) files, so a
+switched-off server there can still be reported.
 
 ## Transports
 
@@ -76,15 +92,19 @@ that source is used; fields are not merged across scopes." Order: local,
 project, user, plugin-provided, claude.ai connectors. agentscan does not yet
 shadow lower-scope same-name MCP entries, so a broken user-scope copy of a
 server that a local entry overrides can still be reported. Follow-up, not acted
-on here. The page also notes desktop-app connectors registered as in-process
-`type: "sdk"` servers; those never appear in a config file agentscan reads.
+on here.
 
-Quoted (read 2026-09-03):
+Quoted (2026-12-26): "Only an SDK host application, such as an Agent SDK
+application or the desktop app, can register an in-process `"type": "sdk"`
+server. Claude Code skips a `"type": "sdk"` entry in `.mcp.json`,
+`~/.claude.json`, or settings". An `sdk` entry in `.mcp.json` is reported as
+`commandcode.mcp.invalid-transport`; there is no Claude-specific message.
+
+Quoted:
 
 > Local scope is the default. A local-scoped server loads only in the
 > project where you added it and stays private to you. Claude Code stores
-> it in `~/.claude.json` under that project's path, so the same server
-> won't appear in your other projects.
+> it in `~/.claude.json` under that project's path.
 
 > Your configuration directory, `~/.claude` unless you set
 > `CLAUDE_CONFIG_DIR`

@@ -30,8 +30,8 @@ describe("Qwen Code (docs/spec/qwen-*.md)", () => {
     expect(ids).toContain("qwen.hook.unknown-handler-type:hook:Stop:agent");
     expect(ids).toContain("qwen.hook.missing-script:hook:Notification:./gone.sh");
     expect(ids.filter((id) => id.startsWith("qwen.hook.unknown-event"))).toEqual(["qwen.hook.unknown-event:hook:BeforeTool"]);
-    // Unresolved `$QWEN_PROJECT_DIR` is skipped, not reported missing.
-    expect(ids.some((id) => id.includes("missing.sh"))).toBe(false);
+    // `$QWEN_PROJECT_DIR` is the project root, so a script that is not there is reported.
+    expect(ids).toContain("qwen.hook.missing-script:hook:SessionStart:$QWEN_PROJECT_DIR/.qwen/hooks/missing.sh");
     expect(findings.some((f) => f.ruleId.startsWith("gemini.") || f.ruleId === "claude.hook.unknown-event")).toBe(false);
   });
 

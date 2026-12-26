@@ -1,7 +1,7 @@
 # Factory Droid MCP servers
 
 **Source:** https://docs.factory.com/harness/mcp (same text at https://docs.factory.com/cli/configuration/mcp)
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01, 2026-11-14
 **Depends on it:** `factory.mcp.no-launch`
 
 Quoted:
@@ -40,9 +40,11 @@ Expansion syntax is `${NAME}` only, resolved at connect time; `mcp.json` is neve
 
 Other documented facts: `droid mcp add` writes to the user config. Project servers cannot be removed with `droid mcp remove`. Enterprise `mcpPolicy` lives in managed settings, not in `mcp.json`. Droid reloads when an `mcp.json` file changes.
 
+A server with `"disabled": true` gets no `factory.mcp.no-launch` or `mcp.command-missing`. Secret checks still run on it.
+
 ## Files
 
-| Scope | Path | Opened by agentscan: planned |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------------|
 | User | `~/.factory/mcp.json` | `--global` only |
 | Folder | `.factory/mcp.json` in an ancestor directory of the project | yes, on the ancestor walk |

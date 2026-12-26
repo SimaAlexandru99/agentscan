@@ -1,7 +1,7 @@
 # Grok Build subagents
 
-**Source:** https://docs.x.ai/build/features/subagents
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Source:** https://docs.grok.com/build/features/subagents (moved from https://docs.x.ai/build/features/subagents, 2026-12-26)
+**Read:** 2026-12-26 (no captured fact changed). Earlier: 2026-12-01
 **Depends on it:** none — agents stay unread
 
 Quoted:

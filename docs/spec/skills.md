@@ -1,7 +1,7 @@
 # Skills — SKILL.md frontmatter
 
 **Source:** https://code.claude.com/docs/en/skills
-**Read:** 2026-12-02 — Confirmed optional native fields, allowed-tools and the context-proportional listing budget.
+**Read:** 2026-12-26 (fields and listing budget unchanged; hidden skills, command names and refused names added)
 **Depends on it:** `claude.skill.missing-frontmatter`, `claude.skill.missing-description`,
 `skill.description-budget`
 
@@ -19,7 +19,7 @@ templates, example outputs, scripts, reference documentation.
 
 ## Frontmatter fields
 
-Quoted (2026-11-14): all fields are optional. Only `description` is recommended.
+Quoted: "All fields are optional. Only `description` is recommended so Claude knows when to use the skill."
 
 | Field | Required | Notes |
 |-------|----------|-------|
@@ -28,7 +28,18 @@ Quoted (2026-11-14): all fields are optional. Only `description` is recommended.
 | `when_to_use` | No | Appended to `description` in the listing; counts toward the 1,536-character cap. |
 
 `claude.skill.missing-description` fires only when frontmatter has no
-`description` **and** there is no first markdown paragraph.
+`description` **and** there is no non-empty line in the body.
+
+Quoted, on a missing block (2026-12-26):
+
+> Claude Code reads the frontmatter only when the opening `---` is the file's
+> first line. Otherwise it treats the whole file, `---` markers included, as
+> skill content.
+
+So a `SKILL.md` without frontmatter still loads, with the first non-empty line as
+its description. `claude.skill.missing-frontmatter` stays a warning because the
+page still says every skill needs the frontmatter part; its reason is the lost
+`description`, not a load failure.
 
 ## Listing budget (not 16,000 bytes)
 
@@ -43,8 +54,14 @@ Quoted:
 agentscan cannot read the model's context window. The configurable fallback is
 `thresholds.skillListingChars` (default **8000 characters**). Per-entry cap is
 `thresholds.skillListingMaxDescChars` (default **1536**). Listing text is
-`description` (or the first markdown paragraph) plus `when_to_use`.
+`description` (or the first non-empty body line) plus `when_to_use`.
 Do not treat 16000 bytes as the runtime budget.
+
+A skill with `disable-model-invocation: true` is left out of the budget and of
+`skill.duplicate-description`. Quoted, for that row: "Description not in context,
+full skill loads when invoked". The boolean spellings are the documented ones:
+"Boolean fields accept `yes`, `no`, `on`, `off`, `1`, and `0` in any letter case,
+in addition to `true` and `false`."
 
 This is **not** applied to Agent Skills schema profiles. See
 [thresholds.md](thresholds.md).
@@ -55,17 +72,18 @@ This is **not** applied to Agent Skills schema profiles. See
 |----------|-------------------|
 | `.claude/skills/<dir>/SKILL.md` | frontmatter `name` **or** the directory name (the page: "the frontmatter `name` when you set one") |
 | Nested `.claude/skills/`, on a clash | subdirectory path, then the directory name |
+| `.claude/skills/` in an added directory (`--add-dir`), on a clash | the added directory's folder name, then the skill directory name |
 | Plugin `skills/<dir>/SKILL.md` | frontmatter `name` **or** the directory name, namespaced by plugin |
 | Plugin root `SKILL.md` | frontmatter `name`, falling back to the plugin directory name |
 | `.claude/commands/<file>.md` | **the file name** (frontmatter `name` is ignored) |
+| `.claude/commands/<dir>/<file>.md` | subdirectory path with `/` as `:`, then the file name (`.claude/commands/frontend/component.md` → `/frontend:component`) |
 
 ## Command files
 
-Quoted (read 2026-09-03):
+Quoted:
 
-> Custom commands have been merged into skills. A file at
-> `.claude/commands/deploy.md` and a skill at `.claude/skills/deploy/SKILL.md`
-> both create `/deploy` and work the same way.
+> Custom commands have been merged into skills. Your existing
+> `.claude/commands/` files keep working.
 
 > Command files: a Markdown file in `.claude/commands/` is the older format and
 > still works. It supports the same frontmatter except `name` and `paths`. To
@@ -79,14 +97,30 @@ shape. Marketplace `~/.claude/plugins` stays unread.
 
 ## In-tree plugin skills
 
-Quoted from the plugins reference (already cited in hook-sources.md):
+Quoted from the plugin manifest reference (cited in hook-sources.md, 2026-12-26):
 
-> Skills live in the `skills/` directory. […] A plugin that ships exactly
-> one skill can place `SKILL.md` directly at the plugin root.
+> One `<name>/SKILL.md` per skill. A plugin with `SKILL.md` at its root, no
+> `skills/`, and no `skills` key loads as a single skill
 
 agentscan reads those two layouts on in-tree plugin roots (a
 `.claude-plugin/plugin.json` or a `hooks/hooks.json` scan-root plugin).
 `sourceProvider` is `claude`.
+
+## Names that do not load (not checked)
+
+Quoted (2026-12-26):
+
+> Reserved name `anthropic-skills`: outside a plugin, a skill folder or command
+> file whose name is `anthropic-skills` or starts with `anthropic-skills:`
+> doesn't load.
+
+> A custom command or skill doesn't load when Claude Code refuses its directory
+> or file name.
+
+The refused characters include zero-width, control and private-use characters, a
+no-break, double, leading or trailing space, and `<` or `>`. A folder named
+`synced`, in any capitalization, is skipped in the enterprise, personal and
+project locations. agentscan has no check for any of these names.
 
 ## Two checks this killed
 

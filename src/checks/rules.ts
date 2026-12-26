@@ -82,7 +82,7 @@ function missingTriggerFinding(rule: RuleFact): Finding | undefined {
   return make("windsurf.rule.missing-trigger", `rule:${rule.path}`, {
     message: "Windsurf workspace rule is missing a frontmatter trigger",
     reason:
-      "Each workspace rule declares an activation mode in its frontmatter via the `trigger` field (`always_on`, `glob`, `model_decision`, or `manual`). See docs/spec/windsurf-rules.md.",
+      "A rule file can declare when it applies with a frontmatter `trigger` (`always_on`, `glob`, `model_decision`, or `manual`). It is optional; stating it makes the activation mode explicit. See docs/spec/windsurf-rules.md.",
     evidence: [{ kind: "rule", value: rule.path }],
     suggest: "Add a `trigger` field to the YAML frontmatter",
   });

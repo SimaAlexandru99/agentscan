@@ -1,7 +1,7 @@
 # Command Code settings
 
 **Source:** https://commandcode.ai/docs/settings
-**Read:** 2026-09-02
+**Read:** 2026-12-26. Earlier: 2026-09-02
 **Depends on it:** discovery of hooks, inline MCP, extra skill directories; model-settings precedence. No model-id enumeration.
 
 ## Files
@@ -68,7 +68,12 @@ honest name, inventory it without inventing a name-keyed launch error.
 
 ## Mods
 
-`mods` is `{ sources?, paths?, disabled? }`. The scanner does not read or
+`mods` is `{ sources?, paths?, disabled?, enabled?, disableAll? }`. The scanner does not read or
 record it. Never execute or import TypeScript mods.
+
+## Not read
+
+`disabledSkills` (skill names, unioned across layers) and `plugins` are
+documented settings keys that agentscan does not read.
 
 ## Staleness risk: HIGH

@@ -2,8 +2,8 @@
 
 **Source:** https://goose-docs.ai/docs/guides/context-engineering/using-goosehints/
 **Also:** https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/context-engineering/using-goosehints.md (not fetched as raw; text read from the docs site)
-**Read:** 2026-11-14
-**Depends on it:** (new)
+**Read:** 2026-12-26. Earlier: 2026-11-14
+**Depends on it:** none (no Goose-specific rule)
 
 Goose reads free-text instruction files. The default names are
 `AGENTS.md` and `.goosehints`. The names are configurable.
@@ -89,13 +89,13 @@ Quoted:
 
 ## Files
 
-| Scope | Path | Proposed agentscan use |
+| Scope | Path | Opened by agentscan |
 |-------|------|------------------------|
-| Global | `~/.config/goose/.goosehints` | read as instruction text |
-| Global | `~/.config/goose/AGENTS.md` | read as instruction text (lookup rule) |
-| Local | `<project>/.goosehints`, and each directory up to the git root | read as instruction text |
-| Local | `<project>/AGENTS.md`, and each directory up to the git root | read as instruction text |
-| Custom | any name in `CONTEXT_FILE_NAMES` | read only if the env var is set |
+| Global | `~/.config/goose/.goosehints` | no |
+| Global | `~/.config/goose/AGENTS.md` | no |
+| Local | `<project>/.goosehints`, and each directory up to the git root | no |
+| Local | `<project>/AGENTS.md`, and each directory up to the git root | yes, as a shared instruction file ([agents-md.md](agents-md.md)) |
+| Custom | any name in `CONTEXT_FILE_NAMES` | no |
 
 ## Staleness risk: HIGH
 

@@ -125,7 +125,7 @@ describe("renderPrompt", () => {
     });
 
     expect(text).toContain(
-      "- Source: https://cursor.com/docs/hooks (spec-required, read 2026-12-01)",
+      "- Source: https://docs.grok.com/build/agents-window/hooks (spec-required, read 2026-12-26)",
     );
   });
 

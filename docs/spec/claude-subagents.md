@@ -1,10 +1,10 @@
 # Claude Code subagent discovery
 
 **Source:** https://code.claude.com/docs/en/sub-agents
-**Read:** 2026-12-02 — Confirmed name and description requirements and recursive plugin scope.
+**Read:** 2026-12-26 (duplicate-name wording changed; scope unchanged)
 **Depends on it:** walk-up `.claude/agents` discovery, `--global` `~/.claude/agents`, `claude.agent.duplicate-name` scope
 
-Quoted (read 2026-08-30):
+Quoted:
 
 > Project subagents are discovered by walking up from the current working
 > directory, so every `.claude/agents/` between there and the repository root
@@ -12,9 +12,11 @@ Quoted (read 2026-08-30):
 > defines the same `name`, Claude Code uses the definition closest to the
 > working directory.
 
-> Keep `name` values unique across the whole tree: if two files under the same
-> `.claude/agents/` directory, including its subfolders, declare the same name,
-> Claude Code loads only one of them, chosen by filesystem read order rather than a documented precedence
+> Keep `name` values unique across subfolders. If two files under the same
+> `.claude/agents/` directory declare the same name, Claude Code loads only one
+> of them.
+
+The page no longer says which one wins.
 
 Duplicate-name errors are therefore scoped to one `.claude/agents` directory
 (including its subfolders), not across walk-up layers.

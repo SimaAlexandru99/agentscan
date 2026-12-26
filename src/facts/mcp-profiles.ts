@@ -57,7 +57,8 @@ const PROFILES = {
     sourceProvider: "gemini",
     consumedBy: ["gemini"],
     ruleIdPrefix: "gemini",
-    launchable: (server) => commandOrUrl(server) || server.hasHttpUrl === true,
+    launchable: (server) =>
+      commandOrUrl(server) || server.hasHttpUrl === true || server.extensionOverride === true,
     noLaunchDeclares: "neither command, url, nor httpUrl",
     noLaunchAdd: "a command, url, or httpUrl",
   },

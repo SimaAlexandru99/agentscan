@@ -1,10 +1,10 @@
 # Where a hook can be registered
 
 **Sources:** https://code.claude.com/docs/en/hooks ·
-https://code.claude.com/docs/en/plugins ·
+https://code.claude.com/docs/en/plugins/manifest-reference (moved from https://code.claude.com/docs/en/plugins-reference, 2026-12-26) ·
 https://code.visualstudio.com/docs/agent-customization/hooks ·
 https://docs.github.com/en/copilot/reference/hooks-reference
-**Read:** 2026-11-14 (seven locations unchanged; the page now renders them as a table)
+**Read:** 2026-12-26 (seven locations unchanged; skill-hook lifetime reworded, `disableAllHooks` added)
 **Depends on it:** `hook.missing-script` and `hook.unknown-event` for every
 source below (`src/discover/hooks.ts`)
 
@@ -14,16 +14,22 @@ reads one of them and claims to check hooks is wrong about the other six.
 
 ## The seven locations
 
-Quoted:
+Quoted: "Where you define a hook determines its scope". The first two columns of
+the page's table:
 
-> Where you define a hook determines its scope:
-> - `~/.claude/settings.json` - All your projects
-> - `.claude/settings.json` - Single project
-> - `.claude/settings.local.json` - Single project
-> - Managed policy settings - Organization-wide
-> - Plugin `hooks/hooks.json` - When plugin is enabled
-> - Skill frontmatter - The rest of the session once the skill is invoked
-> - Subagent frontmatter - While that subagent is running
+| Location | Scope |
+|----------|-------|
+| `~/.claude/settings.json` | All your projects |
+| `.claude/settings.json` | Single project |
+| `.claude/settings.local.json` | Single project |
+| Managed policy settings | Organization-wide |
+| Plugin `hooks/hooks.json` | When plugin is enabled |
+| Skill frontmatter | See Hooks in skills and agents |
+| Subagent frontmatter | While that subagent is running |
+
+That section says of skill hooks: "these don't run before you or Claude invoke
+the skill. They're removed when you exit or leave the conversation with a
+command such as `/clear` or `/resume`."
 
 agentscan reads the two project settings files, in-tree plugin
 `hooks/hooks.json`, skill / subagent / command-file frontmatter, and
@@ -32,6 +38,25 @@ in-tree plugin `skills/` plus plugin-root `SKILL.md`. Under `--global` /
 `~/.claude/settings.json` (same Claude schema; `${CLAUDE_PROJECT_DIR}`
 resolves against the scanned project). Managed policy and marketplace
 plugins stay unread — see *Deliberately unread* below.
+
+## `disableAllHooks`
+
+Quoted (2026-12-26):
+
+> To temporarily disable all hooks without removing them, set
+> `"disableAllHooks": true` in your settings file. Claude Code reads the value
+> left after settings precedence applies, so a `"disableAllHooks": false` in a
+> project's `.claude/settings.json` overrides a `true` in your user settings.
+
+agentscan takes the first file that sets the key: `.claude/settings.local.json`,
+then `.claude/settings.json`, nearest directory first, then the user file under
+`--global`. When the value is `true`, Claude hooks get no hook findings. Hooks
+of an in-tree plugin (its `hooks/hooks.json` and its skill and command
+frontmatter, the root `skills/` of a plugin repository included) are still checked, because the plugin ships to other projects. When
+the scan root is itself a plugin, its own `.claude/` settings hooks do follow the
+switch. Managed settings and `--settings` stay unread. Copilot CLI and Qwen
+have the same switch; see [copilot-hooks.md](copilot-hooks.md) and
+[qwen-hooks.md](qwen-hooks.md).
 
 ## Plugin `hooks/hooks.json`
 
@@ -61,14 +86,14 @@ ignores rather than rejects.
 
 ### Where the file sits
 
-Quoted, from the plugins reference:
+Quoted, from the plugin manifest reference (2026-12-26):
 
-> **Common mistake**: Don't put `commands/`, `agents/`, `skills/`, or `hooks/`
-> inside the `.claude-plugin/` directory. Only `plugin.json` goes inside
-> `.claude-plugin/`. All other directories must be at the plugin root level.
->
-> The plugin root is the individual plugin's own directory: the one you pass to
-> `--plugin-dir` or that contains `.claude-plugin/plugin.json`.
+> Save the manifest at `.claude-plugin/plugin.json` under the plugin root. Put
+> every other plugin file at the plugin root, not inside `.claude-plugin/`. That
+> includes `skills/`, `commands/`, and `hooks/`.
+
+The same page says "The manifest is optional". agentscan recognises a plugin
+without one only when the scan root itself carries `hooks/hooks.json`.
 
 So a plugin root inside a scanned tree is identified by
 `.claude-plugin/plugin.json`, and its hooks live at `<plugin root>/hooks/hooks.json`.
@@ -88,7 +113,7 @@ hooks:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: "./scripts/security-check.sh"
+          command: '"${CLAUDE_PROJECT_DIR}"/scripts/security-check.sh'
 ---
 ```
 
@@ -98,7 +123,7 @@ from a settings file, so `collectHookCommands` reads it unchanged.
 ## Path placeholders
 
 > Use these placeholders to reference hook scripts relative to the project or
-> plugin root, regardless of the working directory when the hook runs:
+> plugin root, regardless of the working directory when the hook runs: […]
 > * `${CLAUDE_PLUGIN_ROOT}`: the plugin's installation directory, for scripts
 >   bundled with a plugin. See plugin environment variables for how the path
 >   behaves across updates.
@@ -111,6 +136,9 @@ every other environment variable.
 
 The docs name `${CLAUDE_PROJECT_DIR}` alongside it; that one is already handled
 and means the project root in every source.
+
+The quotes in `"${CLAUDE_PROJECT_DIR}"/scripts/security-check.sh` are part of one
+shell word, so the path is checked like the unquoted form.
 
 A third placeholder appears as of 2026-09-02: `${CLAUDE_PLUGIN_DATA}`, "the
 plugin's persistent data directory, for dependencies and state that should
@@ -164,8 +192,7 @@ file stays in the home directory. MCP only, still `--global`.
 
 - Managed policy settings — organization-wide, not the project's to fix.
 - Installed marketplace plugins under `~/.claude/plugins` — outside the project,
-  and the plugins reference says `${CLAUDE_PLUGIN_ROOT}` "changes when the plugin updates"
-  (not on the hooks page as of 2026-11-14).
+  and the plugin manifest reference says the `${CLAUDE_PLUGIN_ROOT}` path "changes when the plugin updates".
   Measured above: 17 plugins, 0 broken paths.
 
 ## Confidence

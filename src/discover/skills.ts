@@ -256,14 +256,18 @@ function skillFactFromDir(
   if (fm.nameKind !== undefined) {
     fact.nameKind = fm.nameKind;
   }
+  if (schemaProfile === "claude" && /^(?:true|yes|on|1)$/i.test(String(fm.fields?.["disable-model-invocation"]))) {
+    fact.hiddenFromModel = true;
+  }
   if (schemaProfile === "agent-skills" && fm.fields !== undefined) {
     applyAgentSkillsOptionalFields(fact, fm.fields);
   }
   if (fm.hooks !== undefined) {
+    const owner = sourceProvider === "qwen" ? "qwen" : "claude";
     const hooks = hooksFromObject(fm.hooks, skillMd, "skill", {
       project: root,
       own: skillDir,
-    }, io, { sourceProvider: "claude", schemaProfile: "claude" });
+    }, io, { sourceProvider: owner, schemaProfile: owner });
     if (hooks.length > 0) {
       fact.frontmatterHooks = hooks;
     }

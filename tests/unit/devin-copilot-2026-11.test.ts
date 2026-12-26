@@ -119,7 +119,7 @@ describe("Devin CLI next to legacy Windsurf", () => {
 });
 
 describe("Copilot portable MCP and Local hook classification", () => {
-  test("camelCase without version stays vscode.hook.unknown-event", () => {
+  test("camelCase without version is a Local alias, never judged as Copilot CLI", () => {
     const root = mkPinnedProject("agentscan-vscode-camel-");
     write(
       root,
@@ -129,8 +129,7 @@ describe("Copilot portable MCP and Local hook classification", () => {
       }),
     );
     const ids = ruleIds(root);
-    expect(ids).toContain("vscode.hook.unknown-event");
-    expect(ids.some((id) => id.startsWith("copilot.hook."))).toBe(false);
+    expect(ids.some((id) => id.startsWith("vscode.hook.") || id.startsWith("copilot.hook."))).toBe(false);
   });
 
   test("version 1 camelCase is copilot, including type http", () => {

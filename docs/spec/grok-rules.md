@@ -1,10 +1,10 @@
 # Grok Build project rules and AGENTS.md family
 
-**Source:** https://docs.x.ai/build/features/project-rules
-**Read:** 2026-12-01 (re-read after a page change; no captured fact changed). Earlier: 2026-11-14
+**Source:** https://docs.grok.com/build/features/project-rules (moved from https://docs.x.ai/build/features/project-rules, 2026-12-26)
+**Read:** 2026-12-26 (compatibility paragraph rewritten, now covers `.mdc`). Earlier: 2026-12-01
 **Depends on it:** discovery of `.grok/rules/*.md`, `Agents.md`, `AGENT.md`
 
-Also consulted: https://docs.x.ai/build/features/skills-plugins-marketplaces
+Also consulted: https://docs.grok.com/build/features/skills-plugins-marketplaces
 (Agents.md compatibility list).
 
 ## Instruction files
@@ -18,8 +18,7 @@ in each directory. Quoted:
 
 > Within each directory, Grok reads any of `AGENTS.md`, `Agents.md`, `AGENT.md`,
 > `CLAUDE.md`, `Claude.md`, and `CLAUDE.local.md`, plus every `*.md` file in a
-> `.grok/rules/` directory (`.claude/rules/` and `.cursor/rules/` are read for
-> compatibility).
+> `.grok/rules/` directory.
 
 Previously captured (2026-08-31): `CLAUDE.md`, `Claude.md`, `CLAUDE.local.md`
 stay Claude-owned. `src/discover/policy.ts` still attributes `CLAUDE.md` and
@@ -47,7 +46,16 @@ Quoted: every `*.md` file in a `.grok/rules/` directory. Inventoried with
 `sourceProvider: grok`. No published line budget.
 
 `.claude/rules/` and `.cursor/rules/` are compatibility reads and stay on
-those providers.
+those providers. Quoted:
+
+> Grok loads the plain `*.md` files sitting directly in those directories in
+> every session: frontmatter such as `globs` or `alwaysApply` is stripped rather
+> than applied, and nested subdirectories are not searched. Grok also loads
+> `.mdc` rules sitting directly in `.cursor/rules/`: one with
+> `alwaysApply: true` in full, and one with `globs` or a description as a pointer
+> to the file.
+
+agentscan does not report on how Grok would treat those files.
 
 ## Global rules
 
